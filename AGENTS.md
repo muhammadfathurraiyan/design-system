@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project overview
 
-`design-system` is a Next.js 16 App Router app whose purpose is showcasing a vendored shadcn/ui component library. There is one route: `app/page.tsx` renders `components/home/component-preview.tsx`, which composes primitives from `components/ui/`. This is a component gallery, not a product app.
+`design-system` is a Next.js 16 App Router app whose purpose is showcasing a vendored shadcn/ui component library. There is one route: `app/page.tsx` renders `components/preview/design-system-preview.tsx`, which switches between the preview galleries in `components/preview/`; those compose primitives from `components/ui/`. This is a component gallery, not a product app.
 
 ## Commands
 
@@ -60,6 +60,10 @@ npx shadcn@latest add <component> --diff <file>
 `.agents/skills/shadcn/SKILL.md` and `.agents/skills/shadcn/rules/` hold the full guidance (composition, forms, icons, base-vs-radix, styling). Don't fetch raw component files from GitHub, and don't use `--overwrite` without explicit approval. After adding from a third-party registry, rewrite import paths to the `@` alias and swap icons to `@remixicon/react`.
 
 The showcase page follows `.agents/skills/shadcn/design-system-page.md`: foundations, then components, then compositions.
+
+## Industrial soft skeuomorphism
+
+The visual contract is `docs/skeuomorphism.md`; the binding rules and token contract are `.specify/memory/constitution.md`. Feature work is planned in `specs/` (spec → plan → tasks). Skeuomorphic components live in `components/ui/skeuo/`, leave the flat base-vega primitives untouched, and use the shared `skeuo-raised` / `skeuo-raised-sm` / `skeuo-recessed` / `skeuo-engraved` / `skeuo-led-glow` utilities from `app/globals.css` — never inline shadow stacks or raw colors. LED colors are dedicated tokens, not shadcn semantic aliases.
 
 <!-- BEGIN:nextjs-agent-feedback -->
 

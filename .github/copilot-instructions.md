@@ -1,6 +1,6 @@
 # Copilot Instructions — design-system
 
-A Next.js 16 App Router showcase of a vendored shadcn/ui component library. The repo is a component gallery, not an app with routes: `app/page.tsx` renders a single preview page (`components/home/component-preview.tsx`) that composes primitives from `components/ui/`.
+A Next.js 16 App Router showcase of a vendored shadcn/ui component library. The repo is a component gallery, not an app with routes: `app/page.tsx` renders `components/preview/design-system-preview.tsx`, which switches between the preview galleries in `components/preview/`; those compose primitives from `components/ui/`.
 
 ## Commands
 
@@ -28,7 +28,7 @@ There is no test suite and no test runner configured — do not add test command
 ## Conventions
 
 - Every primitive carries a `data-slot="<kebab-name>"` attribute (roots set it directly; `useRender`-based components pass `state: { slot }`). Styling across components keys off these (`has-[>[...]]`, `*:data-[slot=...]`), so keep them stable.
-- Variants use `cva` with a `defaultVariants` block. Export the variants object only where callers compose from outside (`buttonVariants`, `badgeVariants`, `toggleVariants`, `tabsListVariants`, `markerVariants`) — e.g. `className={buttonVariants({ variant, size })}` in `components/home/component-preview.tsx`.
+- Variants use `cva` with a `defaultVariants` block. Export the variants object only where callers compose from outside (`buttonVariants`, `badgeVariants`, `toggleVariants`, `tabsListVariants`, `markerVariants`) — e.g. `className={buttonVariants({ variant, size })}` in a preview gallery.
 - `"use client"` only on components that need state, effects, or event handlers (~39 of 63 files in `components/ui/`). Server components stay directives-free.
 - Next 16 typed props are global: `LayoutProps<"/">`, `PageProps<"/route">`. Don't hand-write `params`/`children` shapes.
 - **`react-hooks/set-state-in-effect` is enforced.** Do not call `setState` synchronously in an effect body; `hooks/use-mobile.ts` and `components/ui/carousel.tsx` follow this pattern. For external stores (matchMedia, Embla) use `React.useSyncExternalStore(subscribe, getSnapshot, serverSnapshot)`.
@@ -49,3 +49,7 @@ npx shadcn@latest add <component> --diff <file>
 `.agents/skills/shadcn/` holds the full skill (composition, styling, forms, icons, base-vs-radix, design-system page spec). Never use `--overwrite` without explicit approval, and do not fetch raw component files from GitHub. After adding from a third-party registry, rewrite import paths to the `@` alias and swap icons for `@remixicon/react`.
 
 The showcase page is structured per `.agents/skills/shadcn/design-system-page.md` (foundations → components → compositions).
+
+## Industrial soft skeuomorphism
+
+The visual contract is `docs/skeuomorphism.md`; the binding token contract and quality gates are in `.specify/memory/constitution.md`, and feature work is planned in `specs/` (spec → plan → tasks). Skeuomorphic components live in `components/ui/skeuo/`, leave the flat primitives in `components/ui/` untouched, and use the shared `skeuo-raised` / `skeuo-raised-sm` / `skeuo-recessed` / `skeuo-engraved` / `skeuo-led-glow` utilities from `app/globals.css` — never inline shadow stacks or raw colors. LED colors are dedicated tokens, not shadcn semantic aliases.

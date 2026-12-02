@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Design System
 
-## Getting Started
+A Next.js 16 App Router gallery for a vendored shadcn/ui component library
+(Base UI primitives, Tailwind v4, CSS-variable theming). The only route is
+`app/page.tsx`, which renders the showcase previews from
+`components/preview/`.
 
-First, run the development server:
+The system is being extended with an **industrial soft skeuomorphic** component
+set: solid fills, an above-left light source, dual shadows, engraved labels, and
+dedicated LED indicators. The visual contract is
+[`docs/skeuomorphism.md`](./docs/skeuomorphism.md); the binding rules are in
+[`.specify/memory/constitution.md`](./.specify/memory/constitution.md).
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev      # next dev
+npm run build    # next build
+npm run start    # next start
+npm run lint     # eslint, whole repo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit                       # typecheck
+npx eslint components/ui/button.tsx    # lint one file
+npx prettier --check <file>            # format check
+```
 
-## Learn More
+There is no test runner configured (no Vitest/Jest/Playwright).
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/                     # one route; globals.css holds all theme tokens
+components/ui/           # vendored shadcn primitives (flat, base-vega)
+components/ui/skeuo/     # industrial soft-skeuomorphic component set
+components/preview/      # showcase previews rendered by the design-system page
+docs/skeuomorphism.md    # style guide and depth recipes
+.specify/                # SDD constitution, templates, workflow
+specs/                   # one directory per feature (spec → plan → tasks)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Theming and components
 
-## Deploy on Vercel
+- Tokens live in `app/globals.css` (`:root`, `.dark`, `@theme inline`). There is
+  no `tailwind.config`; add or change tokens there.
+- Use semantic tokens (`bg-primary`, `text-muted-foreground`), not raw palette
+  colors or `dark:` overrides. The skeuo set adds `bg-panel`, `bg-raised`,
+  `bg-inset`, `bg-led-*`, and the shared `skeuo-*` depth utilities.
+- Icons come from `@remixicon/react`; composition uses Base UI's
+  `render={<...>}` (never Radix `asChild`).
+- Prefer the shadcn CLI for component changes:
+  `npx shadcn@latest info --json`, `npx shadcn@latest docs <component>`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [`AGENTS.md`](./AGENTS.md) for the full repo conventions, and
+[`.agents/skills/shadcn/`](./.agents/skills/shadcn/) for the component skills and
+the design-system page guidance.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Spec-driven development
+
+Workflow: **spec → plan → tasks → build** (`.specify/README.md`). The current
+feature is `specs/001-industrial-ui-kit/`; its `spec.md`, `plan.md`, and
+`tasks.md` are the source of truth for the skeuo work.
