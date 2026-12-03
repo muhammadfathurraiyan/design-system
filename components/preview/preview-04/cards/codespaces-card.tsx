@@ -1,0 +1,311 @@
+"use client"
+
+import * as React from "react"
+
+import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Card, CardContent } from "@/components/ui/skeuo/card"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/skeuo/dropdown-menu"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/skeuo/empty"
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/ui/skeuo/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/skeuo/input-group"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@/components/ui/skeuo/item"
+import { Separator } from "@/components/ui/skeuo/separator"
+import { Spinner } from "@/components/ui/skeuo/spinner"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/skeuo/tabs"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/skeuo/tooltip"
+import {
+  RiAddLine,
+  RiBox1Line,
+  RiComputerLine,
+  RiDownloadLine,
+  RiFileCopyLine,
+  RiFlashlightLine,
+  RiHardDriveLine,
+  RiInformationLine,
+  RiMoreLine,
+  RiShareLine,
+  RiTerminalBoxLine,
+} from "@remixicon/react"
+
+export function CodespacesCard() {
+  const [isCreatingCodespace, setIsCreatingCodespace] = React.useState(false)
+  return (
+    <Card>
+      <CardContent>
+        <Tabs defaultValue="codespaces">
+          <TabsList className="w-full">
+            <TabsTrigger value="codespaces">Codespaces</TabsTrigger>
+            <TabsTrigger value="local">Local</TabsTrigger>
+          </TabsList>
+          <TabsContent value="codespaces">
+            <Item size="sm" className="px-1 pt-2">
+              <ItemContent>
+                <ItemTitle>Codespaces</ItemTitle>
+                <ItemDescription>Your workspaces in the cloud</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <SkeuoButton
+                        size="icon"
+                        className="size-8 bg-transparent shadow-none hover:bg-accent"
+                      />
+                    }
+                  >
+                    <RiAddLine />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    Create a codespace on main
+                  </TooltipContent>
+                </Tooltip>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <SkeuoButton
+                        size="icon"
+                        className="size-8 bg-transparent shadow-none hover:bg-accent"
+                      />
+                    }
+                  >
+                    <RiMoreLine />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem>
+                        <RiAddLine />
+                        New with options...
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <RiBox1Line />
+                        Configure container
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <RiFlashlightLine />
+                        Set up prebuilds
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem>
+                        <RiHardDriveLine />
+                        Manage codespaces
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <RiShareLine />
+                        Share deep link
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                        <RiInformationLine />
+                        What are codespaces?
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </ItemActions>
+            </Item>
+            <Separator className="-mx-2 my-2 w-auto!" />
+            <Empty className="p-4">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <RiHardDriveLine />
+                </EmptyMedia>
+                <EmptyTitle>No codespaces</EmptyTitle>
+                <EmptyDescription>
+                  You don&apos;t have any codespaces with this repository
+                  checked out
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <SkeuoButton
+                  size="sm"
+                  onClick={() => {
+                    setIsCreatingCodespace(true)
+                    setTimeout(() => {
+                      setIsCreatingCodespace(false)
+                    }, 2000)
+                  }}
+                  disabled={isCreatingCodespace}
+                >
+                  {isCreatingCodespace ? (
+                    <Spinner data-icon="inline-start" />
+                  ) : (
+                    ""
+                  )}
+                  Create Codespace
+                </SkeuoButton>
+                <a
+                  href="#learn-more"
+                  className="text-xs text-muted-foreground underline underline-offset-4"
+                >
+                  Learn more about codespaces
+                </a>
+              </EmptyContent>
+            </Empty>
+            <Separator className="-mx-2 my-2 w-auto!" />
+            <div className="p-1.5 text-xs text-muted-foreground">
+              Codespace usage for this repository is paid for by{" "}
+              <span className="font-medium">shadcn</span>.
+            </div>
+          </TabsContent>
+          <TabsContent value="local">
+            <Item size="sm" className="hidden p-0">
+              <ItemContent>
+                <ItemTitle className="gap-2">
+                  <RiTerminalBoxLine className="size-4" />
+                  Clone
+                </ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={<SkeuoButton size="icon" className="bg-transparent shadow-none hover:bg-accent" />}
+                  >
+                    <RiInformationLine />
+                  </TooltipTrigger>
+                  <TooltipContent side="left">
+                    Which remote URL should I use?
+                  </TooltipContent>
+                </Tooltip>
+              </ItemActions>
+            </Item>
+            <Tabs defaultValue="https">
+              <TabsList
+                variant="line"
+                className="w-full justify-start border-b *:[button]:flex-0"
+              >
+                <TabsTrigger value="https">HTTPS</TabsTrigger>
+                <TabsTrigger value="ssh">SSH</TabsTrigger>
+                <TabsTrigger value="cli">GitHub CLI</TabsTrigger>
+              </TabsList>
+              <div className="skeuo-recessed rounded-md bg-inset p-2">
+                <TabsContent value="https">
+                  <Field className="gap-2">
+                    <FieldLabel className="sr-only">
+                      HTTPS URL
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupAddon align="inline-end">
+                        <InputGroupButton variant="ghost" size="icon-xs">
+                          <RiFileCopyLine />
+                        </InputGroupButton>
+                      </InputGroupAddon>
+                      <InputGroupInput
+                        id="https-url"
+                        defaultValue="https://github.com/shadcn-ui/ui.git"
+                        readOnly
+                      />
+                    </InputGroup>
+                    <FieldDescription>
+                      Clone using the web URL.
+                    </FieldDescription>
+                  </Field>
+                </TabsContent>
+                <TabsContent value="ssh">
+                  <Field className="gap-2">
+                    <FieldLabel className="sr-only">
+                      SSH URL
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupAddon align="inline-end">
+                        <InputGroupButton variant="ghost" size="icon-xs">
+                          <RiFileCopyLine />
+                        </InputGroupButton>
+                      </InputGroupAddon>
+                      <InputGroupInput
+                        id="ssh-url"
+                        defaultValue="git@github.com:shadcn-ui/ui.git"
+                        readOnly
+                      />
+                    </InputGroup>
+                    <FieldDescription>
+                      Use a password-protected SSH key.
+                    </FieldDescription>
+                  </Field>
+                </TabsContent>
+                <TabsContent value="cli">
+                  <Field className="gap-2">
+                    <FieldLabel className="sr-only">
+                      CLI Command
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupAddon align="inline-end">
+                        <InputGroupButton variant="ghost" size="icon-xs">
+                          <RiFileCopyLine />
+                        </InputGroupButton>
+                      </InputGroupAddon>
+                      <InputGroupInput
+                        id="cli-command"
+                        defaultValue="gh repo clone shadcn-ui/ui"
+                        readOnly
+                      />
+                    </InputGroup>
+                    <FieldDescription>
+                      Work fast with our official CLI.{" "}
+                      <a href="#learn-more">Learn more</a>
+                    </FieldDescription>
+                  </Field>
+                </TabsContent>
+              </div>
+            </Tabs>
+            <Separator className="-mx-2 my-2 w-auto!" />
+            <div className="flex flex-col">
+              <SkeuoButton
+                size="sm"
+                className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
+              >
+                <RiComputerLine />
+                Open with GitHub Desktop
+              </SkeuoButton>
+              <SkeuoButton
+                size="sm"
+                className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
+              >
+                <RiDownloadLine />
+                Download ZIP
+              </SkeuoButton>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  )
+}

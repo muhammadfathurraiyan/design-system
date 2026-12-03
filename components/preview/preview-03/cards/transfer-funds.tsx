@@ -1,0 +1,111 @@
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
+import { Item, ItemContent } from "@/components/ui/skeuo/item";
+import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { SkeuoLabel } from "@/components/ui/skeuo/label";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/skeuo/select";
+import { Separator } from "@/components/ui/skeuo/separator";
+import { RiCloseLine } from "@remixicon/react"
+
+const FROM_ACCOUNTS = [
+  { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
+  { label: "Business (··7731) — $8,920.00", value: "business" },
+]
+
+const TO_ACCOUNTS = [
+  { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
+  { label: "Investment (··3349) — $18,200.00", value: "investment" },
+]
+
+export function TransferFunds() {
+  return (
+    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <SkeuoLabel>Transfer Funds</SkeuoLabel>
+          <p className="text-muted-foreground text-sm">
+            Move money between your connected accounts.
+          </p>
+        </div>
+        <SkeuoButton
+          size="icon"
+          className="size-8 bg-muted shadow-none hover:bg-accent"
+        >
+          <RiCloseLine />
+        </SkeuoButton>
+      </div>
+      <FieldGroup>
+        <Field>
+          <FieldLabel>
+            Amount to Transfer
+          </FieldLabel>
+          <InputGroup>
+            <InputGroupAddon>
+              <InputGroupText>$</InputGroupText>
+            </InputGroupAddon>
+            <InputGroupInput id="transfer-amount" defaultValue="1,200.00" />
+          </InputGroup>
+        </Field>
+        <Field>
+          <FieldLabel>From Account</FieldLabel>
+          <Select items={FROM_ACCOUNTS} defaultValue="checking">
+            <SelectTrigger id="from-account" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {FROM_ACCOUNTS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field>
+          <FieldLabel>To Account</FieldLabel>
+          <Select items={TO_ACCOUNTS} defaultValue="savings">
+            <SelectTrigger id="to-account" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {TO_ACCOUNTS.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Item variant="muted" className="flex-col items-stretch">
+          <ItemContent className="gap-3">
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground text-sm">
+                Estimated arrival
+              </span>
+              <span className="text-sm font-medium">Today, Apr 14</span>
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground text-sm">
+                Transaction fee
+              </span>
+              <span className="text-sm font-medium tabular-nums">$0.00</span>
+            </div>
+            <Separator />
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">Total amount</span>
+              <span className="text-sm font-semibold tabular-nums">
+                $1,200.00
+              </span>
+            </div>
+          </ItemContent>
+        </Item>
+      </FieldGroup>
+      <SkeuoButton className="w-full">Confirm Transfer</SkeuoButton>
+    </div>
+  )
+}

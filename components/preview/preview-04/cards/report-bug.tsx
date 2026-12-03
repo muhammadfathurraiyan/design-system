@@ -1,0 +1,113 @@
+"use client"
+
+import { SkeuoButton } from "@/components/ui/skeuo/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import { SkeuoInput } from "@/components/ui/skeuo/input"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/skeuo/select"
+import { Textarea } from "@/components/ui/skeuo/textarea"
+
+export function ReportBug() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Report Bug</CardTitle>
+        <CardDescription>Help us fix issues faster.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel>Title</FieldLabel>
+            <SkeuoInput
+              id="bug-title"
+              placeholder="Brief description of the issue"
+            />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field>
+              <FieldLabel>Severity</FieldLabel>
+              <Select
+                items={[
+                  { label: "Critical", value: "critical" },
+                  { label: "High", value: "high" },
+                  { label: "Medium", value: "medium" },
+                  { label: "Low", value: "low" },
+                ]}
+                defaultValue="medium"
+              >
+                <SelectTrigger id="bug-severity" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="critical">Critical</SelectItem>
+                    <SelectItem value="high">High</SelectItem>
+                    <SelectItem value="medium">Medium</SelectItem>
+                    <SelectItem value="low">Low</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+            <Field>
+              <FieldLabel>Component</FieldLabel>
+              <Select
+                items={[
+                  { label: "Dashboard", value: "dashboard" },
+                  { label: "Auth", value: "auth" },
+                  { label: "API", value: "api" },
+                  { label: "Billing", value: "billing" },
+                ]}
+                defaultValue="dashboard"
+              >
+                <SelectTrigger id="bug-component" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="dashboard">Dashboard</SelectItem>
+                    <SelectItem value="auth">Auth</SelectItem>
+                    <SelectItem value="api">API</SelectItem>
+                    <SelectItem value="billing">Billing</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+          </div>
+          <Field>
+            <FieldLabel>Steps to reproduce</FieldLabel>
+            <Textarea
+              id="bug-steps"
+              placeholder="1. Go to&#10;2. Click on&#10;3. Observe..."
+              className="min-h-24 resize-none"
+            />
+          </Field>
+        </FieldGroup>
+      </CardContent>
+      <CardFooter>
+        <Field
+          orientation="horizontal"
+          className="justify-end"
+        >
+          <SkeuoButton className="border border-input">
+            Attach File
+          </SkeuoButton>
+          <SkeuoButton className="">Submit Bug</SkeuoButton>
+        </Field>
+      </CardFooter>
+    </Card>
+  )
+}

@@ -1,0 +1,119 @@
+"use client";
+
+import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/skeuo/dialog";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
+import { SkeuoInput } from "@/components/ui/skeuo/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/skeuo/select";
+import { Textarea } from "@/components/ui/skeuo/textarea";
+
+export function TypographySpecimen() {
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-2">
+        <div className="text-xs font-medium text-muted-foreground uppercase">
+          Inherit - Geist
+        </div>
+        <p className="font-heading text-2xl font-medium">
+          Designing with rhythm and hierarchy.
+        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          A strong body style keeps long-form content readable and balances the
+          visual weight of headings.
+        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Thoughtful spacing and cadence help paragraphs scan quickly without
+          feeling dense.
+        </p>
+      </CardContent>
+      <CardFooter>
+        <Dialog>
+          <DialogTrigger
+            render={<SkeuoButton className="w-full border border-input" />}
+          >
+            Share Feedback
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Share Feedback</DialogTitle>
+              <DialogDescription>
+                Let us know how we can improve your experience.
+              </DialogDescription>
+            </DialogHeader>
+            <FieldGroup>
+              <div className="grid grid-cols-2 gap-3">
+                <Field>
+                  <FieldLabel >Name</FieldLabel>
+                  <SkeuoInput id="feedback-name" placeholder="Your name" />
+                </Field>
+                <Field>
+                  <FieldLabel >Email</FieldLabel>
+                  <SkeuoInput
+                    id="feedback-email"
+                    type="email"
+                    placeholder="you@example.com"
+                  />
+                </Field>
+              </div>
+              <Field>
+                <FieldLabel >Category</FieldLabel>
+                <Select
+                  items={[
+                    { label: "General", value: "general" },
+                    { label: "Bug Report", value: "bug" },
+                    { label: "Feature Request", value: "feature" },
+                    { label: "Improvement", value: "improvement" },
+                  ]}
+                  defaultValue="general"
+                >
+                  <SelectTrigger id="feedback-category" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="general">General</SelectItem>
+                      <SelectItem value="bug">Bug Report</SelectItem>
+                      <SelectItem value="feature">Feature Request</SelectItem>
+                      <SelectItem value="improvement">Improvement</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel >Message</FieldLabel>
+                <Textarea
+                  id="feedback-message"
+                  placeholder="Tell us what's on your mind..."
+                  className="min-h-24 resize-none"
+                />
+              </Field>
+            </FieldGroup>
+            <DialogFooter>
+              <DialogClose render={<SkeuoButton className="border border-input" />}>
+                Cancel
+              </DialogClose>
+              <SkeuoButton>Submit</SkeuoButton>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </CardFooter>
+    </Card>
+  );
+}

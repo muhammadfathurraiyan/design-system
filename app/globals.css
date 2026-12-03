@@ -37,6 +37,20 @@
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+
+  /* the panel the skeuomorphic components sit on */
+  --panel: oklch(0.936 0.006 264.5);
+
+  /* skeuomorphic surfaces */
+  --surface-raised: oklch(0.968 0.003 264.5);
+  --surface-inset: oklch(0.904 0.007 264.5);
+
+  /* skeuomorphic depth */
+  --highlight: oklch(1 0 0 / 0.85);
+  --edge-light: oklch(1 0 0 / 0.6);
+  --shadow-soft: oklch(0.665 0.033 264.3 / 0.35);
+  --shadow-strong: oklch(0.443 0.042 264 / 0.35);
+
 }
 
 .dark {
@@ -71,6 +85,14 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --panel: oklch(0.254 0.01 264.4);
+  --surface-raised: oklch(0.314 0.013 264.4);
+  --surface-inset: oklch(0.211 0.009 264.4);
+  --highlight: oklch(1 0 0 / 0.1);
+  --edge-light: oklch(1 0 0 / 0.06);
+  --shadow-soft: oklch(0.111 0.007 260.6 / 0.5);
+  --shadow-strong: oklch(0.111 0.007 260.6 / 0.6);
 }
 
 @theme inline {
@@ -117,6 +139,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-panel: var(--panel);
+  --color-raised: var(--surface-raised);
+  --color-inset: var(--surface-inset);
 }
 
 @layer base {
@@ -133,4 +158,32 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Industrial soft skeuomorphism depth utilities — the only sanctioned
+   shadow stacks. Light source is fixed directly above; 3 shadow layers max.
+   See docs/skeuomorphism.md and .specify/memory/constitution.md. */
+
+@utility skeuo-raised {
+  box-shadow:
+    inset 0 1px 0 0 var(--highlight), /* top rim catch-light */
+    0 1px 2px 0 var(--shadow-soft), /* contact shadow */
+    0 4px 12px -2px var(--shadow-strong); /* ambient shadow, straight down */
+}
+
+@utility skeuo-raised-sm {
+  box-shadow:
+    inset 0 1px 0 0 var(--highlight),
+    0 1px 2px 0 var(--shadow-soft),
+    0 2px 4px -1px var(--shadow-strong);
+}
+
+@utility skeuo-recessed {
+  box-shadow:
+    inset 0 2px 4px 0 var(--shadow-soft), /* inner top shade */
+    inset 0 -1px 0 0 var(--edge-light); /* inner bottom bounce */
+}
+
+@utility skeuo-engraved {
+  text-shadow: 0 1px 0 var(--highlight);
 }

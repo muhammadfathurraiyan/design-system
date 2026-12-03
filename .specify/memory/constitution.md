@@ -3,15 +3,16 @@
 ## Principles
 
 1. **Physical plausibility first.** Every component must look like it could exist
-   as a physical object: solid fills, one light source fixed above-left, layered
-   shadows. Highlights sit on top/left edges; shadows fall bottom/right. A depth
-   cue that contradicts the light direction makes the component wrong.
+   as a physical object: solid fills, one light source fixed directly above,
+   layered shadows. Highlights sit on top edges; shadows fall straight down.
+   Horizontal shadow offsets stay at 0. A depth cue that contradicts the light
+   direction makes the component wrong.
 2. **Depth is decoration, never meaning.** State (on/off, active, disabled,
    error) must be encoded in color, text, or `aria-*` — not in shadow alone.
    Shadows amplify state; they do not carry it.
 3. **Token-driven depth.** Colors and shadows come only from the tokens in §3.
-   Components use the shared `skeuo-raised`, `skeuo-raised-sm`, `skeuo-recessed`,
-   `skeuo-engraved`, and `skeuo-led-glow` utilities defined in `app/globals.css`.
+   Components use the shared `skeuo-raised`, `skeuo-raised-sm`,
+   `skeuo-recessed`, and `skeuo-engraved` utilities defined in `app/globals.css`.
    No raw color values, no ad-hoc `box-shadow` stacks, no `dark:` color
    overrides inside components.
 4. **Solid over textured.** No noise images, leather, brushed-metal textures,
@@ -43,14 +44,9 @@ Every skeuomorphic component draws from exactly these tokens, defined in
 | `--highlight` | Top-left rim catch-light | via `skeuo-*` utilities |
 | `--edge-light` | Inner bottom-right light bounce | via `skeuo-recessed` |
 | `--shadow-soft` / `--shadow-strong` | Contact and ambient drop shadows | via `skeuo-*` utilities |
-| `--led-green` / `--led-amber` / `--led-red` | State indicator lamps only | `bg-led-*`, `text-led-*` |
 
 **Shadow budget:** at most 3 layers per element. A 3-layer raised element is
 inner rim + contact shadow + ambient shadow; a recessed element uses 2 layers.
-
-**LED colors are dedicated hardware colors.** They must not alias `primary`,
-`destructive`, or any other shadcn semantic token, and their hues do not change
-between light and dark.
 
 Adding or renaming a token requires an amendment: a PR that updates this file
 and `docs/skeuomorphism.md` together.

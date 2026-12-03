@@ -12,7 +12,7 @@ them and provides the reference recipes. Read both before adding a skeuo compone
 
 **Skeuomorphism** makes digital UI elements resemble physical objects — materials,
 depth, and lighting. **Industrial UI** is the hardware-panel variant: machined
-plates, engraved labels, LED indicators, toggle switches, buttons that visibly
+plates, engraved labels, toggle switches, buttons that visibly
 press into a panel.
 
 **Industrial soft skeuomorphism** keeps the hardware metaphor but drops literal
@@ -38,20 +38,20 @@ the bottom/right and a light highlight on the top/left.
 Three depth cues applied together:
 
 1. **Solid fill** — one flat color, no gradient.
-2. **Top-left rim** — a 1px light inner edge where the light catches the bevel.
+2. **Top rim** — a 1px light inner edge where the light catches the bevel.
 3. **Drop shadows** — a tight contact shadow plus a wider ambient shadow,
-   both cast down/right.
+   both cast straight down.
 
 ### Recessed (inset) elements — inputs, switch tracks, readouts, pressed buttons
 
-The inverse: a dark inner shadow at the top-left (the near wall is in shade) and
-a light inner rim at the bottom-right (the far wall catches the light).
+The inverse: a dark inner shadow at the top (the near wall is in shade) and
+a light inner rim at the bottom (the far wall catches the light).
 
 ### The one rule
 
-**Light comes from above-left, everywhere.** Highlights sit on top/left edges;
-shadows fall bottom/right. A component that mixes directions reads as broken
-rather than physical. Horizontal offsets stay small (1px) and consistent.
+**Light comes from directly above, everywhere.** Highlights sit on top edges;
+shadows fall straight down with no horizontal offset. A component that mixes
+directions reads as broken rather than physical.
 
 ### Canonical CSS
 
@@ -62,34 +62,29 @@ layer cap and token contract are enforced in one place:
 /* Raised: button, module card, knob */
 @utility skeuo-raised {
   box-shadow:
-    inset 1px 1px 0 0 var(--highlight),    /* top-left rim catch-light */
-    0 1px 2px 0 var(--shadow-soft),        /* contact shadow */
-    1px 4px 12px -2px var(--shadow-strong); /* ambient shadow, down/right */
+    inset 0 1px 0 0 var(--highlight),       /* top rim catch-light */
+    0 1px 2px 0 var(--shadow-soft),         /* contact shadow */
+    0 4px 12px -2px var(--shadow-strong);   /* ambient shadow, straight down */
 }
 
-/* Smaller raised parts: switch thumb, LED bezel */
+/* Smaller raised parts: switch thumb */
 @utility skeuo-raised-sm {
   box-shadow:
-    inset 1px 1px 0 0 var(--highlight),
+    inset 0 1px 0 0 var(--highlight),
     0 1px 2px 0 var(--shadow-soft),
-    1px 2px 4px -1px var(--shadow-strong);
+    0 2px 4px -1px var(--shadow-strong);
 }
 
 /* Recessed: input, pressed button, switch track, readout */
 @utility skeuo-recessed {
   box-shadow:
-    inset 1px 2px 4px 0 var(--shadow-soft),   /* inner top-left shade */
-    inset -1px -1px 0 0 var(--edge-light);    /* inner bottom-right bounce */
+    inset 0 2px 4px 0 var(--shadow-soft),   /* inner top shade */
+    inset 0 -1px 0 0 var(--edge-light);     /* inner bottom bounce */
 }
 
 /* Engraved label — the only sanctioned text shadow */
 @utility skeuo-engraved {
   text-shadow: 0 1px 0 var(--highlight);
-}
-
-/* Lit LED. Pair with a text-led-* color so currentColor matches the fill. */
-@utility skeuo-led-glow {
-  box-shadow: 0 0 6px 1px currentColor;
 }
 ```
 
@@ -117,11 +112,6 @@ rest of the theme:
   --edge-light: oklch(1 0 0 / 0.6);          /* inner bottom-right bounce */
   --shadow-soft: oklch(0.665 0.033 264.3 / 0.35);
   --shadow-strong: oklch(0.443 0.042 264 / 0.35);
-
-  /* status LEDs — dedicated hardware colors, intentionally not shadcn semantics */
-  --led-green: oklch(0.681 0.184 148.6);
-  --led-amber: oklch(0.77 0.165 70.6);
-  --led-red: oklch(0.592 0.203 28.9);
 }
 
 .dark {
@@ -135,9 +125,6 @@ rest of the theme:
 }
 ```
 
-LED hues stay the same in both themes: indicator lamps are emissive, not
-surfaces. Only the chrome dims.
-
 Expose the tokens as Tailwind colors in `@theme inline`:
 
 ```css
@@ -145,15 +132,10 @@ Expose the tokens as Tailwind colors in `@theme inline`:
   --color-panel: var(--panel);
   --color-raised: var(--surface-raised);
   --color-inset: var(--surface-inset);
-  --color-led-green: var(--led-green);
-  --color-led-amber: var(--led-amber);
-  --color-led-red: var(--led-red);
 }
 ```
 
-This yields `bg-panel`, `bg-raised`, `bg-inset`, `bg-led-green`,
-`text-led-amber`, etc. Do **not** alias LED tokens to `primary`, `destructive`,
-or other shadcn semantic colors.
+This yields `bg-panel`, `bg-raised`, `bg-inset`, etc.
 
 ---
 
@@ -208,15 +190,12 @@ Key details:
       )}
     />
   </SwitchPrimitive.Root>
-
-  <SkeuoLed tone="green" state={on ? "on" : "off"} />
 </div>
 ```
 
 - Track = recessed well; thumb = raised knob with its own contact and ambient
   shadow, so it visibly floats above the track.
-- The LED is decorative and `aria-hidden`; the switch's own `data-checked`
-  state and label carry the meaning.
+- The switch's own `data-checked` state and label carry the meaning.
 
 ### 4.3 Module card / panel
 
@@ -251,25 +230,6 @@ Key details:
 - Focus and invalid states use `outline`, so they remain visible without
   touching the inset depth treatment or the shadow budget.
 
-### 4.5 LED
-
-```tsx
-<span
-  data-slot="skeuo-led"
-  data-state={on ? "on" : "off"}
-  aria-hidden="true"
-  className={cn(
-    "size-2.5 rounded-full",
-    on
-      ? cn("skeuo-led-glow", TONE_FILL[tone])
-      : "skeuo-recessed bg-inset",
-  )}
-/>
-```
-
-`TONE_FILL` maps `green | amber | red` to `bg-led-green text-led-green` (or the
-matching amber/red pair). Off is an unlit recessed dot, not a dimmed color.
-
 ---
 
 ## 5. Typography & iconography
@@ -282,13 +242,18 @@ matching amber/red pair). Off is an unlit recessed dot, not a dimmed color.
 - **Icons:** monochrome, solid, slightly embossed. Use filled `@remixicon/react`
   variants. A 1px `drop-shadow` is acceptable on an icon glyph, never on body
   text.
+- **Animation:** use `tw-animate-css` utilities (`animate-in`/`animate-out`,
+  `fade-in-0`, `zoom-in-95`, `slide-in-from-*`) as the flat components in
+  `components/ui/` do, for enter/exit motion on overlays and state changes.
+  Depth feedback (the 1px press) stays a transform/box-shadow transition.
 
 ---
 
 ## 6. Scale & spacing
 
 - **Radius:** 8–12px (`rounded-lg` / `rounded-xl`). Industrial hardware is
-  machined, not pill-shaped. Reserve `rounded-full` for LEDs and switch tracks.
+  machined, not pill-shaped. Reserve `rounded-full` for switch tracks and
+  circular knobs.
 - **Gap:** 8–16px between raised elements; shadows need room or they merge.
 - **Elevation:** one per nesting level (raised module → recessed well → raised
   control).
@@ -300,8 +265,7 @@ matching amber/red pair). Off is an unlit recessed dot, not a dimmed color.
 
 **Do**
 
-- Keep the above-left light direction consistent in every component.
-- Use one dedicated LED accent per functional state.
+- Keep the top light direction consistent in every component.
 - Match dark mode by reducing shadow contrast through tokens, not by inverting
   the direction.
 - Use inset shadows to communicate pressed, focused, or disabled depth.
@@ -316,7 +280,6 @@ matching amber/red pair). Off is an unlit recessed dot, not a dimmed color.
   `skeuo-engraved` line.
 - Don't exceed 3 shadow layers per element.
 - Don't add a focus ring with `box-shadow`; use `outline`.
-- Don't alias LED colors to shadcn semantic tokens.
 
 ---
 
@@ -341,11 +304,11 @@ Per `.agents/skills/shadcn/design-system-page.md`, the section follows
 preview (`components/preview/preview-03/`) selected from
 `DesignSystemPreview`:
 
-1. **Foundations** — panel band with raised / recessed / LED chips, the depth
+1. **Foundations** — panel band with raised / recessed chips, the depth
    ladder, radius, and an engraved-label vs printed-value type specimen.
 2. **Components** — push button (rest + pressed), switch (off/on + LED), input
    (rest/focus/invalid), module card with readout.
-3. **Composition** — a small control-panel module: engraved title, LED status
+3. **Composition** — a small control-panel module: engraved title, status
    row, two switches, recessed readout, and a command button.
 
 The component files live in `components/ui/skeuo/`; the flat base-vega

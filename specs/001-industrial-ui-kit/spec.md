@@ -7,19 +7,19 @@
 The design system only showcases flat shadcn-style components. There is no
 support — tokens, components, or showcase section — for the solid-surface,
 dual-shadow "industrial soft skeuomorphic" style (hardware panels, engraved
-labels, LED indicators, controls that visibly press into the panel), so that
+labels, controls that visibly press into the panel), so that
 aesthetic cannot be used or demonstrated in this system.
 
 ## User Stories & Scenarios
 
 - **US1 — Depth tokens** (P1)
-  - AS a developer I WANT panel, raised, inset, highlight, shadow, and LED
-    tokens defined for both themes SO THAT skeuomorphic components theme
-    correctly in light and dark.
+  - AS a developer I WANT panel, raised, inset, highlight, and shadow tokens
+    defined for both themes SO THAT skeuomorphic components theme correctly in
+    light and dark.
   - Scenario: given dark mode, when a raised element renders, then its shadows
-    reduce contrast but keep the same above-left light direction.
+    reduce contrast but keep the same top light direction.
   - Edge cases: system light/dark switch without a flash; high-contrast or
-    forced-colors mode still leaves text readable; LED hues remain distinct.
+    forced-colors mode still leaves text readable.
 
 - **US2 — Push button** (P1)
   - AS a user I WANT a raised button that sinks when pressed SO THAT the control
@@ -34,14 +34,12 @@ aesthetic cannot be used or demonstrated in this system.
     without animation.
 
 - **US3 — Toggle switch** (P1)
-  - AS a user I WANT a panel-style switch with an LED SO THAT on/off is legible
-    at a glance.
+  - AS a user I WANT a panel-style switch SO THAT on/off is legible at a glance.
   - Scenario: given a recessed track and raised thumb, when switched on, then
-    the thumb moves to the opposite position and an adjacent LED lights in the
-    state color.
-  - Edge cases: keyboard Space toggles; the switch exposes its checked state
-    independently of the LED; disabled state is visibly and programmatically
-    disabled; RTL mirrors the travel direction.
+    the thumb moves to the opposite position and the state is visible.
+  - Edge cases: keyboard Space toggles; the switch exposes its checked state;
+    disabled state is visibly and programmatically disabled; RTL mirrors the
+    travel direction.
 
 - **US4 — Input well** (P2)
   - AS a user I WANT a recessed input SO THAT it reads as a hole in the panel.
@@ -55,7 +53,7 @@ aesthetic cannot be used or demonstrated in this system.
   - AS a reviewer I WANT a composed module SO THAT the system is proven beyond
     isolated primitives.
   - Scenario: given a raised module with engraved labels, when rendered in the
-    showcase, then it composes switches, an LED status row, a recessed readout,
+    showcase, then it composes switches, a status row, a recessed readout,
     and a command button without raw values.
   - Edge cases: readable in light and dark; usable at narrow viewport; no two
     raised elements directly touching; rendered without JavaScript-only
@@ -64,7 +62,7 @@ aesthetic cannot be used or demonstrated in this system.
 ## Functional Requirements
 
 - **FR-1**: New components MUST use only the constitution's tokens for fills,
-  depth, and LED colors.
+  depth.
 - **FR-2**: Every raised element MUST carry an inner top-left highlight rim plus
   contact and ambient shadows; every recessed element MUST carry the inverted
   inset form.
@@ -72,12 +70,12 @@ aesthetic cannot be used or demonstrated in this system.
   with an inset-shadow change of at least 2px, travel 1px, and be reachable by
   keyboard; persistent state MUST also be exposed through `aria-*`.
 - **FR-4**: The showcase page MUST gain a skeuomorphic section ordered
-  foundations → components → compositions.
+  foundations → components → compositions, extended by a catalog preview of
+  real compositions ported 1:1 from the flat gallery (same filenames, exports,
+  content, and behavior, rethemeed to the skeuo set).
 - **FR-5**: Each element MUST use at most 3 shadow layers.
 - **FR-6**: The flat base primitives MUST remain available and unchanged
   alongside the skeuomorphic set.
-- **FR-7**: LED indicators MUST use dedicated LED colors, not shadcn semantic
-  colors, and MUST NOT be the only carrier of state.
 
 ## Non-functional Requirements
 
@@ -89,9 +87,9 @@ aesthetic cannot be used or demonstrated in this system.
 
 ## Visual contract
 
-Light source fixed above-left: highlights on top/left, shadows bottom/right with
-a 1px horizontal bias. Radii 8–12px; `rounded-full` only for LEDs and switch
-tracks. See `docs/skeuomorphism.md` §2–§6 and
+Light source fixed directly above: highlights on top, shadows fall straight
+down with no horizontal offset. Radii 8–12px; `rounded-full` only for switch
+tracks and circular knobs. See `docs/skeuomorphism.md` §2–§6 and
 `.specify/memory/constitution.md`.
 
 ## Out of scope
@@ -104,8 +102,8 @@ tracks. See `docs/skeuomorphism.md` §2–§6 and
 
 ## Open questions
 
-None. Packaging (separate skeuo components) and LED colors (dedicated tokens)
-were resolved with the product owner on 2026-12-02; the implementation decisions
+None. Packaging (separate skeuo components) was resolved with the product
+owner on 2026-12-02; the implementation decisions
 are recorded in `plan.md`.
 
 ## Review checklist

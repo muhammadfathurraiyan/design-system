@@ -1,0 +1,79 @@
+"use client"
+
+import { SkeuoButton } from "@/components/ui/skeuo/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card"
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/skeuo/field"
+import { SkeuoInput } from "@/components/ui/skeuo/input"
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/skeuo/native-select"
+import { Textarea } from "@/components/ui/skeuo/textarea"
+
+export function GithubProfile() {
+  return (
+    <Card className="mx-auto w-full max-w-md">
+      <CardHeader>
+        <CardTitle>Profile</CardTitle>
+        <CardDescription>Manage your profile information.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form id="profile">
+          <FieldGroup>
+            <Field>
+              <FieldLabel>Name</FieldLabel>
+              <SkeuoInput id="name" placeholder="shadcn" />
+              <FieldDescription>
+                Your name may appear around GitHub where you contribute or are
+                mentioned. You can remove it at any time.
+              </FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel>Public Email</FieldLabel>
+              <NativeSelect id="email">
+                <NativeSelectOption value="m@shadcn.com">
+                  m@shadcn.com
+                </NativeSelectOption>
+                <NativeSelectOption value="m@gmail.com">
+                  m@gmail.com
+                </NativeSelectOption>
+              </NativeSelect>
+              <FieldDescription>
+                You can manage verified email addresses in your{" "}
+                <a href="#email-settings">email settings</a>.
+              </FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel>Bio</FieldLabel>
+              <Textarea
+                id="bio"
+                placeholder="Tell us a little bit about yourself"
+              />
+              <FieldDescription>
+                You can <span>@mention</span> other users and organizations to
+                link to them.
+              </FieldDescription>
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
+      <CardFooter>
+        <SkeuoButton form="profile" className="">
+          Save Profile
+        </SkeuoButton>
+      </CardFooter>
+    </Card>
+  )
+}

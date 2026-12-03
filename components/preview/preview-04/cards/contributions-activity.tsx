@@ -1,0 +1,65 @@
+"use client"
+
+import { SkeuoButton } from "@/components/ui/skeuo/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card"
+import { Checkbox } from "@/components/ui/skeuo/checkbox"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/skeuo/field"
+
+export function ContributionsActivity() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Contributions & Activity</CardTitle>
+        <CardDescription>
+          Manage your contributions and activity visibility.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form id="contributions-activity">
+          <FieldGroup>
+            <FieldSet>
+              <FieldLegend className="sr-only">
+                Contributions & activity
+              </FieldLegend>
+              <FieldGroup>
+                <Field orientation="horizontal">
+                  <Checkbox id="activity-private-profile" />
+                  <FieldContent>
+                    <FieldLabel>
+                      Make profile private and hide activity
+                    </FieldLabel>
+                    <FieldDescription>
+                      Enabling this will hide your contributions and activity
+                      from your GitHub profile and from social features like
+                      followers, stars, feeds, leaderboards and releases.
+                    </FieldDescription>
+                  </FieldContent>
+                </Field>
+              </FieldGroup>
+            </FieldSet>
+          </FieldGroup>
+        </form>
+      </CardContent>
+      <CardFooter>
+        <SkeuoButton form="contributions-activity" className="">
+          Save Changes
+        </SkeuoButton>
+      </CardFooter>
+    </Card>
+  )
+}

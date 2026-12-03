@@ -2,7 +2,7 @@
 
 **Spec**: [spec.md](./spec.md) · **Constitution check**: pass (no deviations;
 this change also aligns `docs/skeuomorphism.md` and the constitution on the
-3-layer cap, above-left light, and token-backed depth utilities)
+3-layer cap, top light, and token-backed depth utilities)
 
 ## Research / decisions
 
@@ -12,17 +12,17 @@ this change also aligns `docs/skeuomorphism.md` and the constitution on the
    *Rejected:* `variant="skeuo"` on existing cva sets (couples every primitive
    to the style and bloats the flat API) and a hybrid (inconsistent API).
    Approved by the product owner on 2026-12-02.
-2. **Dedicated LED tokens.** Add `--led-green`, `--led-amber`, `--led-red` and
-   map them to `--color-led-*`. They intentionally do not alias `primary`,
-   `destructive`, or any shadcn semantic color. Hues stay constant across
-   themes; indicator lamps are emissive, not surfaces. Approved 2026-12-02.
-3. **Above-left light with 1px bias.** Raised: `inset 1px 1px 0` rim.
-   Recessed: `inset 1px 2px 4px` shade plus `inset -1px -1px 0` bounce.
-   *Why:* the old canonical CSS used 0px horizontal offsets while claiming a
-   top-left source; the small bias makes the direction physically consistent.
+2. **No LED tokens.** The LED color set (and the `SkeuoLed` component) was
+   dropped by the product owner on 2026-12-03; state is carried by text,
+   `aria-*`, and the control's own checked state.
+3. **Top light, no horizontal bias.** Raised: `inset 0 1px 0` rim, ambient
+   shadow cast straight down. Recessed: `inset 0 2px 4px` shade plus
+   `inset 0 -1px 0` bounce. *Why:* the light source is fixed directly above;
+   horizontal offsets read as a top-left source, which was superseded on
+   2026-12-03.
 4. **Depth recipes are shared `@utility` classes, not inline shadows.**
-   `skeuo-raised`, `skeuo-raised-sm`, `skeuo-recessed`, `skeuo-engraved`,
-   `skeuo-led-glow` live in `app/globals.css`. *Why:* enforces the token
+   `skeuo-raised`, `skeuo-raised-sm`, `skeuo-recessed`, `skeuo-engraved`
+   live in `app/globals.css`. *Why:* enforces the token
    contract and the 3-layer budget in one place, keeps component files free of
    shadow literals, and lets variants compose them (`active:skeuo-recessed`).
 5. **Three-layer budget.** Raised = inner rim + contact + ambient.
@@ -33,8 +33,6 @@ this change also aligns `docs/skeuomorphism.md` and the constitution on the
    fill (`bg-raised`) and sinks; inputs/readouts use `bg-inset` because they are
    holes. *Why:* changing a pressed cap to the inset fill makes it read as a
    hole rather than a depressed button.
-7. **LED is decorative.** `SkeuoLed` is `aria-hidden`; the switch/button/readout
-   next to it carries the accessible state. Off is an unlit recessed dot.
 8. **New third preview.** Add `components/preview/preview-03/` and register
    `"03"` in `DesignSystemPreview`. *Why:* the existing gallery is two bento
    previews, not a foundations→components→compositions document; a dedicated
@@ -48,6 +46,38 @@ this change also aligns `docs/skeuomorphism.md` and the constitution on the
 10. **Radius, spacing, nesting.** `rounded-lg`/`rounded-xl` (8–12px), `rounded-full`
     only for LEDs and switch tracks. 8–16px gaps. One elevation per nesting
     level. No textures, gradients, or blur.
+11. **Extended set (Phase 6) is a port, not a rewrite.** For the remaining
+    primitives, copy the source from `components/ui/`, keep its structure,
+    props, and `tw-animate-css` motion (`animate-in`/`animate-out`,
+    `fade-in-0`, `zoom-in-95`, `slide-in-from-*`), and retheme: semantic
+    fills/`shadow-*` classes become the contract tokens (`bg-raised`,
+    `bg-inset`, `bg-panel`) and `skeuo-*` depth utilities; `dark:` color
+    overrides drop out (tokens carry the theme); focus/invalid rings become
+    `outline`. Component names, exports, and `data-slot` values stay identical
+    to the flat set so cross-component CSS and call sites keep working; the
+    skeuo identity is the folder + retheme. Chat primitives
+    (`message-scroller`, `questionnaire`, `message*`, `bubble`, `trace`) keep
+    their `@shadcn/react/*` wrappers and `tw-animate-css` motion; only fills
+    and depth treatments are restyled. Approved by the product owner on
+    2026-12-03.
+
+12. **Showcase cards are 1:1 ports, not redesigns.** The `preview-04` gallery is
+    built by copying each `preview-02` card from
+    `components/preview/preview-02/cards/` to
+    `components/preview/preview-04/cards/` under the same filename and export
+    name, with identical structure, content, state, handlers, and motion.
+    The only changes are the retheme: every `components/ui/*` import becomes
+    its `components/ui/skeuo/*` counterpart (same export names), `Button`
+    becomes `SkeuoButton` — which has no `variant` prop, so `ghost` is
+    expressed as `bg-transparent shadow-none hover:bg-accent`, `outline` as
+    `border border-input`, `secondary` as a plain default button, and
+    `icon-xs`/`icon-sm` as `size="icon"` + `size-8` — card chrome keeps the
+    skeuo Card's own `skeuo-raised bg-raised`, inner wells/tracks become
+    `skeuo-recessed bg-inset`, and no `dark:` color overrides or raw colors
+    are introduced (chart color vars and semantic accents like
+    `text-destructive` stay). The work is split into parallel chunks of
+    source files; each chunk overwrites any existing preview-04 card of the
+    same name. Approved by the product owner on 2026-12-03.
 
 ## Design
 
@@ -55,11 +85,11 @@ this change also aligns `docs/skeuomorphism.md` and the constitution on the
 
 Consumes the full v1 contract: `--panel`, `--surface-raised`,
 `--surface-inset`, `--highlight`, `--edge-light`, `--shadow-soft`,
-`--shadow-strong`, `--led-green`, `--led-amber`, `--led-red`.
+`--shadow-strong`.
 
 No token gaps. This change needs no amendment beyond the documentation sync
 already made (utilities, layer cap, above-left wording). `@theme inline` gains
-`--color-panel`, `--color-raised`, `--color-inset`, and `--color-led-*`.
+`--color-panel`, `--color-raised`, and `--color-inset`.
 
 ### Component architecture
 
@@ -67,7 +97,6 @@ already made (utilities, layer cap, above-left wording). `@theme inline` gains
 |---|---|---|---|
 | `components/ui/skeuo/surface.tsx` | `SkeuoSurface`, `SkeuoReadout` | `skeuo-surface` (root via `useRender`), `skeuo-readout` | `variant: raised \| inset` (default `raised`);  `render` prop |
 | `components/ui/skeuo/label.tsx` | `SkeuoLabel` | `skeuo-label` | — |
-| `components/ui/skeuo/led.tsx` | `SkeuoLed` | `skeuo-led` | `tone: green \| amber \| red`; `state: on \| off`; `size: sm \| default` |
 | `components/ui/skeuo/button.tsx` | `SkeuoButton` | `skeuo-button` | `size: sm \| default \| lg \| icon`; `pressed?: boolean` |
 | `components/ui/skeuo/switch.tsx` | `SkeuoSwitch` | `skeuo-switch`, `skeuo-switch-thumb` | `size: sm \| default` |
 | `components/ui/skeuo/input.tsx` | `SkeuoInput` | `skeuo-input` | — |
@@ -89,14 +118,12 @@ Conventions:
 
 | Element | Elevation | Layers (top → bottom) | Count |
 |---|---|---|---|
-| Push button rest | raised | `inset 1px 1px 0 highlight`, `0 1px 2px soft`, `1px 4px 12px -2px strong` | 3 |
-| Push button pressed | recessed | `inset 1px 2px 4px soft`, `inset -1px -1px 0 edge-light` | 2 |
-| Switch track | recessed | `inset 1px 2px 4px soft`, `inset -1px -1px 0 edge-light` | 2 |
-| Switch thumb | raised small | `inset 1px 1px 0 highlight`, `0 1px 2px soft`, `1px 2px 4px -1px strong` | 3 |
+| Push button rest | raised | `inset 0 1px 0 highlight`, `0 1px 2px soft`, `0 4px 12px -2px strong` | 3 |
+| Push button pressed | recessed | `inset 0 2px 4px soft`, `inset 0 -1px 0 edge-light` | 2 |
+| Switch track | recessed | `inset 0 2px 4px soft`, `inset 0 -1px 0 edge-light` | 2 |
+| Switch thumb | raised small | `inset 0 1px 0 highlight`, `0 1px 2px soft`, `0 2px 4px -1px strong` | 3 |
 | Module card | raised | same recipe as button rest | 3 |
 | Input / readout | recessed | same recipe as switch track | 2 |
-| LED on | glow | `0 0 6px 1px currentColor` | 1 |
-| LED off | recessed | recessed recipe on a small dot | 2 |
 | Engraved label | flat | `text-shadow 0 1px 0 highlight` (not a box shadow) | 1 |
 
 Focus/invalid: `outline-2 outline-offset-2` in `ring` / `destructive`; no box
