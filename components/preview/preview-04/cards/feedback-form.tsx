@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
 import {
   Field,
@@ -20,7 +20,7 @@ export function FeedbackForm() {
         <form id="feedback-form">
           <FieldGroup>
             <Field>
-              <FieldLabel>Topic</FieldLabel>
+              <FieldLabel htmlFor="topic">Topic</FieldLabel>
               <NativeSelect id="topic">
                 <NativeSelectOption value="">Select a topic</NativeSelectOption>
                 <NativeSelectOption value="ai">AI</NativeSelectOption>
@@ -51,7 +51,7 @@ export function FeedbackForm() {
               </NativeSelect>
             </Field>
             <Field>
-              <FieldLabel>Feedback</FieldLabel>
+              <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
               <Textarea
                 id="feedback"
                 placeholder="Your feedback helps us improve..."
@@ -61,13 +61,13 @@ export function FeedbackForm() {
         </form>
       </CardContent>
       <CardFooter>
-        <SkeuoButton
+        <Button
           type="submit"
           form="feedback-form"
           className=""
         >
           Submit
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

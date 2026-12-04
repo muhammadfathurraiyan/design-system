@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -418,7 +418,7 @@ const BarVisualizerComponent = React.forwardRef<
         className={cn(
           "relative flex justify-center gap-1.5",
           centerAlign ? "items-center" : "items-end",
-          "skeuo-recessed h-32 w-full overflow-hidden rounded-lg bg-inset p-4",
+          "shadow-skeuo-recessed h-32 w-full overflow-hidden rounded-lg bg-skeuo-muted p-4",
           className
         )}
         style={{
@@ -490,7 +490,7 @@ export function BarVisualizerCard() {
         />
       </CardContent>
       <CardFooter className="gap-2">
-        <SkeuoButton
+        <Button
           size="sm"
           pressed={state === "connecting"}
           className={
@@ -499,8 +499,8 @@ export function BarVisualizerCard() {
           onClick={() => setState("connecting")}
         >
           Connecting
-        </SkeuoButton>
-        <SkeuoButton
+        </Button>
+        <Button
           size="sm"
           pressed={state === "listening"}
           className={
@@ -509,8 +509,8 @@ export function BarVisualizerCard() {
           onClick={() => setState("listening")}
         >
           Listening
-        </SkeuoButton>
-        <SkeuoButton
+        </Button>
+        <Button
           size="sm"
           pressed={state === "speaking"}
           className={
@@ -519,7 +519,7 @@ export function BarVisualizerCard() {
           onClick={() => setState("speaking")}
         >
           Speaking
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

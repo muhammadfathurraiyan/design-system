@@ -1,6 +1,6 @@
 "use client";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card";
 import {
   Dialog,
@@ -46,7 +46,7 @@ export function TypographySpecimen() {
       <CardFooter>
         <Dialog>
           <DialogTrigger
-            render={<SkeuoButton className="w-full border border-input" />}
+            render={<Button className="w-full border border-input" />}
           >
             Share Feedback
           </DialogTrigger>
@@ -60,11 +60,11 @@ export function TypographySpecimen() {
             <FieldGroup>
               <div className="grid grid-cols-2 gap-3">
                 <Field>
-                  <FieldLabel >Name</FieldLabel>
+                  <FieldLabel htmlFor="feedback-name" >Name</FieldLabel>
                   <SkeuoInput id="feedback-name" placeholder="Your name" />
                 </Field>
                 <Field>
-                  <FieldLabel >Email</FieldLabel>
+                  <FieldLabel htmlFor="feedback-email" >Email</FieldLabel>
                   <SkeuoInput
                     id="feedback-email"
                     type="email"
@@ -73,7 +73,7 @@ export function TypographySpecimen() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel >Category</FieldLabel>
+                <FieldLabel htmlFor="feedback-category" >Category</FieldLabel>
                 <Select
                   items={[
                     { label: "General", value: "general" },
@@ -97,7 +97,7 @@ export function TypographySpecimen() {
                 </Select>
               </Field>
               <Field>
-                <FieldLabel >Message</FieldLabel>
+                <FieldLabel htmlFor="feedback-message" >Message</FieldLabel>
                 <Textarea
                   id="feedback-message"
                   placeholder="Tell us what's on your mind..."
@@ -106,10 +106,10 @@ export function TypographySpecimen() {
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <DialogClose render={<SkeuoButton className="border border-input" />}>
+              <DialogClose render={<Button className="border border-input" />}>
                 Cancel
               </DialogClose>
-              <SkeuoButton>Submit</SkeuoButton>
+              <Button>Submit</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

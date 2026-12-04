@@ -33,7 +33,7 @@ export function ContextMenuCard() {
       </CardHeader>
       <CardContent>
         <ContextMenu>
-          <ContextMenuTrigger className="skeuo-recessed bg-inset flex aspect-video w-full items-center justify-center rounded-xl text-sm">
+          <ContextMenuTrigger className="shadow-skeuo-recessed bg-skeuo-muted flex aspect-video w-full items-center justify-center rounded-xl text-sm">
             <span className="hidden pointer-fine:inline-block">
               Right click here
             </span>

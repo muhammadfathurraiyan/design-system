@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Empty,
   EmptyContent,
@@ -11,7 +11,7 @@ import { RiRecordCircleLine } from "@remixicon/react"
 
 export function EmptyExploreCatalog() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col rounded-lg p-4">
       <Empty className="p-4">
         <EmptyMedia variant="icon">
           <RiRecordCircleLine />
@@ -24,7 +24,7 @@ export function EmptyExploreCatalog() {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <SkeuoButton>View Catalog</SkeuoButton>
+          <Button>View Catalog</Button>
         </EmptyContent>
       </Empty>
     </div>

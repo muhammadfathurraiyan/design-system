@@ -2,7 +2,7 @@
 
 import { Bar, BarChart } from "recharts";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardAction,
@@ -89,9 +89,9 @@ export function DividendIncome() {
           Quarterly dividend payouts across your portfolio holdings.
         </CardDescription>
         <CardAction>
-          <SkeuoButton size="icon" className="size-8 bg-muted">
+          <Button size="icon" className="size-8 bg-muted">
             <RiCloseLine />
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent>

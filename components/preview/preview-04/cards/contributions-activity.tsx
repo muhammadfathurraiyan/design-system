@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -40,7 +40,7 @@ export function ContributionsActivity() {
                 <Field orientation="horizontal">
                   <Checkbox id="activity-private-profile" />
                   <FieldContent>
-                    <FieldLabel>
+                    <FieldLabel htmlFor="activity-private-profile">
                       Make profile private and hide activity
                     </FieldLabel>
                     <FieldDescription>
@@ -56,9 +56,9 @@ export function ContributionsActivity() {
         </form>
       </CardContent>
       <CardFooter>
-        <SkeuoButton form="contributions-activity" className="">
+        <Button form="contributions-activity" className="">
           Save Changes
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

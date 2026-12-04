@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
 import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup } from "@/components/ui/skeuo/item";
@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/skeuo/progress";
 export function SavingsTargets() {
   return (
     <div className="grid grid-cols-2 gap-(--gap)">
-      <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+      <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <SkeuoLabel>Savings Targets</SkeuoLabel>
@@ -17,9 +17,9 @@ export function SavingsTargets() {
               Active milestones for 2024
             </p>
           </div>
-          <SkeuoButton size="sm" className="border border-input">
+          <Button size="sm" className="border border-input">
             New Goal
-          </SkeuoButton>
+          </Button>
         </div>
         <ItemGroup className="gap-3">
           <Item variant="muted" className="">
@@ -65,11 +65,11 @@ export function SavingsTargets() {
           You have not met your targets for this year.
         </p>
       </div>
-      <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+      <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
         <SkeuoLabel>Buy Investment</SkeuoLabel>
         <FieldGroup className="flex-1">
           <Field>
-            <FieldLabel>Amount to Invest</FieldLabel>
+            <FieldLabel htmlFor="invest-amount">Amount to Invest</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
                 <InputGroupText>$</InputGroupText>
@@ -78,7 +78,7 @@ export function SavingsTargets() {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel>Order Type</FieldLabel>
+            <FieldLabel htmlFor="invest-type">Order Type</FieldLabel>
             <NativeSelect id="invest-type" defaultValue="market">
               <NativeSelectOption value="market">
                 Market Order
@@ -110,7 +110,7 @@ export function SavingsTargets() {
           </div>
         </FieldGroup>
         <div className="flex flex-col gap-3">
-          <SkeuoButton className="w-full">Review Order</SkeuoButton>
+          <Button className="w-full">Review Order</Button>
           <p className="text-muted-foreground text-center text-sm">
             Trades are typically executed within minutes.
           </p>

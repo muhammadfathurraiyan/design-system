@@ -5,7 +5,7 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { cn } from "cn"
 import type { VariantProps } from "class-variance-authority"
 
-import { skeuoButtonVariants } from "@/components/ui/skeuo/button"
+import { buttonVariants, variantSkin, type ButtonVariant } from "@/components/ui/skeuo/button"
 import { RiCheckLine } from "@remixicon/react"
 
 function Questionnaire({
@@ -29,7 +29,7 @@ function QuestionnaireProgress({
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
       className={cn(
-        "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums",
+        "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-skeuo-muted-foreground tabular-nums",
         className
       )}
       {...props}
@@ -76,7 +76,7 @@ function QuestionnaireDescription({
   return (
     <QuestionnairePrimitive.Description
       data-slot="questionnaire-description"
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-skeuo-muted-foreground", className)}
       {...props}
     />
   )
@@ -107,7 +107,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-raised px-4 py-3.5 text-start text-sm skeuo-raised-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:outline-2 data-invalid:outline-destructive data-checked:bg-muted",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-skeuo-background px-4 py-3.5 text-start text-sm shadow-skeuo-raised-sm transition-colors outline-none select-none hover:bg-skeuo-muted/50 has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-skeuo-primary data-invalid:outline-2 data-invalid:outline-skeuo-destructive data-checked:bg-skeuo-muted",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -120,11 +120,11 @@ function QuestionnaireChoice({
       <span
         aria-hidden="true"
         data-slot="questionnaire-choice-indicator"
-        className="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground"
+        className="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-skeuo-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-skeuo-primary group-data-checked/questionnaire-choice:bg-skeuo-primary group-data-checked/questionnaire-choice:text-skeuo-primary-foreground"
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+          className="hidden size-2 rounded-full bg-skeuo-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
         <RiCheckLine data-slot="questionnaire-choice-indicator-check" className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block" />
       </span>
@@ -136,7 +136,7 @@ function QuestionnaireChoice({
       </QuestionnairePrimitive.ChoiceLabel>
       <QuestionnairePrimitive.ChoiceShortcut
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md bg-raised skeuo-raised-sm font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md bg-skeuo-background shadow-skeuo-raised-sm font-mono text-[0.625rem] leading-none font-medium text-skeuo-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
   )
@@ -149,7 +149,7 @@ function QuestionnaireChoiceDescription({
   return (
     <span
       data-slot="questionnaire-choice-description"
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-skeuo-muted-foreground", className)}
       {...props}
     />
   )
@@ -167,8 +167,8 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "h-9 min-h-11 w-full min-w-0 rounded-md bg-inset px-2.5 py-1 text-base skeuo-recessed transition-[color,background-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-destructive sm:min-h-0 md:text-sm",
-          "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
+          "h-9 min-h-11 w-full min-w-0 rounded-md bg-skeuo-muted px-2.5 py-1 text-base shadow-skeuo-recessed transition-[color,background-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive sm:min-h-0 md:text-sm",
+          "selection:bg-skeuo-primary selection:text-skeuo-primary-foreground placeholder:text-skeuo-muted-foreground",
           className
         )}
         {...props}
@@ -184,7 +184,7 @@ function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn("text-sm text-destructive", className)}
+      className={cn("text-sm text-skeuo-destructive", className)}
       {...props}
     />
   )
@@ -210,15 +210,19 @@ function QuestionnairePrevious({
   children,
   className,
   size = "default",
+  variant = "outline",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Previous> &
-  Pick<VariantProps<typeof skeuoButtonVariants>, "size">) {
+  Pick<VariantProps<typeof buttonVariants>, "size"> & {
+    variant?: ButtonVariant
+  }) {
   return (
     <QuestionnairePrimitive.Previous
       data-slot="questionnaire-previous"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        skeuoButtonVariants({ size }), "border border-input",
+        buttonVariants({ size }), variantSkin[variant],
         "col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0",
         className
       )}
@@ -233,15 +237,19 @@ function QuestionnaireSkip({
   children,
   className,
   size = "default",
+  variant = "outline",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Skip> &
-  Pick<VariantProps<typeof skeuoButtonVariants>, "size">) {
+  Pick<VariantProps<typeof buttonVariants>, "size"> & {
+    variant?: ButtonVariant
+  }) {
   return (
     <QuestionnairePrimitive.Skip
       data-slot="questionnaire-skip"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        skeuoButtonVariants({ size }), "border border-input",
+        buttonVariants({ size }), variantSkin[variant],
         "col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0",
         className
       )}
@@ -256,15 +264,19 @@ function QuestionnaireNext({
   children,
   className,
   size = "default",
+  variant = "default",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Next> &
-  Pick<VariantProps<typeof skeuoButtonVariants>, "size">) {
+  Pick<VariantProps<typeof buttonVariants>, "size"> & {
+    variant?: ButtonVariant
+  }) {
   return (
     <QuestionnairePrimitive.Next
       data-slot="questionnaire-next"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        skeuoButtonVariants({ size }),
+        buttonVariants({ size }), variantSkin[variant],
         "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
         className
       )}
@@ -279,15 +291,19 @@ function QuestionnaireSubmit({
   children,
   className,
   size = "default",
+  variant = "default",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Submit> &
-  Pick<VariantProps<typeof skeuoButtonVariants>, "size">) {
+  Pick<VariantProps<typeof buttonVariants>, "size"> & {
+    variant?: ButtonVariant
+  }) {
   return (
     <QuestionnairePrimitive.Submit
       data-slot="questionnaire-submit"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        skeuoButtonVariants({ size }),
+        buttonVariants({ size }), variantSkin[variant],
         "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
         className
       )}

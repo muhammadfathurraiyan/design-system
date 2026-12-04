@@ -11,10 +11,12 @@
    error) must be encoded in color, text, or `aria-*` — not in shadow alone.
    Shadows amplify state; they do not carry it.
 3. **Token-driven depth.** Colors and shadows come only from the tokens in §3.
-   Components use the shared `skeuo-raised`, `skeuo-raised-sm`,
-   `skeuo-recessed`, and `skeuo-engraved` utilities defined in `app/globals.css`.
-   No raw color values, no ad-hoc `box-shadow` stacks, no `dark:` color
-   overrides inside components.
+   Depth recipes are Tailwind theme shadow variables in `app/globals.css`
+   (`--shadow-skeuo-raised`, `--shadow-skeuo-raised-sm`,
+   `--shadow-skeuo-raised-inverted`, `--shadow-skeuo-recessed`) yielding the
+   shared classes `shadow-skeuo-*`, plus the engraved text shadow
+   `text-shadow-skeuo-engraved`. No raw color values, no ad-hoc `box-shadow`
+   stacks, no `dark:` color overrides inside components.
 4. **Solid over textured.** No noise images, leather, brushed-metal textures,
    gradients, or glass blur. The industrial soft look is solid fills + dual
    shadows.
@@ -38,11 +40,9 @@ Every skeuomorphic component draws from exactly these tokens, defined in
 
 | Token | Role | Tailwind utility |
 |---|---|---|
-| `--panel` | Background the components sit on | `bg-panel` |
-| `--surface-raised` | Fill for raised elements (buttons, cards, knobs) | `bg-raised` |
-| `--surface-inset` | Fill for recessed wells (inputs, tracks, screens) | `bg-inset` |
-| `--highlight` | Top-left rim catch-light | via `skeuo-*` utilities |
-| `--edge-light` | Inner bottom-right light bounce | via `skeuo-recessed` |
+| `--highlight` | Top rim catch-light | via `skeuo-*` utilities |
+| `--highlight-inverted` | Rim for theme-inverted caps | via `shadow-skeuo-raised-inverted` |
+| `--edge-light` | Inner bottom-right light bounce | via `shadow-skeuo-recessed` |
 | `--shadow-soft` / `--shadow-strong` | Contact and ambient drop shadows | via `skeuo-*` utilities |
 
 **Shadow budget:** at most 3 layers per element. A 3-layer raised element is
@@ -50,6 +50,20 @@ inner rim + contact shadow + ambient shadow; a recessed element uses 2 layers.
 
 Adding or renaming a token requires an amendment: a PR that updates this file
 and `docs/skeuomorphism.md` together.
+
+## Skeuo color namespace (v2)
+
+The skeuomorphic set is color-independent from the shadcn theme: every text,
+fill, border, and accent color a skeuo component uses comes from dedicated
+`--skeuo-*` variables — raised caps and page bands use `bg-skeuo-background`,
+recessed wells use `bg-skeuo-muted`, theme-inverted caps use
+`bg-skeuo-foreground`; there are no separate surface tokens (prefixed `skeuo`), even when a value matches a shadcn
+token. They are exposed through `@theme inline` as `--color-skeuo-*`, yielding
+`text-skeuo-foreground`, `bg-skeuo-accent`, `border-skeuo-input`, etc.
+Skeuomorphic components MUST NOT use shadcn semantic color classes
+(`text-muted-foreground`, `bg-primary`, …). The depth tokens (`--panel`,
+`--surface-*`, `--highlight*`, `--edge-light`, `--shadow-*`) and the skeuo
+utilities above are unchanged by this namespace.
 
 ## Quality gates
 

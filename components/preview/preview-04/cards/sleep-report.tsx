@@ -3,7 +3,7 @@
 import { Bar, BarChart } from "recharts";
 
 import { Badge } from "@/components/ui/skeuo/badge";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -95,9 +95,9 @@ export function SleepReport() {
       </CardContent>
       <CardFooter>
         <Badge variant="outline">Good</Badge>
-        <SkeuoButton size="sm" className="ml-auto border border-input">
+        <Button size="sm" className="ml-auto border border-input">
           Details
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   );

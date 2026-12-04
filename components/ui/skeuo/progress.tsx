@@ -28,7 +28,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full skeuo-recessed bg-inset",
+        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full shadow-skeuo-recessed bg-skeuo-muted",
         className
       )}
       data-slot="progress-track"
@@ -44,7 +44,7 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-primary skeuo-raised-sm transition-all", className)}
+      className={cn("h-full bg-skeuo-primary shadow-skeuo-raised-sm transition-all", className)}
       {...props}
     />
   )
@@ -54,7 +54,7 @@ function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
       className={cn(
-        "skeuo-engraved text-xs font-medium tracking-widest uppercase text-muted-foreground",
+        "text-shadow-skeuo-engraved text-xs font-medium tracking-widest uppercase text-skeuo-muted-foreground",
         className
       )}
       data-slot="progress-label"
@@ -67,7 +67,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
-        "ml-auto text-sm text-muted-foreground tabular-nums",
+        "ml-auto text-sm text-skeuo-muted-foreground tabular-nums",
         className
       )}
       data-slot="progress-value"

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -34,10 +34,10 @@ export function WeeklyFitnessSummary() {
           {FITNESS_WEEKLY_LOAD.map((day, index) => (
             <div
               key={`${day.day}-${index}`}
-              className="skeuo-recessed bg-inset rounded-md p-1.5 text-center"
+              className="shadow-skeuo-recessed bg-skeuo-muted rounded-md p-1.5 text-center"
             >
               <div className="text-sm text-muted-foreground">{day.day}</div>
-              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-inset">
+              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-skeuo-muted">
                 <div
                   className="absolute inset-x-0 bottom-0 rounded-sm bg-chart-3"
                   style={
@@ -52,7 +52,7 @@ export function WeeklyFitnessSummary() {
         </div>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">View details</SkeuoButton>
+        <Button className="w-full">View details</Button>
       </CardFooter>
     </Card>
   );

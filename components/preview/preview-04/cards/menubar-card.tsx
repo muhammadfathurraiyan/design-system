@@ -25,7 +25,7 @@ import {
   MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/skeuo/menubar";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 
 export function MenubarCard() {
   return (
@@ -40,7 +40,7 @@ export function MenubarCard() {
       <CardContent>
         <Menubar className="w-fit">
           <MenubarMenu>
-            <MenubarTrigger render={<SkeuoButton size="sm" />}>File</MenubarTrigger>
+            <MenubarTrigger render={<Button size="sm" />}>File</MenubarTrigger>
             <MenubarContent>
               <MenubarGroup>
                 <MenubarItem>
@@ -73,7 +73,7 @@ export function MenubarCard() {
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>
-            <MenubarTrigger render={<SkeuoButton size="sm" />}>Edit</MenubarTrigger>
+            <MenubarTrigger render={<Button size="sm" />}>Edit</MenubarTrigger>
             <MenubarContent>
               <MenubarGroup>
                 <MenubarItem>
@@ -109,7 +109,7 @@ export function MenubarCard() {
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>
-            <MenubarTrigger render={<SkeuoButton size="sm" />}>View</MenubarTrigger>
+            <MenubarTrigger render={<Button size="sm" />}>View</MenubarTrigger>
             <MenubarContent className="w-44">
               <MenubarGroup>
                 <MenubarCheckboxItem>Bookmarks Bar</MenubarCheckboxItem>
@@ -135,7 +135,7 @@ export function MenubarCard() {
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>
-            <MenubarTrigger render={<SkeuoButton size="sm" />}>Profiles</MenubarTrigger>
+            <MenubarTrigger render={<Button size="sm" />}>Profiles</MenubarTrigger>
             <MenubarContent>
               <MenubarRadioGroup value="benoit">
                 <MenubarRadioItem value="andy">Andy</MenubarRadioItem>

@@ -32,7 +32,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger skeuo-raised relative flex flex-1 items-start justify-between rounded-md bg-raised py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger shadow-skeuo-raised relative flex flex-1 items-start justify-between rounded-md bg-skeuo-background py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-skeuo-muted-foreground",
           className
         )}
         {...props}
@@ -58,7 +58,7 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "skeuo-recessed h-(--accordion-panel-height) rounded-md bg-inset pt-0 pb-4 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "shadow-skeuo-recessed h-(--accordion-panel-height) rounded-md bg-skeuo-muted pt-0 pb-4 data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-skeuo-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

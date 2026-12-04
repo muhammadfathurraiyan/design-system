@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/skeuo/item"
-import { SkeuoLabel } from "@/components/ui/skeuo/label"
 import { Slider } from "@/components/ui/skeuo/slider"
 import { SkeuoSwitch } from "@/components/ui/skeuo/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/skeuo/toggle-group"
@@ -35,13 +34,16 @@ export function KitchenIsland() {
   }
 
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-4 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1">
-          <SkeuoLabel>Kitchen Island</SkeuoLabel>
-          <span className="text-sm text-muted-foreground">
-            Hue Color Ambient
-          </span>
+          <h3
+            data-slot="skeuo-label"
+            className="text-shadow-skeuo-engraved text-muted-foreground text-xs font-medium tracking-widest uppercase"
+          >
+            Kitchen Island
+          </h3>
+          <p className="text-sm text-muted-foreground">Hue Color Ambient</p>
         </div>
         <SkeuoSwitch checked={enabled} onCheckedChange={setEnabled} />
       </div>

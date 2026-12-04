@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { useHighlightedCode } from "@/hooks/use-highlighted-code";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   CodeBlock,
   CodeBlockActions,
@@ -51,7 +51,7 @@ export function CodeBlockCard() {
             app/api/chat/route.ts
           </CodeBlockTitle>
           <CodeBlockActions>
-            <SkeuoButton
+            <Button
               size="icon"
               aria-label="Wrap lines"
               aria-pressed={wrap}
@@ -59,15 +59,15 @@ export function CodeBlockCard() {
               onClick={() => setWrap(!wrap)}
             >
               <RiTextWrap />
-            </SkeuoButton>
-            <SkeuoButton
+            </Button>
+            <Button
               size="icon"
               aria-label="Download"
               className="size-8 bg-transparent shadow-none hover:bg-accent"
               onClick={() => download(code, "route.ts")}
             >
               <RiDownloadLine />
-            </SkeuoButton>
+            </Button>
             <CodeBlockCopyButton value={code} />
           </CodeBlockActions>
         </CodeBlockHeader>

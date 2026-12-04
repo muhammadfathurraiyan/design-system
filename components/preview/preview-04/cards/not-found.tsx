@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent } from "@/components/ui/skeuo/card"
 import {
   Empty,
@@ -41,9 +41,9 @@ export function NotFound() {
                 <Kbd>/</Kbd>
               </InputGroupAddon>
             </InputGroup>
-            <SkeuoButton className="bg-transparent shadow-none hover:bg-accent">
+            <Button className="bg-transparent shadow-none hover:bg-accent">
               Go to homepage
-            </SkeuoButton>
+            </Button>
           </EmptyContent>
         </Empty>
       </CardContent>

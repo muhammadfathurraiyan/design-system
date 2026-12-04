@@ -6,7 +6,7 @@ import {
   AvatarGroup,
   AvatarImage,
 } from "@/components/ui/skeuo/avatar"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent } from "@/components/ui/skeuo/card"
 import {
   Empty,
@@ -21,7 +21,7 @@ export function NoTeamMembers() {
   return (
     <Card>
       <CardContent>
-        <Empty className="h-56 skeuo-recessed bg-inset">
+        <Empty className="h-56 shadow-skeuo-recessed bg-skeuo-muted">
           <EmptyHeader>
             <EmptyMedia>
               <AvatarGroup className="grayscale">
@@ -54,7 +54,7 @@ export function NoTeamMembers() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <SkeuoButton size="sm">Invite Members</SkeuoButton>
+            <Button size="sm">Invite Members</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

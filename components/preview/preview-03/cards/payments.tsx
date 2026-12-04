@@ -8,7 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/skeuo/breadcrumb"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -45,7 +45,7 @@ export function Payments() {
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <SkeuoButton
+                    <Button
                       size="icon"
                       className="size-8 bg-transparent shadow-none hover:bg-accent"
                     />

@@ -1,7 +1,7 @@
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
 import { Item, ItemContent } from "@/components/ui/skeuo/item";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/skeuo/select";
 import { Separator } from "@/components/ui/skeuo/separator";
@@ -19,7 +19,7 @@ const TO_ACCOUNTS = [
 
 export function TransferFunds() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <SkeuoLabel>Transfer Funds</SkeuoLabel>
@@ -27,16 +27,16 @@ export function TransferFunds() {
             Move money between your connected accounts.
           </p>
         </div>
-        <SkeuoButton
+        <Button
           size="icon"
           className="size-8 bg-muted shadow-none hover:bg-accent"
         >
           <RiCloseLine />
-        </SkeuoButton>
+        </Button>
       </div>
       <FieldGroup>
         <Field>
-          <FieldLabel>
+          <FieldLabel htmlFor="transfer-amount">
             Amount to Transfer
           </FieldLabel>
           <InputGroup>
@@ -47,7 +47,7 @@ export function TransferFunds() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel>From Account</FieldLabel>
+          <FieldLabel htmlFor="from-account">From Account</FieldLabel>
           <Select items={FROM_ACCOUNTS} defaultValue="checking">
             <SelectTrigger id="from-account" className="w-full">
               <SelectValue />
@@ -64,7 +64,7 @@ export function TransferFunds() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>To Account</FieldLabel>
+          <FieldLabel htmlFor="to-account">To Account</FieldLabel>
           <Select items={TO_ACCOUNTS} defaultValue="savings">
             <SelectTrigger id="to-account" className="w-full">
               <SelectValue />
@@ -105,7 +105,7 @@ export function TransferFunds() {
           </ItemContent>
         </Item>
       </FieldGroup>
-      <SkeuoButton className="w-full">Confirm Transfer</SkeuoButton>
+      <Button className="w-full">Confirm Transfer</Button>
     </div>
   )
 }

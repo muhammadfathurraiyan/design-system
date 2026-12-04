@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent } from "@/components/ui/skeuo/card"
 import {
   Empty,
@@ -23,7 +23,7 @@ export function AnomalyAlert() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <SkeuoButton>Upgrade to Observability Plus</SkeuoButton>
+            <Button>Upgrade to Observability Plus</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

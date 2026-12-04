@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -36,25 +36,28 @@ export function CollapsibleCard() {
               <h4 className="text-sm font-semibold">Order #4189</h4>
               <CollapsibleTrigger
                 render={
-                  <SkeuoButton size="icon" className="size-8 bg-transparent shadow-none hover:bg-accent" />
+                  <Button
+                    size="icon"
+                    className="size-8 bg-transparent shadow-none hover:bg-accent"
+                  >
+                    <RiArrowUpDownLine />
+                    <span className="sr-only">Toggle details</span>
+                  </Button>
                 }
-              >
-                <RiArrowUpDownLine />
-                <span className="sr-only">Toggle details</span>
-              </CollapsibleTrigger>
+              />
             </div>
-            <div className="skeuo-recessed bg-inset flex items-center justify-between rounded-md px-4 py-2 text-sm">
+            <div className="shadow-skeuo-recessed bg-skeuo-muted flex items-center justify-between rounded-md px-4 py-2 text-sm">
               <span className="text-muted-foreground">Status</span>
               <span className="font-medium">Shipped</span>
             </div>
             <CollapsibleContent className="flex flex-col gap-2">
-              <div className="skeuo-recessed bg-inset rounded-md px-4 py-2 text-sm">
+              <div className="shadow-skeuo-recessed bg-skeuo-muted rounded-md px-4 py-2 text-sm">
                 <p className="font-medium">Shipping address</p>
                 <p className="text-muted-foreground">
                   100 Market St, San Francisco
                 </p>
               </div>
-              <div className="skeuo-recessed bg-inset rounded-md px-4 py-2 text-sm">
+              <div className="shadow-skeuo-recessed bg-skeuo-muted rounded-md px-4 py-2 text-sm">
                 <p className="font-medium">Items</p>
                 <p className="text-muted-foreground">2x Studio Headphones</p>
               </div>

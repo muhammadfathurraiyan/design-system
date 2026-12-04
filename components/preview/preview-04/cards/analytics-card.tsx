@@ -3,7 +3,7 @@
 import { Area, AreaChart } from "recharts"
 
 import { Badge } from "@/components/ui/skeuo/badge"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -45,9 +45,9 @@ export function AnalyticsCard() {
           418.2K Visitors <Badge>+10%</Badge>
         </CardDescription>
         <CardAction>
-          <SkeuoButton size="sm" className="border border-input">
+          <Button size="sm" className="border border-input">
             View Analytics
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <ChartContainer config={chartConfig} className="aspect-[1/0.35]">

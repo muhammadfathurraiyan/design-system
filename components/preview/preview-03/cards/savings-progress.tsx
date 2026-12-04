@@ -28,7 +28,7 @@ const chartConfig = {
 
 export function SavingsProgress() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col rounded-lg p-4">
       <ChartContainer
         config={chartConfig}
         className="mx-auto aspect-square w-full max-w-[220px]"

@@ -4,7 +4,7 @@ import * as React from "react"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "cn"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -529,27 +529,27 @@ export function LiveWaveformCard() {
         />
       </CardContent>
       <CardFooter className="gap-2">
-        <SkeuoButton
+        <Button
           size="sm"
           className={active ? "" : "border border-input"}
           onClick={handleToggleActive}
         >
           {active ? "Stop" : "Start"} Listening
-        </SkeuoButton>
-        <SkeuoButton
+        </Button>
+        <Button
           size="sm"
           className={processing ? "" : "border border-input"}
           onClick={handleToggleProcessing}
         >
           {processing ? "Stop" : "Start"} Processing
-        </SkeuoButton>
-        <SkeuoButton
+        </Button>
+        <Button
           size="sm"
           className="border border-input"
           onClick={() => setMode(mode === "static" ? "scrolling" : "static")}
         >
           {mode === "static" ? "Static" : "Scrolling"}
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

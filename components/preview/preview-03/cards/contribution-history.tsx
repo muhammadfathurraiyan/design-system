@@ -2,7 +2,7 @@
 
 import { Bar, BarChart, XAxis } from "recharts";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -103,7 +103,7 @@ export function ContributionHistory() {
         </div>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">View Full Report</SkeuoButton>
+        <Button className="w-full">View Full Report</Button>
       </CardFooter>
     </Card>
   );

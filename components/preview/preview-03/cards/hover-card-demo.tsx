@@ -1,7 +1,6 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { Avatar, AvatarFallback } from "@/components/ui/skeuo/avatar";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/skeuo/hover-card";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import {
   RiGithubLine,
   RiShareLine,
@@ -11,12 +10,17 @@ import {
 
 export function HoverCardDemo() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-1">
-        <SkeuoLabel>Hover Card</SkeuoLabel>
-        <span className="text-sm text-muted-foreground">
+        <h3
+          data-slot="skeuo-label"
+          className="text-shadow-skeuo-engraved text-muted-foreground text-xs font-medium tracking-widest uppercase"
+        >
+          Hover Card
+        </h3>
+        <p className="text-sm text-muted-foreground">
           Rich previews on hover.
-        </span>
+        </p>
       </div>
       <div className="flex flex-col gap-4 text-sm">
         <HoverCard>
@@ -65,13 +69,13 @@ export function HoverCardDemo() {
               Base UI primitives, Tailwind v4 tokens, and a preview gallery
               for every component.
             </p>
-            <SkeuoButton
+            <Button
               size="sm"
               className="mt-3 w-full border border-input"
             >
               <RiShareLine data-icon="inline-start" />
               View repository
-            </SkeuoButton>
+            </Button>
           </HoverCardContent>
         </HoverCard>
       </div>

@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/skeuo/accordion"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Tabs,
   TabsContent,
@@ -78,7 +78,7 @@ function QuestionList({
 
 export function Faq() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col rounded-lg p-4">
       <Tabs defaultValue="general">
         <TabsList className="w-full">
           <TabsTrigger value="general" className="flex-1">
@@ -102,12 +102,12 @@ export function Faq() {
         </TabsContent>
       </Tabs>
       <div className="mt-4 flex flex-wrap gap-2">
-        <SkeuoButton className="w-full border border-input">
+        <Button className="w-full border border-input">
           Contact Support
-        </SkeuoButton>
-        <SkeuoButton className="w-full bg-transparent shadow-none underline underline-offset-4">
+        </Button>
+        <Button className="w-full bg-transparent shadow-none underline underline-offset-4">
           Learn More
-        </SkeuoButton>
+        </Button>
       </div>
     </div>
   )

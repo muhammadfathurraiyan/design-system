@@ -1,15 +1,17 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 
 function SkeuoLabel({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: React.ComponentProps<"label">) {
   return (
-    <span
+    <label
       data-slot="skeuo-label"
       className={cn(
-        "skeuo-engraved text-muted-foreground block text-xs font-medium tracking-widest uppercase",
+        "text-shadow-skeuo-engraved text-skeuo-muted-foreground block text-xs font-medium tracking-widest uppercase select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         className
       )}
       {...props}

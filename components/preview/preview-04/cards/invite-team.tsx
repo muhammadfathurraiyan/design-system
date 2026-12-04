@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -68,13 +68,13 @@ export function InviteTeam() {
             </div>
           ))}
         </div>
-        <SkeuoButton className="border border-input">
+        <Button className="border border-input">
           <RiAddLine />
           Add another
-        </SkeuoButton>
+        </Button>
         <Separator />
         <Field>
-          <FieldLabel>Or share invite link</FieldLabel>
+          <FieldLabel htmlFor="invite-link">Or share invite link</FieldLabel>
           <InputGroup>
             <InputGroupInput
               id="invite-link"
@@ -90,7 +90,7 @@ export function InviteTeam() {
         </Field>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">Send Invites</SkeuoButton>
+        <Button className="w-full">Send Invites</Button>
       </CardFooter>
     </Card>
   )

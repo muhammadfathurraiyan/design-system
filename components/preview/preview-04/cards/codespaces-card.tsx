@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent } from "@/components/ui/skeuo/card"
 import {
   DropdownMenu,
@@ -85,7 +85,7 @@ export function CodespacesCard() {
                 <Tooltip>
                   <TooltipTrigger
                     render={
-                      <SkeuoButton
+                      <Button
                         size="icon"
                         className="size-8 bg-transparent shadow-none hover:bg-accent"
                       />
@@ -100,7 +100,7 @@ export function CodespacesCard() {
                 <DropdownMenu>
                   <DropdownMenuTrigger
                     render={
-                      <SkeuoButton
+                      <Button
                         size="icon"
                         className="size-8 bg-transparent shadow-none hover:bg-accent"
                       />
@@ -155,7 +155,7 @@ export function CodespacesCard() {
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <SkeuoButton
+                <Button
                   size="sm"
                   onClick={() => {
                     setIsCreatingCodespace(true)
@@ -171,7 +171,7 @@ export function CodespacesCard() {
                     ""
                   )}
                   Create Codespace
-                </SkeuoButton>
+                </Button>
                 <a
                   href="#learn-more"
                   className="text-xs text-muted-foreground underline underline-offset-4"
@@ -197,7 +197,7 @@ export function CodespacesCard() {
               <ItemActions>
                 <Tooltip>
                   <TooltipTrigger
-                    render={<SkeuoButton size="icon" className="bg-transparent shadow-none hover:bg-accent" />}
+                    render={<Button size="icon" className="bg-transparent shadow-none hover:bg-accent" />}
                   >
                     <RiInformationLine />
                   </TooltipTrigger>
@@ -216,10 +216,10 @@ export function CodespacesCard() {
                 <TabsTrigger value="ssh">SSH</TabsTrigger>
                 <TabsTrigger value="cli">GitHub CLI</TabsTrigger>
               </TabsList>
-              <div className="skeuo-recessed rounded-md bg-inset p-2">
+              <div className="shadow-skeuo-recessed rounded-md bg-skeuo-muted p-2">
                 <TabsContent value="https">
                   <Field className="gap-2">
-                    <FieldLabel className="sr-only">
+                    <FieldLabel htmlFor="https-url" className="sr-only">
                       HTTPS URL
                     </FieldLabel>
                     <InputGroup>
@@ -241,7 +241,7 @@ export function CodespacesCard() {
                 </TabsContent>
                 <TabsContent value="ssh">
                   <Field className="gap-2">
-                    <FieldLabel className="sr-only">
+                    <FieldLabel htmlFor="ssh-url" className="sr-only">
                       SSH URL
                     </FieldLabel>
                     <InputGroup>
@@ -263,7 +263,7 @@ export function CodespacesCard() {
                 </TabsContent>
                 <TabsContent value="cli">
                   <Field className="gap-2">
-                    <FieldLabel className="sr-only">
+                    <FieldLabel htmlFor="cli-command" className="sr-only">
                       CLI Command
                     </FieldLabel>
                     <InputGroup>
@@ -288,20 +288,20 @@ export function CodespacesCard() {
             </Tabs>
             <Separator className="-mx-2 my-2 w-auto!" />
             <div className="flex flex-col">
-              <SkeuoButton
+              <Button
                 size="sm"
                 className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
               >
                 <RiComputerLine />
                 Open with GitHub Desktop
-              </SkeuoButton>
-              <SkeuoButton
+              </Button>
+              <Button
                 size="sm"
                 className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
               >
                 <RiDownloadLine />
                 Download ZIP
-              </SkeuoButton>
+              </Button>
             </div>
           </TabsContent>
         </Tabs>

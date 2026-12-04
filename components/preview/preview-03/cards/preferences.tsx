@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -43,18 +43,18 @@ export function Preferences() {
           Manage your account settings and notifications.
         </CardDescription>
         <CardAction>
-          <SkeuoButton
+          <Button
             size="icon"
             className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
           >
             <RiCloseLine />
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel>Default Currency</FieldLabel>
+            <FieldLabel htmlFor="default-currency">Default Currency</FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
               <SelectTrigger id="default-currency" className="w-full">
                 <SelectValue />
@@ -73,7 +73,7 @@ export function Preferences() {
           <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel>
+              <FieldLabel htmlFor="public-statistics">
                 Public Statistics
               </FieldLabel>
               <FieldDescription>
@@ -86,7 +86,7 @@ export function Preferences() {
           <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldLabel>
+              <FieldLabel htmlFor="email-notifications">
                 Email Notifications
               </FieldLabel>
               <FieldDescription>
@@ -98,10 +98,10 @@ export function Preferences() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="border border-input shadow-none">
+        <Button className="border border-input shadow-none">
           Reset
-        </SkeuoButton>
-        <SkeuoButton className="ml-auto">Save Preferences</SkeuoButton>
+        </Button>
+        <Button className="ml-auto">Save Preferences</Button>
       </CardFooter>
     </Card>
   )

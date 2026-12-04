@@ -47,10 +47,10 @@ import { WeeklyFitnessSummary } from "@/components/preview/preview-04/cards/week
 
 export function Preview04() {
   return (
-    <div className="bg-panel h-[calc(100vh-40px-12px-24px)] overflow-auto contain-[paint] [--gap:--spacing(6)]">
+    <div className="bg-skeuo-background h-[calc(100vh-40px-12px-24px)] overflow-auto contain-[paint] [--gap:--spacing(6)]">
       <div className="flex w-full min-w-max justify-center">
         <div
-          className="bg-panel grid w-[2400px] grid-cols-7 items-start gap-(--gap) p-(--gap) md:w-[3000px] *:[div]:gap-(--gap)"
+          className="bg-skeuo-background grid w-[2400px] grid-cols-7 items-start gap-(--gap) p-(--gap) md:w-[3000px] *:[div]:gap-(--gap)"
           data-slot="capture-target"
         >
           <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">

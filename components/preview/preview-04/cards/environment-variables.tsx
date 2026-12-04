@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -25,7 +25,7 @@ export function EnvironmentVariables() {
         ].map((env) => (
           <div
             key={env.key}
-            className="skeuo-recessed flex items-center gap-2 rounded-md bg-inset px-2.5 py-2 font-mono text-xs"
+            className="shadow-skeuo-recessed flex items-center gap-2 rounded-md bg-skeuo-muted px-2.5 py-2 font-mono text-xs"
           >
             <span className="font-medium">{env.key}</span>
             <span className="ml-auto text-muted-foreground">
@@ -35,8 +35,8 @@ export function EnvironmentVariables() {
         ))}
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="border border-input">Edit</SkeuoButton>
-        <SkeuoButton className="ml-auto">Deploy</SkeuoButton>
+        <Button className="border border-input">Edit</Button>
+        <Button className="ml-auto">Deploy</Button>
       </CardFooter>
     </Card>
   )

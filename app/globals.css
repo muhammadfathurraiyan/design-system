@@ -13,9 +13,9 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --muted: oklch(0.985 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+  --accent: oklch(0.985 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
@@ -38,35 +38,55 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
-  /* the panel the skeuomorphic components sit on */
-  --panel: oklch(0.936 0.006 264.5);
-
-  /* skeuomorphic surfaces */
-  --surface-raised: oklch(0.968 0.003 264.5);
-  --surface-inset: oklch(0.904 0.007 264.5);
-
-  /* skeuomorphic depth */
-  --highlight: oklch(1 0 0 / 0.85);
+  --highlight: oklch(100% 0.00011 271.152 / 0.85);
+  --highlight-inverted: oklch(1 0 0 / 0.2);
   --edge-light: oklch(1 0 0 / 0.6);
   --shadow-soft: oklch(0.665 0.033 264.3 / 0.35);
   --shadow-strong: oklch(0.443 0.042 264 / 0.35);
 
+  /* raised-element shadows — darker in light, lighter in dark */
+  --skeuo-shadow-soft: oklch(0.55 0.033 264.3 / 0.5);
+  --skeuo-shadow-strong: oklch(0.35 0.042 264 / 0.5);
+
+  /* skeuo color namespace — independent of the shadcn palette (values may
+     mirror it, but skeuo components reference only these) */
+  --skeuo-background: oklch(1 0 0);
+  --skeuo-foreground: oklch(0.145 0 0);
+  --skeuo-muted: oklch(0.985 0 0);
+  --skeuo-muted-foreground: oklch(0.556 0 0);
+  --skeuo-accent: oklch(0.985 0 0);
+  --skeuo-accent-foreground: oklch(0.205 0 0);
+  --skeuo-primary: oklch(0.205 0 0);
+  --skeuo-primary-foreground: oklch(0.985 0 0);
+  --skeuo-secondary: oklch(0.985 0 0);
+  --skeuo-secondary-foreground: oklch(0.205 0 0);
+  --skeuo-destructive: oklch(0.577 0.245 27.325);
+  --skeuo-border: oklch(0.922 0 0);
+  --skeuo-input: oklch(0.922 0 0);
+  --skeuo-ring: oklch(0.708 0 0);
+  --skeuo-popover-foreground: oklch(0.145 0 0);
+  --skeuo-card-foreground: oklch(0.145 0 0);
+  --skeuo-surface: oklch(0.92 0 0);
+  --skeuo-sidebar-foreground: oklch(0.145 0 0);
+  --skeuo-sidebar-accent: oklch(0.985 0 0);
+  --skeuo-sidebar-accent-foreground: oklch(0.205 0 0);
+  --skeuo-sidebar-border: oklch(0.922 0 0);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.09 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.145 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --secondary: oklch(0.205 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
+  --muted: oklch(0.205 0 0);
   --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --accent: oklch(0.205 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
@@ -77,22 +97,44 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: oklch(0.145 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent: oklch(0.205 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  --panel: oklch(0.254 0.01 264.4);
-  --surface-raised: oklch(0.314 0.013 264.4);
-  --surface-inset: oklch(0.211 0.009 264.4);
-  --highlight: oklch(1 0 0 / 0.1);
-  --edge-light: oklch(1 0 0 / 0.06);
+  --highlight: oklch(1 0 0 / 0.14);
+  --highlight-inverted: oklch(100% 0.00011 271.152);
+  --edge-light: oklch(1 0 0 / 0.08);
   --shadow-soft: oklch(0.111 0.007 260.6 / 0.5);
   --shadow-strong: oklch(0.111 0.007 260.6 / 0.6);
+  --skeuo-shadow-soft: oklch(0 0 / 0.25);
+  --skeuo-shadow-strong: oklch(0 0 / 0.3);
+
+  --skeuo-background: oklch(0.09 0 0);
+  --skeuo-foreground: oklch(0.985 0 0);
+  --skeuo-muted: oklch(0.205 0 0);
+  --skeuo-muted-foreground: oklch(0.708 0 0);
+  --skeuo-accent: oklch(0.205 0 0);
+  --skeuo-accent-foreground: oklch(0.985 0 0);
+  --skeuo-primary: oklch(0.922 0 0);
+  --skeuo-primary-foreground: oklch(0.205 0 0);
+  --skeuo-secondary: oklch(0.205 0 0);
+  --skeuo-secondary-foreground: oklch(0.985 0 0);
+  --skeuo-destructive: oklch(0.704 0.191 22.216);
+  --skeuo-border: oklch(1 0 0 / 10%);
+  --skeuo-input: oklch(1 0 0 / 15%);
+  --skeuo-ring: oklch(0.556 0 0);
+  --skeuo-popover-foreground: oklch(0.985 0 0);
+  --skeuo-card-foreground: oklch(0.985 0 0);
+  --skeuo-surface: oklch(0.26 0 0);
+  --skeuo-sidebar-foreground: oklch(0.985 0 0);
+  --skeuo-sidebar-accent: oklch(0.205 0 0);
+  --skeuo-sidebar-accent-foreground: oklch(0.985 0 0);
+  --skeuo-sidebar-border: oklch(1 0 0 / 10%);
 }
 
 @theme inline {
@@ -139,9 +181,46 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --color-panel: var(--panel);
-  --color-raised: var(--surface-raised);
-  --color-inset: var(--surface-inset);
+  --color-skeuo-background: var(--skeuo-background);
+  --color-skeuo-foreground: var(--skeuo-foreground);
+  --color-skeuo-muted: var(--skeuo-muted);
+  --color-skeuo-muted-foreground: var(--skeuo-muted-foreground);
+  --color-skeuo-accent: var(--skeuo-accent);
+  --color-skeuo-accent-foreground: var(--skeuo-accent-foreground);
+  --color-skeuo-primary: var(--skeuo-primary);
+  --color-skeuo-primary-foreground: var(--skeuo-primary-foreground);
+  --color-skeuo-secondary: var(--skeuo-secondary);
+  --color-skeuo-secondary-foreground: var(--skeuo-secondary-foreground);
+  --color-skeuo-destructive: var(--skeuo-destructive);
+  --color-skeuo-border: var(--skeuo-border);
+  --color-skeuo-input: var(--skeuo-input);
+  --color-skeuo-ring: var(--skeuo-ring);
+  --color-skeuo-popover: var(--skeuo-surface);
+  --color-skeuo-popover-foreground: var(--skeuo-popover-foreground);
+  --color-skeuo-card: var(--skeuo-surface);
+  --color-skeuo-card-foreground: var(--skeuo-card-foreground);
+  --color-skeuo-sidebar: var(--skeuo-surface);
+  --color-skeuo-sidebar-foreground: var(--skeuo-sidebar-foreground);
+  --color-skeuo-sidebar-accent: var(--skeuo-sidebar-accent);
+  --color-skeuo-sidebar-accent-foreground: var(
+    --skeuo-sidebar-accent-foreground
+  );
+  --color-skeuo-sidebar-border: var(--skeuo-sidebar-border);
+  --shadow-skeuo-raised:
+    inset 0 1px 0 0 var(--highlight), /* top rim catch-light */
+    0 1px 2px 0 var(--skeuo-shadow-soft), /* contact shadow */
+    0 4px 12px -2px var(--skeuo-shadow-strong); /* ambient, straight down */
+  --shadow-skeuo-raised-sm:
+    inset 0 1px 0 0 var(--highlight), 0 1px 2px 0 var(--skeuo-shadow-soft),
+    0 2px 4px -1px var(--skeuo-shadow-strong);
+  /* Raised cap on a theme-inverted fill — inverted rim */
+  --shadow-skeuo-raised-inverted:
+    inset 0 1px 0 0 var(--highlight-inverted), 0 1px 2px 0 var(--skeuo-shadow-soft),
+    0 4px 12px -2px var(--skeuo-shadow-strong);
+  --shadow-skeuo-recessed:
+    inset 0 2px 4px 0 var(--shadow-soft),
+    /* inner top shade */ inset 0 -1px 0 0 var(--edge-light); /* inner bottom bounce */
+  --text-shadow-skeuo-engraved: 0 1px 0 var(--highlight);
 }
 
 @layer base {
@@ -158,32 +237,4 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
-}
-
-/* Industrial soft skeuomorphism depth utilities — the only sanctioned
-   shadow stacks. Light source is fixed directly above; 3 shadow layers max.
-   See docs/skeuomorphism.md and .specify/memory/constitution.md. */
-
-@utility skeuo-raised {
-  box-shadow:
-    inset 0 1px 0 0 var(--highlight), /* top rim catch-light */
-    0 1px 2px 0 var(--shadow-soft), /* contact shadow */
-    0 4px 12px -2px var(--shadow-strong); /* ambient shadow, straight down */
-}
-
-@utility skeuo-raised-sm {
-  box-shadow:
-    inset 0 1px 0 0 var(--highlight),
-    0 1px 2px 0 var(--shadow-soft),
-    0 2px 4px -1px var(--shadow-strong);
-}
-
-@utility skeuo-recessed {
-  box-shadow:
-    inset 0 2px 4px 0 var(--shadow-soft), /* inner top shade */
-    inset 0 -1px 0 0 var(--edge-light); /* inner bottom bounce */
-}
-
-@utility skeuo-engraved {
-  text-shadow: 0 1px 0 var(--highlight);
 }

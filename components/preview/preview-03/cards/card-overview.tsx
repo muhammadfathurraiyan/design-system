@@ -3,7 +3,7 @@
 import { Bar, BarChart, XAxis } from "recharts";
 
 import { Badge } from "@/components/ui/skeuo/badge";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -57,12 +57,12 @@ export function CardOverview() {
             <CardDescription>Payment Due</CardDescription>
             <CardTitle className="text-2xl">1 Apr</CardTitle>
           </div>
-          <SkeuoButton
+          <Button
             size="sm"
             className="mt-3 w-full border border-input"
           >
             Pay Early
-          </SkeuoButton>
+          </Button>
         </CardContent>
       </Card>
       <Card className="col-span-2">

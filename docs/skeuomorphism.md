@@ -55,38 +55,44 @@ directions reads as broken rather than physical.
 
 ### Canonical CSS
 
-The recipes are centralized as Tailwind v4 utilities in `app/globals.css` so the
-layer cap and token contract are enforced in one place:
+The recipes are centralized as Tailwind v4 shadow theme variables in
+`app/globals.css` (inside `@theme inline`) so the layer cap and token contract
+are enforced in one place, yielding plain `shadow-skeuo-*` classes:
 
 ```css
-/* Raised: button, module card, knob */
-@utility skeuo-raised {
-  box-shadow:
+@theme inline {
+  /* Raised: button, module card, knob */
+  --shadow-skeuo-raised:
     inset 0 1px 0 0 var(--highlight),       /* top rim catch-light */
-    0 1px 2px 0 var(--shadow-soft),         /* contact shadow */
-    0 4px 12px -2px var(--shadow-strong);   /* ambient shadow, straight down */
-}
+    0 1px 2px 0 var(--skeuo-shadow-soft),         /* contact shadow */
+    0 4px 12px -2px var(--skeuo-shadow-strong);   /* ambient shadow, straight down */
 
-/* Smaller raised parts: switch thumb */
-@utility skeuo-raised-sm {
-  box-shadow:
+  /* Smaller raised parts: switch thumb */
+  --shadow-skeuo-raised-sm:
     inset 0 1px 0 0 var(--highlight),
-    0 1px 2px 0 var(--shadow-soft),
-    0 2px 4px -1px var(--shadow-strong);
-}
+    0 1px 2px 0 var(--skeuo-shadow-soft),
+    0 2px 4px -1px var(--skeuo-shadow-strong);
 
-/* Recessed: input, pressed button, switch track, readout */
-@utility skeuo-recessed {
-  box-shadow:
+  /* Raised cap on a theme-inverted fill — inverted rim */
+  --shadow-skeuo-raised-inverted:
+    inset 0 1px 0 0 var(--highlight-inverted),
+    0 1px 2px 0 var(--skeuo-shadow-soft),
+    0 4px 12px -2px var(--skeuo-shadow-strong);
+
+  /* Recessed: input, pressed button, switch track, readout */
+  --shadow-skeuo-recessed:
     inset 0 2px 4px 0 var(--shadow-soft),   /* inner top shade */
     inset 0 -1px 0 0 var(--edge-light);     /* inner bottom bounce */
-}
 
-/* Engraved label — the only sanctioned text shadow */
-@utility skeuo-engraved {
-  text-shadow: 0 1px 0 var(--highlight);
+  /* Engraved label — the only sanctioned text shadow */
+  --text-shadow-skeuo-engraved: 0 1px 0 var(--highlight);
 }
 ```
+
+Use them as `shadow-skeuo-raised`, `shadow-skeuo-raised-sm`,
+`shadow-skeuo-raised-inverted`, `shadow-skeuo-recessed`, and
+`text-shadow-skeuo-engraved` (they compose with variants:
+`active:shadow-skeuo-recessed`).
 
 **Shadow budget: 3 layers maximum per element.** More reads as blur, not depth.
 No component may add a fourth shadow; focus rings use `outline`, not `box-shadow`.
@@ -100,28 +106,26 @@ rest of the theme:
 
 ```css
 :root {
-  /* the panel the components sit on */
-  --panel: oklch(0.936 0.006 264.5);
-
-  /* surfaces */
-  --surface-raised: oklch(0.968 0.003 264.5);
-  --surface-inset: oklch(0.904 0.007 264.5);
-
   /* depth */
-  --highlight: oklch(1 0 0 / 0.85);          /* top-left rim catch-light */
-  --edge-light: oklch(1 0 0 / 0.6);          /* inner bottom-right bounce */
+  --highlight: oklch(1 0 0 / 0.85);          /* top rim catch-light */
+  --highlight-accent: oklch(1 0 0 / 0.14);   /* rim on theme-inverted caps */
+  --edge-light: oklch(1 0 0 / 0.6);          /* inner bottom bounce */
   --shadow-soft: oklch(0.665 0.033 264.3 / 0.35);
   --shadow-strong: oklch(0.443 0.042 264 / 0.35);
+
+  /* raised-element shadows — tuned darker in light, lighter in dark */
+  --skeuo-shadow-soft: oklch(0.55 0.033 264.3 / 0.5);
+  --skeuo-shadow-strong: oklch(0.35 0.042 264 / 0.5);
 }
 
 .dark {
-  --panel: oklch(0.254 0.01 264.4);
-  --surface-raised: oklch(0.314 0.013 264.4);
-  --surface-inset: oklch(0.211 0.009 264.4);
-  --highlight: oklch(1 0 0 / 0.1);
-  --edge-light: oklch(1 0 0 / 0.06);
+  --highlight: oklch(1 0 0 / 0.14);
+  --highlight-accent: oklch(1 0 0 / 0.85);
+  --edge-light: oklch(1 0 0 / 0.08);
   --shadow-soft: oklch(0.111 0.007 260.6 / 0.5);
   --shadow-strong: oklch(0.111 0.007 260.6 / 0.6);
+  --skeuo-shadow-soft: oklch(0 0 / 0.25);
+  --skeuo-shadow-strong: oklch(0 0 / 0.3);
 }
 ```
 
@@ -129,13 +133,23 @@ Expose the tokens as Tailwind colors in `@theme inline`:
 
 ```css
 @theme inline {
-  --color-panel: var(--panel);
-  --color-raised: var(--surface-raised);
-  --color-inset: var(--surface-inset);
 }
 ```
 
-This yields `bg-panel`, `bg-raised`, `bg-inset`, etc.
+Raised caps, panels, and wells draw their fills from the skeuo color palette itself: `bg-skeuo-background` for raised caps and page bands, `bg-skeuo-muted` for recessed wells, and `bg-skeuo-foreground` for theme-inverted caps (the secondary button).
+
+### Skeuo color namespace
+
+Skeuo components are color-independent from the shadcn palette: every text,
+fill, border, and accent color comes from dedicated `--skeuo-*` variables
+(even where a value matches a shadcn token), exposed in `@theme inline` as
+`--color-skeuo-*` — yielding `text-skeuo-foreground`, `bg-skeuo-accent`,
+`border-skeuo-input`, `text-skeuo-destructive`, `text-skeuo-sidebar-*`, etc.
+The set mirrors the roles the components use: `background`, `foreground`,
+`muted(-foreground)`, `accent(-foreground)`, `primary(-foreground)`,
+`secondary(-foreground)`, `destructive`, `border`, `input`,
+`popover-foreground`, `card-foreground`, and `sidebar*`. Do not use shadcn
+semantic classes inside `components/ui/skeuo/`.
 
 ---
 
@@ -149,9 +163,9 @@ These are the shapes the components under `components/ui/skeuo/` follow.
 <button
   type="button"
   className={cn(
-    "skeuo-raised bg-raised text-foreground rounded-lg px-4 py-2 text-sm font-medium",
+    "shadow-skeuo-raised bg-skeuo-background text-skeuo-foreground rounded-lg px-4 py-2 text-sm font-medium",
     "transition-[color,background-color,box-shadow,transform] duration-75",
-    "active:translate-y-px active:skeuo-recessed",
+    "active:translate-y-px active:shadow-skeuo-recessed",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "disabled:pointer-events-none disabled:opacity-50",
   )}
@@ -165,10 +179,10 @@ Key details:
 - `translate-y-px` on `:active` — the button physically moves *into* the panel.
 - The fill does **not** change on press. The cap keeps its material color and
   simply sits lower; the inset shadow does the work. Inputs and readouts use
-  `--surface-inset` because they are holes, not pressed caps.
+  `bg-skeuo-muted` because they are holes, not pressed caps.
 - Never animate gradients or colors on press; the depth change is the feedback.
 - If the button is a persistent toggle, set `aria-pressed` and a matching
-  `data-pressed` style that reuses `skeuo-recessed` plus `translate-y-px`.
+  `data-pressed` style that reuses `shadow-skeuo-recessed` plus `translate-y-px`.
   A momentary push button needs no `aria-pressed`.
 
 ### 4.2 Toggle switch
@@ -177,7 +191,7 @@ Key details:
 <div className="flex items-center gap-2">
   <SwitchPrimitive.Root
     className={cn(
-      "skeuo-recessed bg-inset group/switch relative inline-flex h-7 w-12 shrink-0",
+      "shadow-skeuo-recessed bg-skeuo-muted group/switch relative inline-flex h-7 w-12 shrink-0",
       "items-center rounded-full p-1 outline-none",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -185,7 +199,7 @@ Key details:
   >
     <SwitchPrimitive.Thumb
       className={cn(
-        "skeuo-raised-sm bg-raised block size-5 rounded-full",
+        "shadow-skeuo-raised-sm bg-skeuo-background block size-5 rounded-full",
         "transition-transform duration-75 data-checked:translate-x-5",
       )}
     />
@@ -200,8 +214,8 @@ Key details:
 ### 4.3 Module card / panel
 
 ```tsx
-<div className="skeuo-raised bg-raised rounded-xl p-4">
-  <h3 className="skeuo-engraved text-xs font-medium tracking-widest text-muted-foreground uppercase">
+<div className="shadow-skeuo-raised bg-skeuo-background rounded-xl p-4">
+  <h3 className="text-shadow-skeuo-engraved text-xs font-medium tracking-widest text-skeuo-muted-foreground uppercase">
     System
   </h3>
   <p className="text-2xl font-semibold tabular-nums">98.6</p>
@@ -218,7 +232,7 @@ Key details:
 ```tsx
 <input
   className={cn(
-    "skeuo-recessed bg-inset text-foreground w-full rounded-lg px-3 py-2 text-sm",
+    "shadow-skeuo-recessed bg-skeuo-muted text-skeuo-foreground w-full rounded-lg px-3 py-2 text-sm",
     "placeholder:text-muted-foreground outline-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "aria-invalid:outline-2 aria-invalid:outline-destructive",
@@ -235,8 +249,8 @@ Key details:
 ## 5. Typography & iconography
 
 - **Labels are engraved, not printed.** Uppercase, wide tracking
-  (`tracking-widest`), small size, `text-muted-foreground`, and the
-  `skeuo-engraved` utility.
+  (`tracking-widest`), small size, `text-skeuo-muted-foreground`, and the
+  `text-shadow-skeuo-engraved` utility.
 - **Values are printed.** Normal case, full `text-foreground`, `tabular-nums`
   for numbers.
 - **Icons:** monochrome, solid, slightly embossed. Use filled `@remixicon/react`
@@ -277,7 +291,7 @@ Key details:
   skeuomorphism, not this style.
 - Don't combine with glassmorphism blur or gradient chrome.
 - Don't put dark drop shadows on text. Engraved labels use the one light
-  `skeuo-engraved` line.
+  `text-shadow-skeuo-engraved` line.
 - Don't exceed 3 shadow layers per element.
 - Don't add a focus ring with `box-shadow`; use `outline`.
 

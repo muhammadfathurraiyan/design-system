@@ -31,7 +31,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="input-otp-group"
       className={cn(
-        "flex items-center rounded-md has-aria-invalid:outline-2 has-aria-invalid:outline-destructive",
+        "flex items-center rounded-md has-aria-invalid:outline-2 has-aria-invalid:outline-skeuo-destructive",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "skeuo-recessed bg-inset relative flex size-9 items-center justify-center border-y border-r border-input text-sm transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:outline-2 aria-invalid:outline-destructive data-[active=true]:z-10 data-[active=true]:outline-2 data-[active=true]:outline-offset-2 data-[active=true]:outline-ring data-[active=true]:aria-invalid:outline-destructive",
+        "shadow-skeuo-recessed bg-skeuo-muted relative flex size-9 items-center justify-center border-y border-r border-skeuo-input text-sm transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive data-[active=true]:z-10 data-[active=true]:outline-2 data-[active=true]:outline-offset-2 data-[active=true]:outline-skeuo-primary data-[active=true]:aria-invalid:outline-skeuo-destructive",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function InputOTPSlot({
       {char}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-4 w-px animate-caret-blink bg-foreground duration-1000" />
+          <div className="h-4 w-px animate-caret-blink bg-skeuo-foreground duration-1000" />
         </div>
       )}
     </div>

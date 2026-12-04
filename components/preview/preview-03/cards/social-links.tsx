@@ -1,16 +1,16 @@
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/skeuo/input-group";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import { RiAddCircleLine, RiCameraLine, RiCloudLine, RiGlobalLine } from "@remixicon/react"
 
 export function SocialLinks() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <SkeuoLabel>Social Links</SkeuoLabel>
       <FieldGroup>
         <Field>
-          <FieldLabel>Spotify Artist URL</FieldLabel>
+          <FieldLabel htmlFor="spotify-url">Spotify Artist URL</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
               <RiAddCircleLine />
@@ -22,7 +22,7 @@ export function SocialLinks() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel>Instagram Handle</FieldLabel>
+          <FieldLabel htmlFor="instagram-handle">Instagram Handle</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
               <RiCameraLine />
@@ -34,7 +34,7 @@ export function SocialLinks() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel>SoundCloud URL</FieldLabel>
+          <FieldLabel htmlFor="soundcloud-url">SoundCloud URL</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
               <RiCloudLine />
@@ -46,7 +46,7 @@ export function SocialLinks() {
           </InputGroup>
         </Field>
         <Field>
-          <FieldLabel>Website</FieldLabel>
+          <FieldLabel htmlFor="website-url">Website</FieldLabel>
           <InputGroup>
             <InputGroupAddon>
               <RiGlobalLine />
@@ -59,10 +59,10 @@ export function SocialLinks() {
         </Field>
       </FieldGroup>
       <div className="flex justify-end gap-2">
-        <SkeuoButton className="border border-input">
+        <Button className="border border-input">
           Discard
-        </SkeuoButton>
-        <SkeuoButton className="">Save Changes</SkeuoButton>
+        </Button>
+        <Button className="">Save Changes</Button>
       </div>
     </div>
   )

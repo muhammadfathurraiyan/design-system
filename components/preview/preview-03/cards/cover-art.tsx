@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -32,13 +32,13 @@ export function CoverArt() {
         />
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <SkeuoButton
+        <Button
           className="w-full bg-muted"
           render={<label htmlFor="cover-art" className="cursor-pointer" />}
           nativeButton={false}
         >
           Upload Artwork
-        </SkeuoButton>
+        </Button>
         <CardDescription className="text-center text-xs">
           Minimum 3000 × 3000px
           <br />

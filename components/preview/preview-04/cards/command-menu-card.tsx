@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -76,12 +76,12 @@ export function CommandMenuCard() {
         </Command>
 
         <div className="flex flex-col gap-4">
-          <SkeuoButton
+          <Button
             onClick={() => setOpen(true)}
             className="w-fit border border-input"
           >
             Open Menu
-          </SkeuoButton>
+          </Button>
 
           <CommandDialog open={open} onOpenChange={setOpen}>
             <Command>

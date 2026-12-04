@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -37,7 +37,7 @@ export function QrConnect() {
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <SkeuoButton className="w-full">Got it</SkeuoButton>
+        <Button className="w-full">Got it</Button>
       </CardFooter>
     </Card>
   );

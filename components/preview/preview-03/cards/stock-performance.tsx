@@ -64,7 +64,7 @@ export function StockPerformance() {
   const data = CHART_DATA[ticker] ?? DEFAULT_DATA
 
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-0.5">
         <SkeuoLabel>Stock Performance</SkeuoLabel>
         <span className="text-muted-foreground text-sm">
@@ -74,7 +74,7 @@ export function StockPerformance() {
       <div className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
-            <FieldLabel>Ticker</FieldLabel>
+            <FieldLabel htmlFor="ticker-select">Ticker</FieldLabel>
             <Combobox
               items={TICKERS}
               value={ticker}

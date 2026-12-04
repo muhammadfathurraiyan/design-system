@@ -9,7 +9,7 @@ import {
 } from "@shadcn/react/message-scroller"
 import { cn } from "cn"
 
-import { SkeuoButton as Button } from "@/components/ui/skeuo/button"
+import { Button, variantSkin, type ButtonVariant } from "@/components/ui/skeuo/button"
 import { RiArrowDownLine } from "@remixicon/react"
 
 function MessageScrollerProvider(
@@ -26,7 +26,7 @@ function MessageScroller({
     <MessageScrollerPrimitive.Root
       data-slot="message-scroller"
       className={cn(
-        "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden skeuo-recessed bg-inset",
+        "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden shadow-skeuo-recessed bg-skeuo-muted",
         className
       )}
       {...props}
@@ -86,21 +86,26 @@ function MessageScrollerButton({
   className,
   children,
   render,
-  size = "icon",
+  variant = "secondary",
+  size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
-  Pick<React.ComponentProps<typeof Button>, "size">) {
+  Pick<React.ComponentProps<typeof Button>, "size"> & {
+    variant?: ButtonVariant
+  }) {
   return (
     <MessageScrollerPrimitive.Button
       data-slot="message-scroller-button"
       data-direction={direction}
+      data-variant={variant}
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute inset-s-1/2 -translate-x-1/2 bg-raised text-foreground skeuo-raised-sm transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        variantSkin[variant],
+        "absolute inset-s-1/2 -translate-x-1/2 text-skeuo-foreground shadow-skeuo-raised-sm bg-skeuo-background transition-[translate,scale,opacity] duration-200 hover:bg-skeuo-muted hover:text-skeuo-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
         className
       )}
-      render={render ?? <Button size={size} className="size-8" />}
+      render={render ?? <Button size={size} />}
       {...props}
     >
       {children ?? (

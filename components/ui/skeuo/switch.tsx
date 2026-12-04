@@ -1,14 +1,16 @@
+"use client"
+
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const skeuoSwitchVariants = cva(
-  "group/skeuo-switch relative inline-flex shrink-0 items-center rounded-full p-1 outline-none skeuo-recessed bg-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "peer group/switch relative inline-flex shrink-0 items-center rounded-full transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 shadow-skeuo-recessed bg-skeuo-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px]",
   {
     variants: {
       size: {
-        sm: "h-6 w-10",
-        default: "h-7 w-12",
+        sm: "",
+        default: "",
       },
     },
     defaultVariants: {
@@ -33,10 +35,11 @@ function SkeuoSwitch({
       <SwitchPrimitive.Thumb
         data-slot="skeuo-switch-thumb"
         className={cn(
-          "skeuo-raised-sm bg-raised pointer-events-none block rounded-full transition-transform duration-75",
-          "rtl:-translate-x-1 group-data-[size=sm]/skeuo-switch:size-4 group-data-[size=default]/skeuo-switch:size-5",
-          "group-data-[size=sm]/skeuo-switch:data-checked:translate-x-4 group-data-[size=default]/skeuo-switch:data-checked:translate-x-5",
-          "group-data-[size=sm]/skeuo-switch:rtl:data-checked:-translate-x-4 group-data-[size=default]/skeuo-switch:rtl:data-checked:-translate-x-5"
+          "shadow-skeuo-raised-sm bg-skeuo-background pointer-events-none block rounded-full transition-transform duration-75",
+          "group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3",
+          "group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)]",
+          "group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0",
+          "group-data-[size=default]/switch:rtl:data-checked:-translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:rtl:data-checked:-translate-x-[calc(100%-2px)]"
         )}
       />
     </SwitchPrimitive.Root>

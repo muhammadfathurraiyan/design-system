@@ -14,7 +14,7 @@ export function UpcomingPayments() {
   )
 
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-0.5">
         <SkeuoLabel>Upcoming Payments</SkeuoLabel>
         <span className="text-muted-foreground text-sm">

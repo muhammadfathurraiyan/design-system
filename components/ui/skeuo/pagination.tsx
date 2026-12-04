@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { SkeuoButton as Button } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { RiArrowLeftSLine, RiArrowRightSLine, RiMoreLine } from "@remixicon/react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -23,7 +23,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1 rounded-lg bg-inset skeuo-recessed", className)}
+      className={cn("flex items-center gap-1 rounded-lg bg-skeuo-muted shadow-skeuo-recessed", className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function PaginationLink({
   return (
     <Button
       size={size}
-      className={cn("bg-raised skeuo-raised-sm text-foreground data-[active=true]:bg-inset data-[active=true]:skeuo-recessed data-[active=true]:translate-y-px", className)}
+      className={cn("bg-skeuo-background shadow-skeuo-raised-sm text-skeuo-foreground data-[active=true]:bg-skeuo-muted data-[active=true]:shadow-skeuo-recessed data-[active=true]:translate-y-px", className)}
       nativeButton={false}
       render={
         <a
@@ -64,14 +64,13 @@ function PaginationLink({
 function PaginationPrevious({
   className,
   text = "Previous",
-  size,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
+      size="default"
       className={cn("pl-2!", className)}
-      size={size}
       {...props}
     >
       <RiArrowLeftSLine data-icon="inline-start" />
@@ -83,14 +82,13 @@ function PaginationPrevious({
 function PaginationNext({
   className,
   text = "Next",
-  size,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
     <PaginationLink
       aria-label="Go to next page"
+      size="default"
       className={cn("pr-2!", className)}
-      size={size}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>

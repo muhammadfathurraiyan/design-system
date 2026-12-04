@@ -4,7 +4,7 @@ import Image from "next/image"
 import { RiAddLine } from "@remixicon/react"
 
 import { Badge } from "@/components/ui/skeuo/badge"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardDescription,
@@ -34,10 +34,10 @@ export function ObservabilityCard() {
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <SkeuoButton>
+        <Button>
           Create Query{" "}
           <RiAddLine />
-        </SkeuoButton>
+        </Button>
         <Badge variant="secondary" className="ml-auto">
           Warning
         </Badge>

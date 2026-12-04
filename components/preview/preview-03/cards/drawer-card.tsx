@@ -1,6 +1,6 @@
 "use client";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -30,7 +30,7 @@ export function DrawerCard() {
       <CardContent>
         <Drawer showSwipeHandle>
           <DrawerTrigger
-            render={<SkeuoButton className="border border-input" />}
+            render={<Button className="border border-input" />}
           >
             <RiArrowUpLine data-icon="inline-start" />
             Open drawer
@@ -50,7 +50,7 @@ export function DrawerCard() {
               ].map((account) => (
                 <div
                   key={account.name}
-                  className="skeuo-recessed bg-inset flex items-center justify-between gap-3 rounded-lg p-3"
+                  className="shadow-skeuo-recessed bg-skeuo-muted flex items-center justify-between gap-3 rounded-lg p-3"
                 >
                   <span className="font-medium">{account.name}</span>
                   <span className="text-muted-foreground">{account.meta}</span>
@@ -58,8 +58,8 @@ export function DrawerCard() {
               ))}
             </div>
             <DrawerFooter>
-              <SkeuoButton>Continue</SkeuoButton>
-              <DrawerClose render={<SkeuoButton className="border border-input" />}>
+              <Button>Continue</Button>
+              <DrawerClose render={<Button className="border border-input" />}>
                 Cancel
               </DrawerClose>
             </DrawerFooter>

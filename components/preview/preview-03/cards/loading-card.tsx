@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeuo/skeleton"
 
 export function LoadingCard() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-4 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
       <div className="flex flex-col gap-1.5">
         <Skeleton className="h-5 w-32" />
         <Skeleton className="h-4 w-48" />

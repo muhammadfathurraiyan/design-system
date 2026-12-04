@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -31,7 +31,7 @@ export function ReportBug() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel>Title</FieldLabel>
+            <FieldLabel htmlFor="bug-title">Title</FieldLabel>
             <SkeuoInput
               id="bug-title"
               placeholder="Brief description of the issue"
@@ -39,7 +39,7 @@ export function ReportBug() {
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field>
-              <FieldLabel>Severity</FieldLabel>
+              <FieldLabel htmlFor="bug-severity">Severity</FieldLabel>
               <Select
                 items={[
                   { label: "Critical", value: "critical" },
@@ -63,7 +63,7 @@ export function ReportBug() {
               </Select>
             </Field>
             <Field>
-              <FieldLabel>Component</FieldLabel>
+              <FieldLabel htmlFor="bug-component">Component</FieldLabel>
               <Select
                 items={[
                   { label: "Dashboard", value: "dashboard" },
@@ -88,7 +88,7 @@ export function ReportBug() {
             </Field>
           </div>
           <Field>
-            <FieldLabel>Steps to reproduce</FieldLabel>
+            <FieldLabel htmlFor="bug-steps">Steps to reproduce</FieldLabel>
             <Textarea
               id="bug-steps"
               placeholder="1. Go to&#10;2. Click on&#10;3. Observe..."
@@ -102,10 +102,10 @@ export function ReportBug() {
           orientation="horizontal"
           className="justify-end"
         >
-          <SkeuoButton className="border border-input">
+          <Button className="border border-input">
             Attach File
-          </SkeuoButton>
-          <SkeuoButton className="">Submit Bug</SkeuoButton>
+          </Button>
+          <Button className="">Submit Bug</Button>
         </Field>
       </CardFooter>
     </Card>

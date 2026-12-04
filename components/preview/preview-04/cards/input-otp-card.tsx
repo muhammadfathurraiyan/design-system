@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { Card, CardContent } from "@/components/ui/skeuo/card";
 import { Badge } from "@/components/ui/skeuo/badge";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   InputOTP,
   InputOTPGroup,
@@ -51,9 +51,9 @@ export function InputOtpCard() {
             Enter the 6-digit code from your authenticator app.
           </p>
         </div>
-        <SkeuoButton size="sm" disabled={!complete} className="w-full">
+        <Button size="sm" disabled={!complete} className="w-full">
           Verify
-        </SkeuoButton>
+        </Button>
       </CardContent>
     </Card>
   );

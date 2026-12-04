@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -33,9 +33,9 @@ export function RecentTransactions() {
         <CardTitle>Recent Transactions</CardTitle>
         <CardDescription>Your latest account activity.</CardDescription>
         <CardAction>
-          <SkeuoButton size="sm" className="border border-input shadow-none">
+          <Button size="sm" className="border border-input shadow-none">
             View All
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -68,7 +68,7 @@ export function RecentTransactions() {
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={
-                        <SkeuoButton
+                        <Button
                           size="icon"
                           className="size-8 bg-transparent shadow-none hover:bg-accent"
                         />
@@ -112,7 +112,7 @@ export function RecentTransactions() {
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={
-                        <SkeuoButton
+                        <Button
                           size="icon"
                           className="size-8 bg-transparent shadow-none hover:bg-accent"
                         />
@@ -154,7 +154,7 @@ export function RecentTransactions() {
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={
-                        <SkeuoButton
+                        <Button
                           size="icon"
                           className="size-8 bg-transparent shadow-none hover:bg-accent"
                         />
@@ -198,7 +198,7 @@ export function RecentTransactions() {
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={
-                        <SkeuoButton
+                        <Button
                           size="icon"
                           className="size-8 bg-transparent shadow-none hover:bg-accent"
                         />
@@ -242,7 +242,7 @@ export function RecentTransactions() {
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       render={
-                        <SkeuoButton
+                        <Button
                           size="icon"
                           className="size-8 bg-transparent shadow-none hover:bg-accent"
                         />

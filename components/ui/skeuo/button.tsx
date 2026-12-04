@@ -1,46 +1,90 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 
-const skeuoButtonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-lg text-sm font-medium whitespace-nowrap transition-[box-shadow,transform] duration-75 outline-none select-none skeuo-raised bg-raised text-foreground active:translate-y-px active:skeuo-recessed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 items-center justify-center rounded-md bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none active:not-aria-[haspopup]:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
+      variant: {
+        default: "shadow-skeuo-raised bg-skeuo-background text-skeuo-foreground hover:opacity-80",
+        secondary:
+          "shadow-skeuo-raised-inverted bg-skeuo-foreground text-skeuo-background hover:opacity-80",
+        outline:
+          "bg-skeuo-secondary text-skeuo-foreground hover:bg-skeuo-secondary/15 border border-skeuo-border",
+        ghost: "bg-transparent hover:bg-skeuo-secondary",
+        destructive:
+          "shadow-skeuo-raised bg-skeuo-background text-skeuo-destructive hover:bg-skeuo-destructive/15",
+        link: "bg-transparent underline-offset-4 hover:underline",
+      },
       size: {
-        sm: "h-8 gap-1.5 px-3 text-xs",
-        default: "h-9 gap-1.5 px-4",
-        lg: "h-10 gap-2 px-5",
+        default:
+          "h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",
+        lg: "h-10 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         icon: "size-9",
+        "icon-xs":
+          "size-6 rounded-[min(var(--radius-md),8px)] in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm":
+          "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
+        "icon-lg": "size-10",
       },
     },
     defaultVariants: {
+      variant: "default",
       size: "default",
     },
-  }
-)
+  },
+);
 
-function SkeuoButton({
+function Button({
   className,
+  variant = "default",
   size,
   pressed,
   ...props
 }: ButtonPrimitive.Props & {
-  size?: VariantProps<typeof skeuoButtonVariants>["size"]
-  pressed?: boolean
+  variant?: VariantProps<typeof buttonVariants>["variant"];
+  size?: VariantProps<typeof buttonVariants>["size"];
+  pressed?: boolean;
 }) {
   return (
     <ButtonPrimitive
-      data-slot="skeuo-button"
+      data-slot="button"
+      data-variant={variant}
       data-size={size}
       data-pressed={pressed || undefined}
       aria-pressed={pressed}
       className={cn(
-        "data-pressed:translate-y-px data-pressed:skeuo-recessed",
-        skeuoButtonVariants({ size, className })
+        "data-pressed:shadow-skeuo-recessed data-pressed:translate-y-px",
+        buttonVariants({ variant, size, className }),
       )}
       {...props}
     />
-  )
+  );
 }
 
-export { SkeuoButton, skeuoButtonVariants }
+/**
+ * Maps flat-button `variant` values to skeuomorphic skin classes, for ported
+ * composites whose flat API exposed `variant`.
+ */
+const variantSkin = {
+  default: "",
+  outline: "border border-skeuo-input",
+  secondary: "shadow-skeuo-recessed bg-skeuo-muted",
+  ghost: "bg-transparent shadow-none hover:bg-skeuo-accent hover:text-skeuo-foreground",
+  destructive: "text-skeuo-destructive",
+  link: "text-skeuo-primary underline-offset-4 hover:underline",
+} as const;
+
+type ButtonVariant = keyof typeof variantSkin;
+
+export {
+  Button,
+  buttonVariants,
+  variantSkin,
+  type ButtonVariant,
+  Button as SkeuoButton,
+  buttonVariants as skeuoButtonVariants,
+};

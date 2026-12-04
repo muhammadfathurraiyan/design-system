@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -81,7 +81,7 @@ export function NotificationSettings() {
               onCheckedChange={(v) => handleSelectAll(!!v)}
             />
             <FieldContent>
-              <FieldLabel>Select all</FieldLabel>
+              <FieldLabel htmlFor="notify-all">Select all</FieldLabel>
             </FieldContent>
           </Field>
           {NOTIFICATIONS.map((n) => (
@@ -92,7 +92,7 @@ export function NotificationSettings() {
                 onCheckedChange={(v) => handleToggle(n.id, !!v)}
               />
               <FieldContent>
-                <FieldLabel>{n.label}</FieldLabel>
+                <FieldLabel htmlFor={`notify-${n.id}`}>{n.label}</FieldLabel>
                 <FieldDescription>{n.description}</FieldDescription>
               </FieldContent>
             </Field>
@@ -100,7 +100,7 @@ export function NotificationSettings() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">Save Preferences</SkeuoButton>
+        <Button className="w-full">Save Preferences</Button>
       </CardFooter>
     </Card>
   )

@@ -7,7 +7,6 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/skeuo/navigation-menu";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import {
   RiCheckboxBlankCircleLine,
   RiCheckboxCircleLine,
@@ -55,12 +54,17 @@ const components: { title: string; href: string; description: string }[] = [
 
 export function NavigationMenuCard() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-1">
-        <SkeuoLabel>Navigation Menu</SkeuoLabel>
-        <span className="text-sm text-muted-foreground">
+        <h3
+          data-slot="skeuo-label"
+          className="text-shadow-skeuo-engraved text-muted-foreground text-xs font-medium tracking-widest uppercase"
+        >
+          Navigation Menu
+        </h3>
+        <p className="text-sm text-muted-foreground">
           A collection of links for navigating websites.
-        </span>
+        </p>
       </div>
       <div>
         <NavigationMenu>

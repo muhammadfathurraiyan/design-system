@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -28,7 +28,7 @@ export function FileUpload() {
         <CardDescription>Drag and drop or browse</CardDescription>
       </CardHeader>
       <CardContent>
-        <Empty className="skeuo-recessed bg-inset">
+        <Empty className="shadow-skeuo-recessed bg-skeuo-muted">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <RiUploadCloudLine />
@@ -37,7 +37,7 @@ export function FileUpload() {
             <EmptyDescription>PNG, JPG, PDF up to 10MB</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <SkeuoButton>Browse Files</SkeuoButton>
+            <Button>Browse Files</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

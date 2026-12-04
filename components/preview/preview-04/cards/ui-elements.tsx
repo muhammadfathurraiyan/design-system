@@ -40,18 +40,12 @@ import {
   ItemDescription,
   ItemTitle,
 } from "@/components/ui/skeuo/item";
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "@/components/ui/skeuo/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/skeuo/radio-group";
 import { Slider } from "@/components/ui/skeuo/slider";
 import { SkeuoSwitch } from "@/components/ui/skeuo/switch";
 import { Textarea } from "@/components/ui/skeuo/textarea";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
-import {
-  RiArrowUpSLine,
-  RiSearchLine,
-} from "@remixicon/react";
+import { Button } from "@/components/ui/skeuo/button";
+import { RiArrowUpSLine, RiSearchLine } from "@remixicon/react";
 
 export function UIElements() {
   const [sliderValue, setSliderValue] = React.useState<number[]>([500]);
@@ -71,12 +65,12 @@ export function UIElements() {
       <CardContent className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
-            <SkeuoButton>Button</SkeuoButton>
-            <SkeuoButton>Secondary</SkeuoButton>
-            <SkeuoButton className="border border-input">Outline</SkeuoButton>
-            <SkeuoButton className="bg-transparent shadow-none hover:bg-accent">
-              Ghost
-            </SkeuoButton>
+            <Button>Button</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="destructive">Destructive</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="link">Link</Button>
+            <Button variant="ghost">Ghost</Button>
           </div>
           <Item variant="outline">
             <ItemContent>
@@ -86,7 +80,7 @@ export function UIElements() {
               </ItemDescription>
             </ItemContent>
             <ItemActions className="hidden md:flex">
-              <SkeuoButton size="sm">Enable</SkeuoButton>
+              <Button size="sm">Enable</Button>
             </ItemActions>
           </Item>
         </div>
@@ -132,7 +126,7 @@ export function UIElements() {
         <div className="flex items-center gap-4">
           <AlertDialog>
             <AlertDialogTrigger
-              render={<SkeuoButton className="border border-input" />}
+              render={<Button className="border-input border" />}
             >
               <span className="hidden md:flex">Alert Dialog</span>
               <span className="flex md:hidden">Dialog</span>
@@ -152,13 +146,13 @@ export function UIElements() {
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup>
-            <SkeuoButton className="border border-input">
+            <Button className="border-input border">
               <span className="">Button Group</span>
               <span className="hidden">Group</span>
-            </SkeuoButton>
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<SkeuoButton className="border border-input" size="icon" />}
+                render={<Button className="border-input border" size="icon" />}
               >
                 <RiArrowUpSLine />
               </DropdownMenuTrigger>

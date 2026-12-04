@@ -35,13 +35,13 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-md border text-sm transition-colors duration-100 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [a]:transition-colors [a]:hover:bg-muted",
+  "group/item flex w-full flex-wrap items-center rounded-md border text-sm transition-colors duration-100 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring [a]:transition-colors [a]:hover:bg-skeuo-muted",
   {
     variants: {
       variant: {
-        default: "skeuo-raised border-transparent bg-raised",
-        outline: "skeuo-raised border-border bg-raised",
-        muted: "skeuo-recessed border-transparent bg-inset",
+        default: "shadow-skeuo-raised border-transparent bg-skeuo-background",
+        outline: "shadow-skeuo-raised border-skeuo-border bg-skeuo-background",
+        muted: "shadow-skeuo-recessed border-transparent bg-skeuo-muted",
       },
       size: {
         default: "gap-3.5 px-4 py-3.5",
@@ -143,7 +143,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-left text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "line-clamp-2 text-left text-sm leading-normal font-normal text-skeuo-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-skeuo-primary",
         className
       )}
       {...props}

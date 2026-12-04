@@ -6,7 +6,7 @@ import type { UIDataTypes, UIMessage } from "ai";
 
 import { createChat, getMessageText } from "@/lib/ai";
 import { Bubble, BubbleContent } from "@/components/ui/skeuo/bubble";
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { CodeBlock, CodeBlockContent } from "@/components/ui/skeuo/code-block";
 import { Message, MessageContent } from "@/components/ui/skeuo/message";
 import {
@@ -295,7 +295,7 @@ export function TraceCard() {
           );
         })}
         {!busy && (
-          <SkeuoButton
+          <Button
             size="sm"
             className="mt-auto self-start border border-input"
             onClick={() => {
@@ -304,7 +304,7 @@ export function TraceCard() {
             }}
           >
             Replay
-          </SkeuoButton>
+          </Button>
         )}
       </CardContent>
     </Card>

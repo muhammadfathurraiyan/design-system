@@ -6,7 +6,7 @@ import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
 
-import { SkeuoButton as Button } from "@/components/ui/skeuo/button"
+import { Button, variantSkin, type ButtonVariant } from "@/components/ui/skeuo/button"
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -177,16 +177,19 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
 function CarouselPrevious({
   className,
-  size = "icon",
+  variant = "outline",
+  size = "icon-sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & { variant?: ButtonVariant }) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
     <Button
       data-slot="carousel-previous"
+      data-variant={variant}
       size={size}
       className={cn(
+        variantSkin[variant],
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
@@ -205,16 +208,19 @@ function CarouselPrevious({
 
 function CarouselNext({
   className,
-  size = "icon",
+  variant = "outline",
+  size = "icon-sm",
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & { variant?: ButtonVariant }) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
     <Button
       data-slot="carousel-next"
+      data-variant={variant}
       size={size}
       className={cn(
+        variantSkin[variant],
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"

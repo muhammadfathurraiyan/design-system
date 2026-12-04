@@ -1,6 +1,6 @@
 "use client";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -21,15 +21,15 @@ export function ToastCard() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-2">
-          <SkeuoButton
+          <Button
             className="border border-input"
             onClick={() =>
               toast.add({ description: "Event has been created." })
             }
           >
             Default
-          </SkeuoButton>
-          <SkeuoButton
+          </Button>
+          <Button
             className="border border-input"
             onClick={() =>
               toast.add({
@@ -39,8 +39,8 @@ export function ToastCard() {
             }
           >
             Success
-          </SkeuoButton>
-          <SkeuoButton
+          </Button>
+          <Button
             className="border border-input"
             onClick={() =>
               toast.add({
@@ -50,8 +50,8 @@ export function ToastCard() {
             }
           >
             Info
-          </SkeuoButton>
-          <SkeuoButton
+          </Button>
+          <Button
             className="border border-input"
             onClick={() =>
               toast.add({
@@ -61,8 +61,8 @@ export function ToastCard() {
             }
           >
             Warning
-          </SkeuoButton>
-          <SkeuoButton
+          </Button>
+          <Button
             className="border border-input"
             onClick={() =>
               toast.add({
@@ -73,7 +73,7 @@ export function ToastCard() {
             }
           >
             Error
-          </SkeuoButton>
+          </Button>
         </div>
       </CardContent>
     </Card>

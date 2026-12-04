@@ -1,6 +1,6 @@
 "use client";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardAction,
@@ -106,7 +106,7 @@ export function MessageScrollerCard() {
               <Tooltip>
                 <TooltipTrigger
                   render={
-                    <SkeuoButton
+                    <Button
                       className="border border-input"
                       size="icon"
                       aria-label="Reset stream"
@@ -114,7 +114,7 @@ export function MessageScrollerCard() {
                       disabled={messages.length === 0 || isBusy}
                     >
                       <RiClockwise2Line />
-                    </SkeuoButton>
+                    </Button>
                   }
                 />
                 <TooltipContent>

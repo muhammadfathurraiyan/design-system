@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { Card, CardContent } from "@/components/ui/skeuo/card";
 import {
   Empty,
@@ -26,7 +26,7 @@ export function EmptyConnectBank() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <SkeuoButton>Set Up Payouts</SkeuoButton>
+            <Button>Set Up Payouts</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

@@ -1,6 +1,6 @@
 "use client";
 
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import {
   Sheet,
@@ -17,7 +17,7 @@ const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
 
 export function SheetCard() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <SkeuoLabel>Sheet</SkeuoLabel>
       <p className="text-muted-foreground text-sm">
         Edge-anchored panels for quick edits.
@@ -27,7 +27,7 @@ export function SheetCard() {
           <Sheet key={side}>
             <SheetTrigger
               render={
-                <SkeuoButton className="border border-input capitalize" />
+                <Button className="border border-input capitalize" />
               }
             >
               {side}
@@ -58,9 +58,9 @@ export function SheetCard() {
                 ))}
               </div>
               <SheetFooter>
-                <SkeuoButton type="submit">Save changes</SkeuoButton>
+                <Button type="submit">Save changes</Button>
                 <SheetClose
-                  render={<SkeuoButton className="border border-input" />}
+                  render={<Button className="border border-input" />}
                 >
                   Cancel
                 </SheetClose>

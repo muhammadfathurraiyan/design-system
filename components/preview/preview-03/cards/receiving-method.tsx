@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -34,18 +34,18 @@ export function ReceivingMethod() {
         <CardDescription>Payout Preferences</CardDescription>
         <CardTitle>Receiving Method</CardTitle>
         <CardAction>
-          <SkeuoButton
+          <Button
             size="icon"
             className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
           >
             <RiCloseLine />
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel>
+            <FieldLabel htmlFor="account-holder">
               Account Holder Name
             </FieldLabel>
             <SkeuoInput
@@ -59,7 +59,7 @@ export function ReceivingMethod() {
               defaultValue="bank"
               className="grid grid-cols-1 items-start gap-3 md:grid-cols-2"
             >
-              <FieldLabel>
+              <FieldLabel htmlFor="method-bank">
                 <Field orientation="horizontal" className="pb-2.5">
                   <RadioGroupItem value="bank" id="method-bank" />
                   <FieldContent>
@@ -68,7 +68,7 @@ export function ReceivingMethod() {
                   </FieldContent>
                 </Field>
               </FieldLabel>
-              <FieldLabel>
+              <FieldLabel htmlFor="method-paypal">
                 <Field orientation="horizontal" className="pb-2.5">
                   <RadioGroupItem value="paypal" id="method-paypal" />
                   <FieldContent>
@@ -82,15 +82,15 @@ export function ReceivingMethod() {
             </RadioGroup>
           </FieldSet>
           <Field>
-            <FieldLabel>IBAN / Account Number</FieldLabel>
+            <FieldLabel htmlFor="iban">IBAN / Account Number</FieldLabel>
             <SkeuoInput id="iban" placeholder="DE89 3704 0044 ...." />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full" disabled>
+        <Button className="w-full" disabled>
           Save Payout Settings
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

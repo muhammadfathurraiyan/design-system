@@ -1,4 +1,4 @@
-import { SkeuoButton } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button";
 import { Card, CardContent } from "@/components/ui/skeuo/card";
 import {
   Empty,
@@ -26,7 +26,7 @@ export function EmptyDistributeTrack() {
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <SkeuoButton>Create Release</SkeuoButton>
+            <Button>Create Release</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

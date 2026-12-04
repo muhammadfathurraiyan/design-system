@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -33,7 +33,7 @@ export function GithubProfile() {
         <form id="profile">
           <FieldGroup>
             <Field>
-              <FieldLabel>Name</FieldLabel>
+              <FieldLabel htmlFor="name">Name</FieldLabel>
               <SkeuoInput id="name" placeholder="shadcn" />
               <FieldDescription>
                 Your name may appear around GitHub where you contribute or are
@@ -41,7 +41,7 @@ export function GithubProfile() {
               </FieldDescription>
             </Field>
             <Field>
-              <FieldLabel>Public Email</FieldLabel>
+              <FieldLabel htmlFor="email">Public Email</FieldLabel>
               <NativeSelect id="email">
                 <NativeSelectOption value="m@shadcn.com">
                   m@shadcn.com
@@ -56,7 +56,7 @@ export function GithubProfile() {
               </FieldDescription>
             </Field>
             <Field>
-              <FieldLabel>Bio</FieldLabel>
+              <FieldLabel htmlFor="bio">Bio</FieldLabel>
               <Textarea
                 id="bio"
                 placeholder="Tell us a little bit about yourself"
@@ -70,9 +70,9 @@ export function GithubProfile() {
         </form>
       </CardContent>
       <CardFooter>
-        <SkeuoButton form="profile" className="">
+        <Button form="profile" className="">
           Save Profile
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

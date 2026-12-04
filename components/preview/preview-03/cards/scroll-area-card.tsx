@@ -24,7 +24,7 @@ export const works: Artwork[] = [
 
 export function ScrollAreaCard() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <SkeuoLabel>Scroll Area</SkeuoLabel>
       <p className="text-muted-foreground text-sm">
         Scroll left and right to see the images.

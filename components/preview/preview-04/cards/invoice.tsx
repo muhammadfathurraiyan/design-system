@@ -1,7 +1,7 @@
 "use client"
 
 import { Badge } from "@/components/ui/skeuo/badge"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -102,12 +102,12 @@ export function Invoice() {
         </Table>
       </CardContent>
       <CardFooter>
-        <SkeuoButton size="sm" className="border border-input">
+        <Button size="sm" className="border border-input">
           Download PDF
-        </SkeuoButton>
-        <SkeuoButton size="sm" className="ml-auto">
+        </Button>
+        <Button size="sm" className="ml-auto">
           Pay Now
-        </SkeuoButton>
+        </Button>
       </CardFooter>
     </Card>
   )

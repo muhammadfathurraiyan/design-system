@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -48,18 +48,18 @@ export function PayoutThreshold() {
           Set the minimum balance required before a payout is triggered.
         </CardDescription>
         <CardAction>
-          <SkeuoButton
+          <Button
             size="icon"
             className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
           >
             <RiCloseLine />
-          </SkeuoButton>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel>
+            <FieldLabel htmlFor="preferred-currency">
               Preferred Currency
             </FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
@@ -79,7 +79,7 @@ export function PayoutThreshold() {
           </Field>
           <Field>
             <div className="flex items-baseline justify-between">
-              <FieldLabel>
+              <FieldLabel htmlFor="min-payout">
                 Minimum Payout Amount
               </FieldLabel>
               <span className="text-2xl font-semibold tabular-nums">
@@ -102,7 +102,7 @@ export function PayoutThreshold() {
             </div>
           </Field>
           <Field>
-            <FieldLabel>Notes</FieldLabel>
+            <FieldLabel htmlFor="payout-notes">Notes</FieldLabel>
             <Textarea
               id="payout-notes"
               placeholder="Add any notes for this payout configuration..."
@@ -112,7 +112,7 @@ export function PayoutThreshold() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">Save Threshold</SkeuoButton>
+        <Button className="w-full">Save Threshold</Button>
       </CardFooter>
     </Card>
   )

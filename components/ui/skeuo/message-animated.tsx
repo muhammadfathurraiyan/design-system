@@ -105,7 +105,7 @@ function MessageAnimatedRow({
             return (
               <div
                 key={part.key}
-                className="w-full border-l-2 border-muted-foreground/30 pl-3 text-muted-foreground"
+                className="w-full border-l-2 border-skeuo-muted-foreground/30 pl-3 text-skeuo-muted-foreground"
               >
                 <div className="mb-1 flex items-center gap-1.5 text-xs font-medium">
                   <RiBrain2Line className="size-3.5" />

@@ -7,7 +7,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/skeuo/avatar"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -61,7 +61,7 @@ export function AssignIssue() {
           <Tooltip>
             <TooltipTrigger
               render={
-                <SkeuoButton
+                <Button
                   size="icon"
                   className="size-8 border border-input"
                 />

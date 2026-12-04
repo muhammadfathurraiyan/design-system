@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  SkeuoButton,
+  Button,
 } from "@/components/ui/skeuo/button";
 import {
   Card,
@@ -42,7 +42,7 @@ export function AccountAccess() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel>Email Address</FieldLabel>
+            <FieldLabel htmlFor="email-address">Email Address</FieldLabel>
             <SkeuoInput
               id="email-address"
               type="email"
@@ -51,7 +51,7 @@ export function AccountAccess() {
           </Field>
           <Field>
             <div className="flex items-center justify-between">
-              <FieldLabel>
+              <FieldLabel htmlFor="current-password">
                 Current Password
               </FieldLabel>
               <a
@@ -70,10 +70,10 @@ export function AccountAccess() {
         </FieldGroup>
       </CardContent>
       <CardFooter className="flex-col gap-4">
-        <SkeuoButton className="w-full">
+        <Button className="w-full">
           <RiLockLine />
           Update Security
-        </SkeuoButton>
+        </Button>
         <Item variant="muted" render={<a href="#" />}>
           <ItemMedia variant="icon">
             <RiErrorWarningLine className="text-destructive" />

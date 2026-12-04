@@ -48,7 +48,7 @@ export function IconPreviewGrid() {
           {PREVIEW_ICONS.map((Icon, index) => (
             <div
               key={index}
-              className="skeuo-recessed bg-inset flex size-8 items-center justify-center rounded-md *:[svg]:size-4"
+              className="shadow-skeuo-recessed bg-skeuo-muted flex size-8 items-center justify-center rounded-md *:[svg]:size-4"
             >
               <Icon />
             </div>

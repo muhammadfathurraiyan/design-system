@@ -1,13 +1,13 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import { Field, FieldGroup } from "@/components/ui/skeuo/field"
 import { SkeuoInput } from "@/components/ui/skeuo/input"
 import { SkeuoLabel } from "@/components/ui/skeuo/label"
 
 export function NewMilestone() {
   return (
-    <div className="skeuo-raised bg-raised flex flex-col gap-4 rounded-lg p-4">
+    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
       <div className="flex flex-col gap-1">
         <SkeuoLabel>Set a new milestone</SkeuoLabel>
         <span className="text-sm text-muted-foreground">
@@ -35,10 +35,10 @@ export function NewMilestone() {
         </div>
       </FieldGroup>
       <div className="flex flex-col gap-2">
-        <SkeuoButton className="w-full">Create Goal</SkeuoButton>
-        <SkeuoButton className="w-full border border-input">
+        <Button className="w-full">Create Goal</Button>
+        <Button className="w-full border border-input">
           Cancel
-        </SkeuoButton>
+        </Button>
       </div>
     </div>
   )

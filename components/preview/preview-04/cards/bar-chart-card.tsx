@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -123,7 +123,7 @@ export function BarChartCard() {
         </div>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">View report</SkeuoButton>
+        <Button className="w-full">View report</Button>
       </CardFooter>
     </Card>
   )

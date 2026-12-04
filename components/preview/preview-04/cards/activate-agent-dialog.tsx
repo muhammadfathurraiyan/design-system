@@ -2,7 +2,7 @@
 
 import { Alert, AlertDescription } from "@/components/ui/skeuo/alert"
 import { Badge } from "@/components/ui/skeuo/badge"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -90,8 +90,8 @@ export function ActivateAgentDialog() {
         </Alert>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <SkeuoButton className="border border-input">Cancel</SkeuoButton>
-        <SkeuoButton className="">Enable with $100 credits</SkeuoButton>
+        <Button className="border border-input">Cancel</Button>
+        <Button className="">Enable with $100 credits</Button>
       </CardFooter>
     </Card>
   )

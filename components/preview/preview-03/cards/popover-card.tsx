@@ -1,6 +1,6 @@
 "use client"
 
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -34,7 +34,7 @@ export function PopoverCard() {
             <Popover>
               <PopoverTrigger
                 render={
-                  <SkeuoButton className="border border-input shadow-none" />
+                  <Button className="border border-input shadow-none" />
                 }
               >
                 <RiSettings3Line data-icon="inline-start" />
@@ -49,7 +49,7 @@ export function PopoverCard() {
                 </PopoverHeader>
                 <div className="flex flex-col gap-3">
                   <Field>
-                    <FieldLabel>
+                    <FieldLabel htmlFor="popover-category">
                       Category
                     </FieldLabel>
                     <SkeuoInput
@@ -59,7 +59,7 @@ export function PopoverCard() {
                     />
                   </Field>
                   <Field>
-                    <FieldLabel>Period</FieldLabel>
+                    <FieldLabel htmlFor="popover-period">Period</FieldLabel>
                     <SkeuoInput
                       id="popover-period"
                       placeholder="Last 30 days"
@@ -73,7 +73,7 @@ export function PopoverCard() {
           <Field>
             <FieldLabel>Scheduled</FieldLabel>
             <Popover>
-              <PopoverTrigger render={<SkeuoButton />}>
+              <PopoverTrigger render={<Button />}>
                 <RiCalendarLine data-icon="inline-start" />
                 Aug 24, 2026
               </PopoverTrigger>
@@ -84,9 +84,9 @@ export function PopoverCard() {
                     Funds settle two business days after the batch closes.
                   </PopoverDescription>
                 </PopoverHeader>
-                <SkeuoButton size="sm" className="w-full">
+                <Button size="sm" className="w-full">
                   Reschedule
-                </SkeuoButton>
+                </Button>
               </PopoverContent>
             </Popover>
           </Field>

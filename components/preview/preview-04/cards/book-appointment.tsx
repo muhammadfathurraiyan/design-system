@@ -5,7 +5,7 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/components/ui/skeuo/alert"
-import { SkeuoButton } from "@/components/ui/skeuo/button"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -48,7 +48,7 @@ export function BookAppointment() {
         </Alert>
       </CardContent>
       <CardFooter>
-        <SkeuoButton className="w-full">Book Appointment</SkeuoButton>
+        <Button className="w-full">Book Appointment</Button>
       </CardFooter>
     </Card>
   )
