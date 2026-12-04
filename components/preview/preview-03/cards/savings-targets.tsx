@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/skeuo/progress";
 export function SavingsTargets() {
   return (
     <div className="grid grid-cols-2 gap-(--gap)">
-      <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
+      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <SkeuoLabel>Savings Targets</SkeuoLabel>
@@ -65,7 +65,7 @@ export function SavingsTargets() {
           You have not met your targets for this year.
         </p>
       </div>
-      <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
+      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
         <SkeuoLabel>Buy Investment</SkeuoLabel>
         <FieldGroup className="flex-1">
           <Field>

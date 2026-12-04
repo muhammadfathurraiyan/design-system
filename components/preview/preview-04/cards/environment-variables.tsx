@@ -25,7 +25,7 @@ export function EnvironmentVariables() {
         ].map((env) => (
           <div
             key={env.key}
-            className="shadow-skeuo-recessed flex items-center gap-2 rounded-md bg-skeuo-muted px-2.5 py-2 font-mono text-xs"
+            className=" flex items-center gap-2 rounded-md bg-skeuo-muted px-2.5 py-2 font-mono text-xs"
           >
             <span className="font-medium">{env.key}</span>
             <span className="ml-auto text-muted-foreground">

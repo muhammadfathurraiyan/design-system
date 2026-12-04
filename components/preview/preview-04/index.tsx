@@ -53,7 +53,7 @@ export function Preview04() {
           className="bg-skeuo-background grid w-[2400px] grid-cols-7 items-start gap-(--gap) p-(--gap) md:w-[3000px] *:[div]:gap-(--gap)"
           data-slot="capture-target"
         >
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <StyleOverview />
             <TypographySpecimen />
             <div className="md:hidden">
@@ -65,7 +65,7 @@ export function Preview04() {
             <ToastCard />
             <BubbleCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <IconPreviewGrid />
             <div className="hidden w-full md:flex">
               <UIElements />
@@ -74,7 +74,7 @@ export function Preview04() {
             <ShippingAddress />
             <CommandMenuCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <EnvironmentVariables />
             <BarChartCard />
             <InviteTeam />
@@ -82,7 +82,7 @@ export function Preview04() {
             <InputOtpCard />
             <QuestionnaireCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <SkeletonLoading />
             <PieChartCard />
             <NoTeamMembers />
@@ -91,7 +91,7 @@ export function Preview04() {
             <DirectionCard />
             <CodeBlockCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <FeedbackForm />
             <BookAppointment />
             <SleepReport />
@@ -99,7 +99,7 @@ export function Preview04() {
             <MarkerCard />
             <TraceCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <WeeklyFitnessSummary />
             <FileUpload />
             <AnalyticsCard />
@@ -107,7 +107,7 @@ export function Preview04() {
             <Shortcuts />
             <AttachmentCard />
           </div>
-          <div className="flex flex-col p-px [contain-intrinsic-size:380px_1200px] [content-visibility:auto]">
+          <div className="flex flex-col p-4">
             <AnomalyAlert />
             <LiveWaveformCard />
             <Visitors />

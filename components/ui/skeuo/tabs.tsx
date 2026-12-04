@@ -27,7 +27,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "shadow-skeuo-recessed bg-skeuo-muted",
+        default: " bg-skeuo-muted",
         line: "gap-1 bg-transparent",
       },
     },
@@ -73,7 +73,7 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
     <TabsPrimitive.Panel
       data-slot="tabs-content"
       className={cn(
-        "shadow-skeuo-recessed flex-1 rounded-lg bg-skeuo-muted text-sm outline-none",
+        " flex-1 rounded-lg bg-skeuo-muted text-sm outline-none",
         className
       )}
       {...props}

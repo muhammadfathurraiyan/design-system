@@ -12,7 +12,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
       <table
         data-slot="table"
         className={cn(
-          "w-full caption-bottom text-sm shadow-skeuo-raised bg-skeuo-background",
+          "w-full caption-bottom text-sm shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background",
           className
         )}
         {...props}
@@ -25,7 +25,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("shadow-skeuo-recessed bg-skeuo-muted [&_tr]:border-b", className)}
+      className={cn(" bg-skeuo-muted [&_tr]:border-b", className)}
       {...props}
     />
   )
@@ -46,7 +46,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "border-t shadow-skeuo-recessed bg-skeuo-muted font-medium [&>tr]:last:border-b-0",
+        "border-t  bg-skeuo-muted font-medium [&>tr]:last:border-b-0",
         className
       )}
       {...props}

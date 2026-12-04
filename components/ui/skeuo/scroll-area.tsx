@@ -38,14 +38,14 @@ function ScrollBar({
       data-orientation={orientation}
       orientation={orientation}
       className={cn(
-        "shadow-skeuo-recessed flex touch-none rounded-lg bg-skeuo-muted p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
+        " flex touch-none rounded-lg bg-skeuo-muted p-px transition-colors select-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent",
         className
       )}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="shadow-skeuo-raised-sm relative flex-1 rounded-full bg-skeuo-background"
+        className="shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background relative flex-1 rounded-full bg-skeuo-background"
       />
     </ScrollAreaPrimitive.Scrollbar>
   )

@@ -56,3 +56,13 @@ focus). Execute phase by phase; `[P]` marks parallel-safe tasks.
       destructive, link) with hover/active behavior mirroring the flat
       button, skinned skeuomorphically — traces US2, US2b, US4
 - [x] T15 Gates for the button change: tsc, eslint, build — traces FR-3
+
+## Phase 5 — Per-component fill & shadow audit (follow-up)
+
+- [x] T16 Scan every skeuo component's background fill (caps vs wells vs
+      inverted vs transparent) and ensure each has an appropriate custom
+      `shadow-skeuo-*` recipe for that fill; add dedicated tokens/recipes
+      where the generic ones read wrong (e.g. black/white/primary caps) —
+      traces US2b, US3
+- [x] T17 Report and fix anomalies found during the scan; gates re-run —
+      traces FR-1, FR-3

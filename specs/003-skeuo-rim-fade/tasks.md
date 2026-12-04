@@ -1,0 +1,25 @@
+# Tasks: Rim & Fade Depth for All Skeuomorphic Components
+
+**Input**: [spec.md](./spec.md) + [plan.md](./plan.md)
+
+## Phase 1 — Tokens and utilities
+
+- [x] T1 Add the per-fill fade shade tokens to `app/globals.css` (both
+      themes, full 3-component oklch) — traces FR-2, NFR-2
+- [x] T2 Rework `skeuo-fill-fade` to target `--skeuo-fade-shade` and add the
+      `skeuo-fade-<fill>` pairing utilities that set the shade per fill —
+      traces FR-2, FR-3
+
+## Phase 2 — Sweep
+
+- [x] T3 Sweep all skeuo components: add `skeuo-fill-fade` (+ matching
+      `skeuo-fade-<fill>`) to every raised-fill element; never on wells,
+      transparent/quiet elements, or `primary`-filled caps — traces FR-1,
+      FR-2
+
+## Phase 3 — Gates
+
+- [x] T4 tsc / eslint / build; verify computed `::after` gradients per fill
+      in the browser; no raw colors, no 2-component oklch — traces FR-4
+- [x] T5 Sync `docs/skeuomorphism.md` and the constitution (per-fill fade
+      shades, black-fill degradation) — traces FR-4

@@ -7,7 +7,7 @@ import { SkeuoLabel } from "@/components/ui/skeuo/label"
 
 export function NewMilestone() {
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
       <div className="flex flex-col gap-1">
         <SkeuoLabel>Set a new milestone</SkeuoLabel>
         <span className="text-sm text-muted-foreground">

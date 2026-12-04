@@ -107,7 +107,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-skeuo-background px-4 py-3.5 text-start text-sm shadow-skeuo-raised-sm transition-colors outline-none select-none hover:bg-skeuo-muted/50 has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-skeuo-primary data-invalid:outline-2 data-invalid:outline-skeuo-destructive data-checked:bg-skeuo-muted",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-md bg-skeuo-background px-4 py-3.5 text-start text-sm shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background transition-colors outline-none select-none hover:bg-skeuo-muted/50 has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-skeuo-primary data-invalid:outline-2 data-invalid:outline-skeuo-destructive data-checked:bg-skeuo-muted",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -136,7 +136,7 @@ function QuestionnaireChoice({
       </QuestionnairePrimitive.ChoiceLabel>
       <QuestionnairePrimitive.ChoiceShortcut
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md bg-skeuo-background shadow-skeuo-raised-sm font-mono text-[0.625rem] leading-none font-medium text-skeuo-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md bg-skeuo-background shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background font-mono text-[0.625rem] leading-none font-medium text-skeuo-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
   )
@@ -167,7 +167,7 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "h-9 min-h-11 w-full min-w-0 rounded-md bg-skeuo-muted px-2.5 py-1 text-base shadow-skeuo-recessed transition-[color,background-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive sm:min-h-0 md:text-sm",
+          "h-9 min-h-11 w-full min-w-0 rounded-md bg-skeuo-muted px-2.5 py-1 text-base  transition-[color,background-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive sm:min-h-0 md:text-sm",
           "selection:bg-skeuo-primary selection:text-skeuo-primary-foreground placeholder:text-skeuo-muted-foreground",
           className
         )}

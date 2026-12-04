@@ -23,7 +23,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1 rounded-lg bg-skeuo-muted shadow-skeuo-recessed", className)}
+      className={cn("flex items-center gap-1 rounded-lg bg-skeuo-muted ", className)}
       {...props}
     />
   )
@@ -47,7 +47,7 @@ function PaginationLink({
   return (
     <Button
       size={size}
-      className={cn("bg-skeuo-background shadow-skeuo-raised-sm text-skeuo-foreground data-[active=true]:bg-skeuo-muted data-[active=true]:shadow-skeuo-recessed data-[active=true]:translate-y-px", className)}
+      className={cn("bg-skeuo-background shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background text-skeuo-foreground data-[active=true]:bg-skeuo-muted data-[active=true] data-[active=true]:translate-y-px", className)}
       nativeButton={false}
       render={
         <a

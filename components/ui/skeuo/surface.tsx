@@ -7,8 +7,8 @@ import { cn } from "cn"
 const surfaceVariants = cva("", {
   variants: {
     variant: {
-      raised: "shadow-skeuo-raised bg-skeuo-background",
-      inset: "shadow-skeuo-recessed bg-skeuo-muted",
+      raised: "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background",
+      inset: " bg-skeuo-muted",
     },
   },
   defaultVariants: {
@@ -45,7 +45,7 @@ function SkeuoReadout({
     <div
       data-slot="skeuo-readout"
       className={cn(
-        "shadow-skeuo-recessed bg-skeuo-muted text-skeuo-foreground rounded-lg px-3 py-2 font-semibold tabular-nums",
+        " bg-skeuo-muted text-skeuo-foreground rounded-lg px-3 py-2 font-semibold tabular-nums",
         className
       )}
       {...props}

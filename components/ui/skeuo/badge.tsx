@@ -8,7 +8,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-skeuo-primary text-skeuo-primary-foreground [a]:hover:bg-skeuo-primary/80",
+        default: "shadow-skeuo-raised-primary-sm bg-skeuo-primary text-skeuo-primary-foreground [a]:hover:bg-skeuo-primary/80",
         secondary:
           "bg-skeuo-secondary text-skeuo-secondary-foreground [a]:hover:bg-skeuo-secondary/80",
         destructive:

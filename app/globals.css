@@ -45,8 +45,19 @@
   --shadow-strong: oklch(0.443 0.042 264 / 0.35);
 
   /* raised-element shadows — darker in light, lighter in dark */
+  /* per-fill fade shades — a darker tone of each fill (fade end color) */
+  --skeuo-fade-background: oklch(0.94 0 0);
+  --skeuo-fade-surface: oklch(0.87 0 0);
+  --skeuo-fade-secondary: oklch(0.93 0 0);
+  --skeuo-fade-destructive: oklch(0.48 0.2 27.3);
+  --skeuo-fade-foreground: oklch(0.07 0 0);
+  --skeuo-fill-shade: oklch(0 0 0 / 0.09); /* generic fallback shade */
   --skeuo-shadow-soft: oklch(0.55 0.033 264.3 / 0.5);
   --skeuo-shadow-strong: oklch(0.35 0.042 264 / 0.5);
+
+  /* button cap shadows (black/white caps) */
+  --skeuo-btn-shadow-soft: oklch(0.45 0.033 264.3 / 0.55);
+  --skeuo-btn-shadow-strong: oklch(0.25 0.042 264 / 0.55);
 
   /* skeuo color namespace — independent of the shadcn palette (values may
      mirror it, but skeuo components reference only these) */
@@ -56,17 +67,20 @@
   --skeuo-muted-foreground: oklch(0.556 0 0);
   --skeuo-accent: oklch(0.985 0 0);
   --skeuo-accent-foreground: oklch(0.205 0 0);
-  --skeuo-primary: oklch(0.205 0 0);
-  --skeuo-primary-foreground: oklch(0.985 0 0);
-  --skeuo-secondary: oklch(0.985 0 0);
+  --skeuo-primary: oklch(0.97 0 0); /* lighter than the card surface */
+  --skeuo-primary-foreground: oklch(0.205 0 0);
+  --skeuo-secondary: oklch(1 0 0);
   --skeuo-secondary-foreground: oklch(0.205 0 0);
   --skeuo-destructive: oklch(0.577 0.245 27.325);
+  --skeuo-destructive-foreground: oklch(0.985 0 0);
   --skeuo-border: oklch(0.922 0 0);
   --skeuo-input: oklch(0.922 0 0);
   --skeuo-ring: oklch(0.708 0 0);
   --skeuo-popover-foreground: oklch(0.145 0 0);
   --skeuo-card-foreground: oklch(0.145 0 0);
   --skeuo-surface: oklch(0.92 0 0);
+  --skeuo-surface-hi: oklch(0.945 0 0); /* fill gradient top stop */
+  --skeuo-surface-lo: oklch(0.905 0 0); /* fill gradient bottom stop */
   --skeuo-sidebar-foreground: oklch(0.145 0 0);
   --skeuo-sidebar-accent: oklch(0.985 0 0);
   --skeuo-sidebar-accent-foreground: oklch(0.205 0 0);
@@ -106,13 +120,22 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 
-  --highlight: oklch(1 0 0 / 0.14);
+  --highlight: oklch(1 0 0 / 0.3);
   --highlight-inverted: oklch(100% 0.00011 271.152);
   --edge-light: oklch(1 0 0 / 0.08);
   --shadow-soft: oklch(0.111 0.007 260.6 / 0.5);
   --shadow-strong: oklch(0.111 0.007 260.6 / 0.6);
-  --skeuo-shadow-soft: oklch(0 0 / 0.25);
-  --skeuo-shadow-strong: oklch(0 0 / 0.3);
+  /* dark mode: shadow falls as a soft LIGHT halo, lighter than the base bg */
+  --skeuo-fade-background: oklch(0.05 0 0);
+  --skeuo-fade-surface: oklch(0.21 0 0);
+  --skeuo-fade-secondary: oklch(0.85 0 0);
+  --skeuo-fade-destructive: oklch(0.58 0.17 22.2);
+  --skeuo-fade-foreground: oklch(0.9 0 0);
+  --skeuo-fill-shade: oklch(0 0 0 / 0.4);
+  --skeuo-shadow-soft: oklch(1 0 0 / 0.14);
+  --skeuo-shadow-strong: oklch(0 0 0 / 0.5);
+  --skeuo-btn-shadow-soft: oklch(1 0 0 / 0.16);
+  --skeuo-btn-shadow-strong: oklch(0 0 0 / 0.55);
 
   --skeuo-background: oklch(0.09 0 0);
   --skeuo-foreground: oklch(0.985 0 0);
@@ -120,17 +143,20 @@
   --skeuo-muted-foreground: oklch(0.708 0 0);
   --skeuo-accent: oklch(0.205 0 0);
   --skeuo-accent-foreground: oklch(0.985 0 0);
-  --skeuo-primary: oklch(0.922 0 0);
-  --skeuo-primary-foreground: oklch(0.205 0 0);
-  --skeuo-secondary: oklch(0.205 0 0);
-  --skeuo-secondary-foreground: oklch(0.985 0 0);
+  --skeuo-primary: oklch(0.35 0 0); /* lighter than the card surface */
+  --skeuo-primary-foreground: oklch(0.985 0 0);
+  --skeuo-secondary: oklch(1 0 0);
+  --skeuo-secondary-foreground: oklch(0.205 0 0);
   --skeuo-destructive: oklch(0.704 0.191 22.216);
+  --skeuo-destructive-foreground: oklch(0.985 0 0);
   --skeuo-border: oklch(1 0 0 / 10%);
   --skeuo-input: oklch(1 0 0 / 15%);
   --skeuo-ring: oklch(0.556 0 0);
   --skeuo-popover-foreground: oklch(0.985 0 0);
   --skeuo-card-foreground: oklch(0.985 0 0);
   --skeuo-surface: oklch(0.26 0 0);
+  --skeuo-surface-hi: oklch(0.29 0 0);
+  --skeuo-surface-lo: oklch(0.24 0 0);
   --skeuo-sidebar-foreground: oklch(0.985 0 0);
   --skeuo-sidebar-accent: oklch(0.205 0 0);
   --skeuo-sidebar-accent-foreground: oklch(0.985 0 0);
@@ -192,6 +218,7 @@
   --color-skeuo-secondary: var(--skeuo-secondary);
   --color-skeuo-secondary-foreground: var(--skeuo-secondary-foreground);
   --color-skeuo-destructive: var(--skeuo-destructive);
+  --color-skeuo-destructive-foreground: var(--skeuo-destructive-foreground);
   --color-skeuo-border: var(--skeuo-border);
   --color-skeuo-input: var(--skeuo-input);
   --color-skeuo-ring: var(--skeuo-ring);
@@ -206,21 +233,15 @@
     --skeuo-sidebar-accent-foreground
   );
   --color-skeuo-sidebar-border: var(--skeuo-sidebar-border);
-  --shadow-skeuo-raised:
-    inset 0 1px 0 0 var(--highlight), /* top rim catch-light */
-    0 1px 2px 0 var(--skeuo-shadow-soft), /* contact shadow */
-    0 4px 12px -2px var(--skeuo-shadow-strong); /* ambient, straight down */
-  --shadow-skeuo-raised-sm:
-    inset 0 1px 0 0 var(--highlight), 0 1px 2px 0 var(--skeuo-shadow-soft),
-    0 2px 4px -1px var(--skeuo-shadow-strong);
-  /* Raised cap on a theme-inverted fill — inverted rim */
-  --shadow-skeuo-raised-inverted:
-    inset 0 1px 0 0 var(--highlight-inverted), 0 1px 2px 0 var(--skeuo-shadow-soft),
-    0 4px 12px -2px var(--skeuo-shadow-strong);
-  --shadow-skeuo-recessed:
-    inset 0 2px 4px 0 var(--shadow-soft),
-    /* inner top shade */ inset 0 -1px 0 0 var(--edge-light); /* inner bottom bounce */
-  --text-shadow-skeuo-engraved: 0 1px 0 var(--highlight);
+  --shadow-skeuo-raised: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-raised-sm: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-raised-primary: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-raised-secondary: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-raised-primary-sm: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-raised-inverted: inset 0 1px 0 0 var(--highlight-inverted);
+  --shadow-skeuo-card: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-popover: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-sidebar: inset 0 1px 0 0 var(--highlight);
 }
 
 @layer base {
@@ -237,4 +258,52 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+
+/* Skeuomorphic depth: plain inset top-rim (the catch-light), defined as
+   Tailwind shadow theme variables in @theme inline. */
+/* Standalone fill fade: add skeuo-fill-fade to any element's className to
+   get the bottom-darkening ::after overlay */
+@utility skeuo-fill-fade {
+  position: relative;
+  isolation: isolate; /* fade paints above the fill, below the content */
+    &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      oklch(0 0 0 / 0) 35%,
+      var(--skeuo-fade-shade, var(--skeuo-fill-shade))
+    );
+  }
+
+}
+
+/* Fade shade pairing utilities — set the fade end color to a darker tone of
+   the element's own fill. Pair skeuo-fill-fade with the one matching the
+   element's bg-skeuo-* fill. Black (primary) fills have no shade: the fade
+   degrades to nothing. */
+@utility skeuo-fade-background {
+  --skeuo-fade-shade: var(--skeuo-fade-background);
+}
+
+@utility skeuo-fade-surface {
+  --skeuo-fade-shade: var(--skeuo-fade-surface);
+}
+
+@utility skeuo-fade-secondary {
+  --skeuo-fade-shade: var(--skeuo-fade-secondary);
+}
+
+@utility skeuo-fade-destructive {
+  --skeuo-fade-shade: var(--skeuo-fade-destructive);
+}
+
+@utility skeuo-fade-foreground {
+  --skeuo-fade-shade: var(--skeuo-fade-foreground);
 }

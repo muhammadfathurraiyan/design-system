@@ -418,7 +418,7 @@ const BarVisualizerComponent = React.forwardRef<
         className={cn(
           "relative flex justify-center gap-1.5",
           centerAlign ? "items-center" : "items-end",
-          "shadow-skeuo-recessed h-32 w-full overflow-hidden rounded-lg bg-skeuo-muted p-4",
+          " h-32 w-full overflow-hidden rounded-lg bg-skeuo-muted p-4",
           className
         )}
         style={{

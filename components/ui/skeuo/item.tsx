@@ -39,9 +39,9 @@ const itemVariants = cva(
   {
     variants: {
       variant: {
-        default: "shadow-skeuo-raised border-transparent bg-skeuo-background",
-        outline: "shadow-skeuo-raised border-skeuo-border bg-skeuo-background",
-        muted: "shadow-skeuo-recessed border-transparent bg-skeuo-muted",
+        default: "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background border-transparent bg-skeuo-background",
+        outline: "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background border-skeuo-border bg-skeuo-background",
+        muted: " border-transparent bg-skeuo-muted",
       },
       size: {
         default: "gap-3.5 px-4 py-3.5",

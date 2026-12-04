@@ -13,13 +13,13 @@ export function RollerShades() {
     position[0] <= 10 ? "open" : position[0] >= 90 ? "closed" : "half"
 
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-0.5">
         <SkeuoLabel>Living Room</SkeuoLabel>
         <span className="text-muted-foreground text-sm">Roller Shades</span>
       </div>
       <div className="flex flex-col gap-4">
-        <div className="shadow-skeuo-recessed bg-skeuo-muted flex h-32 flex-col overflow-hidden rounded-lg">
+        <div className=" bg-skeuo-muted flex h-32 flex-col overflow-hidden rounded-lg">
           <div
             className="bg-muted-foreground transition-all duration-300"
             style={{ height: `${position[0]}%` }}

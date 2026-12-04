@@ -4,7 +4,7 @@ import { Spinner } from "@/components/ui/skeuo/spinner";
 
 export function SyncingState() {
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col rounded-lg p-4">
       <Empty className="p-4">
         <EmptyHeader>
           <EmptyMedia variant="icon">

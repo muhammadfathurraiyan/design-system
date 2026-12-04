@@ -23,7 +23,7 @@ export function ToggleCard() {
   const [pressed, setPressed] = React.useState<string[]>(["bold"])
 
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <div className="flex flex-col gap-0.5">
         <SkeuoLabel>Toggle</SkeuoLabel>
         <span className="text-muted-foreground text-sm">

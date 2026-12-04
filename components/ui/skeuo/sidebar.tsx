@@ -242,7 +242,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-skeuo-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-skeuo-raised"
+          className="flex size-full flex-col bg-skeuo-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-skeuo-sidebar skeuo-fill-fade skeuo-fade-surface"
         >
           {children}
         </div>
@@ -309,7 +309,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-skeuo-popover md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-skeuo-raised md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "relative flex w-full flex-1 flex-col bg-skeuo-popover md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-skeuo-popover skeuo-fill-fade skeuo-fade-surface md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -483,7 +483,7 @@ const sidebarMenuButtonVariants = cva(
       variant: {
         default: "hover:bg-skeuo-sidebar-accent hover:text-skeuo-sidebar-accent-foreground",
         outline:
-          "shadow-skeuo-raised-sm bg-skeuo-background hover:bg-skeuo-sidebar-accent hover:text-skeuo-sidebar-accent-foreground",
+          "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background bg-skeuo-background hover:bg-skeuo-sidebar-accent hover:text-skeuo-sidebar-accent-foreground",
       },
       size: {
         default: "h-8 text-sm",

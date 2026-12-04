@@ -7,14 +7,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "shadow-skeuo-raised bg-skeuo-background text-skeuo-foreground hover:opacity-80",
+        default:
+          "shadow-skeuo-raised-primary bg-skeuo-primary text-skeuo-primary-foreground hover:opacity-80",
         secondary:
-          "shadow-skeuo-raised-inverted bg-skeuo-foreground text-skeuo-background hover:opacity-80",
+          "shadow-skeuo-raised-secondary skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground hover:opacity-80",
         outline:
-          "bg-skeuo-secondary text-skeuo-foreground hover:bg-skeuo-secondary/15 border border-skeuo-border",
-        ghost: "bg-transparent hover:bg-skeuo-secondary",
+          "border-skeuo-border bg-skeuo-muted border hover:bg-muted/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+        ghost: "bg-transparent hover:bg-skeuo-muted",
         destructive:
-          "shadow-skeuo-raised bg-skeuo-background text-skeuo-destructive hover:bg-skeuo-destructive/15",
+          "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-destructive bg-skeuo-destructive text-skeuo-destructive-foreground hover:opacity-80",
         link: "bg-transparent underline-offset-4 hover:underline",
       },
       size: {
@@ -57,7 +58,7 @@ function Button({
       data-pressed={pressed || undefined}
       aria-pressed={pressed}
       className={cn(
-        "data-pressed:shadow-skeuo-recessed data-pressed:translate-y-px",
+        "data-pressed:translate-y-px",
         buttonVariants({ variant, size, className }),
       )}
       {...props}
@@ -72,8 +73,9 @@ function Button({
 const variantSkin = {
   default: "",
   outline: "border border-skeuo-input",
-  secondary: "shadow-skeuo-recessed bg-skeuo-muted",
-  ghost: "bg-transparent shadow-none hover:bg-skeuo-accent hover:text-skeuo-foreground",
+  secondary: " bg-skeuo-muted",
+  ghost:
+    "bg-transparent shadow-none hover:bg-skeuo-accent hover:text-skeuo-foreground",
   destructive: "text-skeuo-destructive",
   link: "text-skeuo-primary underline-offset-4 hover:underline",
 } as const;

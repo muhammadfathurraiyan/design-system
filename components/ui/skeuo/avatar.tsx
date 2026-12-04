@@ -16,7 +16,7 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "shadow-skeuo-raised-sm group/avatar relative flex size-8 shrink-0 rounded-full bg-skeuo-background select-none after:absolute after:inset-0 after:rounded-full after:border after:border-skeuo-input data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background group/avatar relative flex size-8 shrink-0 rounded-full bg-skeuo-background select-none after:absolute after:inset-0 after:rounded-full after:border after:border-skeuo-input data-[size=lg]:size-10 data-[size=sm]:size-6",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "shadow-skeuo-raised-sm relative flex size-8 shrink-0 items-center justify-center rounded-full bg-skeuo-background text-sm text-skeuo-muted-foreground ring-2 ring-skeuo-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background relative flex size-8 shrink-0 items-center justify-center rounded-full bg-skeuo-background text-sm text-skeuo-muted-foreground ring-2 ring-skeuo-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
         className
       )}
       {...props}

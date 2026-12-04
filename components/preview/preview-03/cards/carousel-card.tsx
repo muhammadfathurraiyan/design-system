@@ -45,7 +45,7 @@ export function CarouselCard() {
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide.id}>
-                <div className="shadow-skeuo-recessed bg-skeuo-muted mx-4 flex h-50 flex-col justify-end gap-1 rounded-lg p-4">
+                <div className=" bg-skeuo-muted mx-4 flex h-50 flex-col justify-end gap-1 rounded-lg p-4">
                   <span className="text-sm font-medium">{slide.title}</span>
                   <span className="text-muted-foreground text-sm">
                     {slide.body}

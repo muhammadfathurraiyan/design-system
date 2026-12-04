@@ -13,9 +13,8 @@
 3. **Token-driven depth.** Colors and shadows come only from the tokens in §3.
    Depth recipes are Tailwind theme shadow variables in `app/globals.css`
    (`--shadow-skeuo-raised`, `--shadow-skeuo-raised-sm`,
-   `--shadow-skeuo-raised-inverted`, `--shadow-skeuo-recessed`) yielding the
-   shared classes `shadow-skeuo-*`, plus the engraved text shadow
-   `text-shadow-skeuo-engraved`. No raw color values, no ad-hoc `box-shadow`
+   `--shadow-skeuo-raised-inverted`, plus the fill-specific card/popover/
+   sidebar/button recipes) yielding the shared classes `shadow-skeuo-*`. No raw color values, no ad-hoc `box-shadow`
    stacks, no `dark:` color overrides inside components.
 4. **Solid over textured.** No noise images, leather, brushed-metal textures,
    gradients, or glass blur. The industrial soft look is solid fills + dual
@@ -42,7 +41,7 @@ Every skeuomorphic component draws from exactly these tokens, defined in
 |---|---|---|
 | `--highlight` | Top rim catch-light | via `skeuo-*` utilities |
 | `--highlight-inverted` | Rim for theme-inverted caps | via `shadow-skeuo-raised-inverted` |
-| `--edge-light` | Inner bottom-right light bounce | via `shadow-skeuo-recessed` |
+| `--edge-light` | Inner bottom-right light bounce | (reserved) |
 | `--shadow-soft` / `--shadow-strong` | Contact and ambient drop shadows | via `skeuo-*` utilities |
 
 **Shadow budget:** at most 3 layers per element. A 3-layer raised element is
@@ -60,6 +59,10 @@ recessed wells use `bg-skeuo-muted`, theme-inverted caps use
 `bg-skeuo-foreground`; there are no separate surface tokens (prefixed `skeuo`), even when a value matches a shadcn
 token. They are exposed through `@theme inline` as `--color-skeuo-*`, yielding
 `text-skeuo-foreground`, `bg-skeuo-accent`, `border-skeuo-input`, etc.
+The bottom fade (`skeuo-fill-fade` + `skeuo-fade-<fill>`) darkens toward a
+darker tone of the element's own fill via `--skeuo-fade-shade`; black fills
+and wells never fade.
+
 Skeuomorphic components MUST NOT use shadcn semantic color classes
 (`text-muted-foreground`, `bg-primary`, …). The depth tokens (`--panel`,
 `--surface-*`, `--highlight*`, `--edge-light`, `--shadow-*`) and the skeuo

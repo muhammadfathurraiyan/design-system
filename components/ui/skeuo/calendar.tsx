@@ -39,7 +39,7 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar shadow-skeuo-recessed bg-skeuo-muted p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "group/calendar  bg-skeuo-muted p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className
@@ -218,7 +218,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "relative isolate z-10 flex aspect-square bg-transparent shadow-none hover:bg-skeuo-accent size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:outline-2 group-data-[focused=true]/day:outline-offset-2 group-data-[focused=true]/day:outline-skeuo-primary data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-skeuo-primary data-[range-end=true]:text-skeuo-primary-foreground data-[range-end=true]:shadow-skeuo-raised-sm data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-skeuo-muted data-[range-middle=true]:text-skeuo-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-skeuo-primary data-[range-start=true]:text-skeuo-primary-foreground data-[range-start=true]:shadow-skeuo-raised-sm data-[selected-single=true]:bg-skeuo-primary data-[selected-single=true]:text-skeuo-primary-foreground data-[selected-single=true]:shadow-skeuo-raised-sm hover:text-skeuo-foreground [&>span]:text-xs [&>span]:opacity-70",
+        "relative isolate z-10 flex aspect-square bg-transparent shadow-none hover:bg-skeuo-accent size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:outline-2 group-data-[focused=true]/day:outline-offset-2 group-data-[focused=true]/day:outline-skeuo-primary data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-skeuo-primary data-[range-end=true]:text-skeuo-primary-foreground data-[range-end=true]:shadow-skeuo-raised-primary-sm data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-skeuo-muted data-[range-middle=true]:text-skeuo-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-skeuo-primary data-[range-start=true]:text-skeuo-primary-foreground data-[range-start=true]:shadow-skeuo-raised-primary-sm data-[selected-single=true]:bg-skeuo-primary data-[selected-single=true]:text-skeuo-primary-foreground data-[selected-single=true]:shadow-skeuo-raised-primary-sm hover:text-skeuo-foreground [&>span]:text-xs [&>span]:opacity-70",
         defaultClassNames.day,
         className
       )}

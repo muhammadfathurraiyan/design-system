@@ -50,7 +50,7 @@ export function DrawerCard() {
               ].map((account) => (
                 <div
                   key={account.name}
-                  className="shadow-skeuo-recessed bg-skeuo-muted flex items-center justify-between gap-3 rounded-lg p-3"
+                  className=" bg-skeuo-muted flex items-center justify-between gap-3 rounded-lg p-3"
                 >
                   <span className="font-medium">{account.name}</span>
                   <span className="text-muted-foreground">{account.meta}</span>

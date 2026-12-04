@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow,transform] outline-none shadow-skeuo-raised-sm bg-skeuo-background text-skeuo-foreground hover:text-skeuo-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive aria-pressed:translate-y-px aria-pressed:shadow-skeuo-recessed aria-pressed:bg-skeuo-muted [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/toggle inline-flex items-center justify-center gap-1 rounded-md text-sm font-medium whitespace-nowrap transition-[color,box-shadow,transform] outline-none shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background bg-skeuo-background text-skeuo-foreground hover:text-skeuo-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive aria-pressed:translate-y-px  aria-pressed:bg-skeuo-muted [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-skeuo-background",
-        outline: "border border-skeuo-input bg-skeuo-background shadow-skeuo-raised-sm",
+        outline: "border border-skeuo-input bg-skeuo-background shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background",
       },
       size: {
         default:

@@ -21,7 +21,7 @@ export function NoTeamMembers() {
   return (
     <Card>
       <CardContent>
-        <Empty className="h-56 shadow-skeuo-recessed bg-skeuo-muted">
+        <Empty className="h-56  bg-skeuo-muted">
           <EmptyHeader>
             <EmptyMedia>
               <AvatarGroup className="grayscale">

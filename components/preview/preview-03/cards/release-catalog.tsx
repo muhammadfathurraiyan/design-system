@@ -44,7 +44,7 @@ const HOLDINGS = [
 
 export function ReleaseCatalog() {
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
       <SkeuoLabel>Release Catalog</SkeuoLabel>
       <div className="flex items-center justify-between gap-3">
         <InputGroup className="max-w-sm">

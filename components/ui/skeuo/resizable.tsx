@@ -40,7 +40,7 @@ function ResizableHandle({
       {...props}
     >
       {withHandle && (
-        <div className="shadow-skeuo-raised-sm z-10 flex h-6 w-1 shrink-0 rounded-lg bg-skeuo-background" />
+        <div className="shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background z-10 flex h-6 w-1 shrink-0 rounded-lg bg-skeuo-background" />
       )}
     </ResizablePrimitive.Separator>
   )

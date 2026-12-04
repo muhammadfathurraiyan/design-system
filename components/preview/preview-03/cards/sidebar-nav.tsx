@@ -6,7 +6,7 @@ import { RiArrowLeftRightLine, RiBankCardLine, RiBankLine, RiBarChartLine, RiBel
 export function SidebarNav() {
   return (
     <div className="grid grid-cols-2 items-start gap-6">
-      <div className="shadow-skeuo-raised bg-skeuo-background overflow-hidden rounded-lg">
+      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background overflow-hidden rounded-lg">
         <SidebarProvider className="min-h-0">
           <Sidebar collapsible="none" className="w-full bg-transparent">
             <SidebarContent className="gap-0">
@@ -83,7 +83,7 @@ export function SidebarNav() {
           </Sidebar>
         </SidebarProvider>
       </div>
-      <div className="shadow-skeuo-raised bg-skeuo-background overflow-hidden rounded-lg">
+      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background overflow-hidden rounded-lg">
         <SidebarProvider className="min-h-0">
           <Sidebar collapsible="none" className="w-full bg-transparent">
             <SidebarContent className="gap-0">

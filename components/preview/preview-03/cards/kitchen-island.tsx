@@ -34,12 +34,12 @@ export function KitchenIsland() {
   }
 
   return (
-    <div className="shadow-skeuo-raised bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
+    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1">
           <h3
             data-slot="skeuo-label"
-            className="text-shadow-skeuo-engraved text-muted-foreground text-xs font-medium tracking-widest uppercase"
+            className=" text-muted-foreground text-xs font-medium tracking-widest uppercase"
           >
             Kitchen Island
           </h3>

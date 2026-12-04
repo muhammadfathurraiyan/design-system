@@ -13,9 +13,9 @@ const codeBlockVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-skeuo-input text-skeuo-foreground shadow-skeuo-recessed bg-skeuo-muted",
+          "border border-skeuo-input text-skeuo-foreground  bg-skeuo-muted",
         destructive:
-          "border border-skeuo-destructive/30 text-skeuo-destructive shadow-skeuo-recessed bg-skeuo-muted",
+          "border border-skeuo-destructive/30 text-skeuo-destructive  bg-skeuo-muted",
       },
     },
     defaultVariants: {
