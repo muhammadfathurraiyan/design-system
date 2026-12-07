@@ -12,7 +12,7 @@ const buttonVariants = cva(
         secondary:
           "shadow-skeuo-raised-secondary skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground hover:opacity-80",
         outline:
-          "border-skeuo-border bg-skeuo-muted border hover:bg-muted/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-skeuo-input bg-skeuo-input border hover:bg-skeuo-muted/50 hover:text-skeuo-foreground aria-expanded:bg-skeuo-muted aria-expanded:text-skeuo-foreground",
         ghost: "bg-transparent hover:bg-skeuo-muted",
         destructive:
           "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-destructive bg-skeuo-destructive text-skeuo-destructive-foreground hover:opacity-80",

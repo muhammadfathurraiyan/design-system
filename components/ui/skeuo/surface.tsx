@@ -45,7 +45,7 @@ function SkeuoReadout({
     <div
       data-slot="skeuo-readout"
       className={cn(
-        " bg-skeuo-muted text-skeuo-foreground rounded-lg px-3 py-2 font-semibold tabular-nums",
+        " bg-skeuo-input text-skeuo-foreground rounded-lg px-3 py-2 font-semibold tabular-nums",
         className
       )}
       {...props}

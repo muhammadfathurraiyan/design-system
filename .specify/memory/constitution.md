@@ -55,7 +55,7 @@ and `docs/skeuomorphism.md` together.
 The skeuomorphic set is color-independent from the shadcn theme: every text,
 fill, border, and accent color a skeuo component uses comes from dedicated
 `--skeuo-*` variables — raised caps and page bands use `bg-skeuo-background`,
-recessed wells use `bg-skeuo-muted`, theme-inverted caps use
+recessed wells use `bg-skeuo-input`, theme-inverted caps use
 `bg-skeuo-foreground`; there are no separate surface tokens (prefixed `skeuo`), even when a value matches a shadcn
 token. They are exposed through `@theme inline` as `--color-skeuo-*`, yielding
 `text-skeuo-foreground`, `bg-skeuo-accent`, `border-skeuo-input`, etc.

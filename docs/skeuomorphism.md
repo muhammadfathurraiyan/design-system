@@ -123,7 +123,7 @@ Expose the tokens as Tailwind colors in `@theme inline`:
 }
 ```
 
-Raised caps, panels, and wells draw their fills from the skeuo color palette itself: `bg-skeuo-background` for raised caps and page bands, `bg-skeuo-muted` for recessed wells, and `bg-skeuo-foreground` for theme-inverted caps (the secondary button).
+Raised caps, panels, and wells draw their fills from the skeuo color palette itself: `bg-skeuo-background` for raised caps and page bands, `bg-skeuo-input` for recessed wells, and `bg-skeuo-foreground` for theme-inverted caps (the secondary button).
 
 ### Skeuo color namespace
 
@@ -166,7 +166,7 @@ Key details:
 - `translate-y-px` on `:active` — the button physically moves *into* the panel.
 - The fill does **not** change on press. The cap keeps its material color and
   simply sits lower; the inset shadow does the work. Inputs and readouts use
-  `bg-skeuo-muted` because they are holes, not pressed caps.
+  `bg-skeuo-input` because they are holes, not pressed caps.
 - Never animate gradients or colors on press; the depth change is the feedback.
 - If the button is a persistent toggle, set `aria-pressed` and a matching
   `data-pressed` style that reuses `translate-y-px` plus the recessed fill treatment when reintroduced.
@@ -178,7 +178,7 @@ Key details:
 <div className="flex items-center gap-2">
   <SwitchPrimitive.Root
     className={cn(
-      "bg-skeuo-muted group/switch relative inline-flex h-7 w-12 shrink-0",
+      "bg-skeuo-input group/switch relative inline-flex h-7 w-12 shrink-0",
       "items-center rounded-full p-1 outline-none",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -219,7 +219,7 @@ Key details:
 ```tsx
 <input
   className={cn(
-    "bg-skeuo-muted text-skeuo-foreground w-full rounded-lg px-3 py-2 text-sm",
+    "bg-skeuo-input text-skeuo-foreground w-full rounded-lg px-3 py-2 text-sm",
     "placeholder:text-muted-foreground outline-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "aria-invalid:outline-2 aria-invalid:outline-destructive",

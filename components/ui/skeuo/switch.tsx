@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const skeuoSwitchVariants = cva(
-  "peer group/switch relative inline-flex shrink-0 items-center rounded-full transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2  bg-skeuo-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px]",
+  "peer group/switch relative inline-flex shrink-0 items-center rounded-full transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 bg-skeuo-input data-checked:bg-skeuo-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px]",
   {
     variants: {
       size: {

@@ -23,3 +23,10 @@
       in the browser; no raw colors, no 2-component oklch — traces FR-4
 - [x] T5 Sync `docs/skeuomorphism.md` and the constitution (per-fill fade
       shades, black-fill degradation) — traces FR-4
+
+## Phase 4 — Color-role correctness (follow-up)
+
+- [x] T6 Inspect every skeuo component's fill against its flat original's
+      color role; wells/inputs use the input token (not muted), everything
+      else keeps its correct role — traces FR-2
+- [x] T7 Gates re-run — traces FR-4
