@@ -41,7 +41,7 @@ export function NotFound() {
                 <Kbd>/</Kbd>
               </InputGroupAddon>
             </InputGroup>
-            <Button className="bg-transparent shadow-none hover:bg-accent">
+            <Button variant="ghost">
               Go to homepage
             </Button>
           </EmptyContent>

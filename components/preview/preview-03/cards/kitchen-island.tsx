@@ -2,6 +2,14 @@
 
 import * as React from "react"
 
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card"
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/skeuo/item"
 import { Slider } from "@/components/ui/skeuo/slider"
 import { SkeuoSwitch } from "@/components/ui/skeuo/switch"
@@ -34,117 +42,112 @@ export function KitchenIsland() {
   }
 
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-4 rounded-lg p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-col gap-1">
-          <h3
-            data-slot="skeuo-label"
-            className=" text-muted-foreground text-xs font-medium tracking-widest uppercase"
+    <Card>
+      <CardHeader>
+        <CardTitle>Kitchen Island</CardTitle>
+        <CardDescription>Hue Color Ambient</CardDescription>
+        <CardAction>
+          <SkeuoSwitch checked={enabled} onCheckedChange={setEnabled} />
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col gap-2">
+          <span className="sr-only">Scenes</span>
+          <ToggleGroup
+            value={[scene]}
+            onValueChange={(value) => handleSceneChange(value[0] ?? "cooking")}
+            variant="outline"
+            spacing={1}
           >
-            Kitchen Island
-          </h3>
-          <p className="text-sm text-muted-foreground">Hue Color Ambient</p>
+            <ToggleGroupItem value="cooking" disabled={!enabled}>
+              Cooking
+            </ToggleGroupItem>
+            <ToggleGroupItem value="dining" disabled={!enabled}>
+              Dining
+            </ToggleGroupItem>
+            <ToggleGroupItem value="nightlight" disabled={!enabled}>
+              Nightlight
+            </ToggleGroupItem>
+            <ToggleGroupItem value="focus" disabled={!enabled}>
+              Focus
+            </ToggleGroupItem>
+          </ToggleGroup>
         </div>
-        <SkeuoSwitch checked={enabled} onCheckedChange={setEnabled} />
-      </div>
-      <div className="flex flex-col gap-2">
-        <span className="sr-only">Scenes</span>
-        <ToggleGroup
-          value={[scene]}
-          onValueChange={(value) => handleSceneChange(value[0] ?? "cooking")}
-          variant="outline"
-          spacing={1}
-          className="flex-wrap"
-        >
-          <ToggleGroupItem value="cooking" disabled={!enabled}>
-            Cooking
-          </ToggleGroupItem>
-          <ToggleGroupItem value="dining" disabled={!enabled}>
-            Dining
-          </ToggleGroupItem>
-          <ToggleGroupItem value="nightlight" disabled={!enabled}>
-            Nightlight
-          </ToggleGroupItem>
-          <ToggleGroupItem value="focus" disabled={!enabled}>
-            Focus
-          </ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-      <ItemGroup>
-        <Item size="sm" variant="outline">
-          <ItemMedia variant="icon">
-            <RiSunLine />
-          </ItemMedia>
-          <ItemContent className="flex-row items-center gap-3">
-            <ItemTitle className="shrink-0">Brightness</ItemTitle>
-          </ItemContent>
-          <ItemActions className="flex-1">
-            <Slider
-              value={brightness}
-              onValueChange={(value) =>
-                setBrightness(Array.isArray(value) ? [...value] : [value])
-              }
-              max={100}
-              disabled={!enabled}
-              className="w-full"
-            />
-          </ItemActions>
-        </Item>
-        <Item size="sm" variant="outline">
-          <ItemMedia variant="icon">
-            <RiThermometerLine />
-          </ItemMedia>
-          <ItemContent className="flex-row items-center gap-3">
-            <ItemTitle className="shrink-0">Color Temp</ItemTitle>
-          </ItemContent>
-          <ItemActions className="flex-1">
-            <Slider
-              value={colorTemp}
-              onValueChange={(value) =>
-                setColorTemp(Array.isArray(value) ? [...value] : [value])
-              }
-              max={100}
-              disabled={!enabled}
-            />
-          </ItemActions>
-        </Item>
-        <Item size="sm" variant="outline">
-          <ItemMedia variant="icon">
-            <RiVolumeUpLine />
-          </ItemMedia>
-          <ItemContent className="flex-row items-center gap-3">
-            <ItemTitle className="shrink-0">Volume</ItemTitle>
-          </ItemContent>
-          <ItemActions className="flex-1">
-            <Slider
-              value={volume}
-              onValueChange={(value) =>
-                setVolume(Array.isArray(value) ? [...value] : [value])
-              }
-              max={100}
-              disabled={!enabled}
-            />
-          </ItemActions>
-        </Item>
-        <Item size="sm" variant="outline">
-          <ItemMedia variant="icon">
-            <RiTimerLine />
-          </ItemMedia>
-          <ItemContent className="flex-row items-center gap-3">
-            <ItemTitle className="shrink-0">Fade</ItemTitle>
-          </ItemContent>
-          <ItemActions className="flex-1">
-            <Slider
-              value={fade}
-              onValueChange={(value) =>
-                setFade(Array.isArray(value) ? [...value] : [value])
-              }
-              max={100}
-              disabled={!enabled}
-            />
-          </ItemActions>
-        </Item>
-      </ItemGroup>
-    </div>
+        <ItemGroup>
+          <Item size="sm" variant="outline">
+            <ItemMedia variant="icon">
+              <RiSunLine />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Brightness</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Slider
+                value={brightness}
+                onValueChange={(value) =>
+                  setBrightness(Array.isArray(value) ? [...value] : [value])
+                }
+                max={100}
+                disabled={!enabled}
+              />
+            </ItemActions>
+          </Item>
+          <Item size="sm" variant="outline">
+            <ItemMedia variant="icon">
+              <RiThermometerLine />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Color Temp</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Slider
+                value={colorTemp}
+                onValueChange={(value) =>
+                  setColorTemp(Array.isArray(value) ? [...value] : [value])
+                }
+                max={100}
+                disabled={!enabled}
+              />
+            </ItemActions>
+          </Item>
+          <Item size="sm" variant="outline">
+            <ItemMedia variant="icon">
+              <RiVolumeUpLine />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Volume</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Slider
+                value={volume}
+                onValueChange={(value) =>
+                  setVolume(Array.isArray(value) ? [...value] : [value])
+                }
+                max={100}
+                disabled={!enabled}
+              />
+            </ItemActions>
+          </Item>
+          <Item size="sm" variant="outline">
+            <ItemMedia variant="icon">
+              <RiTimerLine />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Fade</ItemTitle>
+            </ItemContent>
+            <ItemActions>
+              <Slider
+                value={fade}
+                onValueChange={(value) =>
+                  setFade(Array.isArray(value) ? [...value] : [value])
+                }
+                max={100}
+                disabled={!enabled}
+              />
+            </ItemActions>
+          </Item>
+        </ItemGroup>
+      </CardContent>
+    </Card>
   )
 }

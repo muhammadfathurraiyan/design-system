@@ -45,8 +45,8 @@ export function PowerUsage() {
         <CardTitle>Power Usage</CardTitle>
         <CardDescription>Whole Home</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ChartContainer config={chartConfig} className="h-[140px] w-full">
+      <CardContent>
+        <ChartContainer config={chartConfig}>
           <BarChart
             data={chartData}
             margin={{ left: 0, right: 0, top: 4, bottom: 0 }}
@@ -85,10 +85,10 @@ export function PowerUsage() {
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-1">
+      <CardFooter>
         <span className="text-sm text-muted-foreground">Battery Level</span>
         <div className="flex w-full items-center gap-2">
-          <Progress value={85} className="flex-1" />
+          <Progress value={85} />
           <span className="text-sm font-medium tabular-nums">85%</span>
         </div>
       </CardFooter>

@@ -4,8 +4,14 @@ import * as React from "react";
 
 import { Badge } from "@/components/ui/skeuo/badge";
 import { Calendar } from "@/components/ui/skeuo/calendar";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/skeuo/item";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 
 export function UpcomingPayments() {
   // Fixed so the preview prerenders deterministically.
@@ -14,23 +20,22 @@ export function UpcomingPayments() {
   )
 
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <div className="flex flex-col gap-0.5">
-        <SkeuoLabel>Upcoming Payments</SkeuoLabel>
-        <span className="text-muted-foreground text-sm">
+    <Card>
+      <CardHeader>
+        <CardTitle>Upcoming Payments</CardTitle>
+        <CardDescription>
           Select a date to view scheduled payments.
-        </span>
-      </div>
-      <div className="flex flex-col gap-4">
-        <Item variant="outline" className="justify-center">
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="gap-4">
+        <Item variant="outline">
           <Calendar
             mode="single"
             selected={date}
             onSelect={setDate}
-            className="w-full [--cell-size:--spacing(8)] md:[--cell-size:--spacing(10)]"
           />
         </Item>
-        <ItemGroup className="w-full">
+        <ItemGroup>
           <Item variant="muted">
             <ItemContent>
               <ItemTitle>Netflix Subscription</ItemTitle>
@@ -53,7 +58,7 @@ export function UpcomingPayments() {
             <Badge variant="secondary">$186.00</Badge>
           </Item>
         </ItemGroup>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }

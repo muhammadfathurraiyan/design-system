@@ -21,10 +21,10 @@ export function NoTeamMembers() {
   return (
     <Card>
       <CardContent>
-        <Empty className="h-56  bg-skeuo-muted">
+        <Empty className="h-56">
           <EmptyHeader>
             <EmptyMedia>
-              <AvatarGroup className="grayscale">
+              <AvatarGroup>
                 <Avatar size="lg">
                   <AvatarImage
                     src="https://github.com/shadcn.png"

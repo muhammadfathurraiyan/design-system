@@ -30,3 +30,9 @@
       color role; wells/inputs use the input token (not muted), everything
       else keeps its correct role — traces FR-2
 - [x] T7 Gates re-run — traces FR-4
+
+## Phase 5 — Preview composition hygiene (follow-up)
+
+- [x] T8 Sweep preview-03/preview-04 cards: styled skeuo components use their
+      variant/size props, never className styling overrides — traces FR-3
+- [x] T9 Gates — traces FR-4

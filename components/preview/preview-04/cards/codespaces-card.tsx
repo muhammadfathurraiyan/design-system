@@ -86,8 +86,8 @@ export function CodespacesCard() {
                   <TooltipTrigger
                     render={
                       <Button
-                        size="icon"
-                        className="size-8 bg-transparent shadow-none hover:bg-accent"
+                        size="icon-sm"
+                        variant="ghost"
                       />
                     }
                   >
@@ -101,8 +101,8 @@ export function CodespacesCard() {
                   <DropdownMenuTrigger
                     render={
                       <Button
-                        size="icon"
-                        className="size-8 bg-transparent shadow-none hover:bg-accent"
+                        size="icon-sm"
+                        variant="ghost"
                       />
                     }
                   >
@@ -197,7 +197,7 @@ export function CodespacesCard() {
               <ItemActions>
                 <Tooltip>
                   <TooltipTrigger
-                    render={<Button size="icon" className="bg-transparent shadow-none hover:bg-accent" />}
+                    render={<Button size="icon" variant="ghost" />}
                   >
                     <RiInformationLine />
                   </TooltipTrigger>
@@ -210,7 +210,7 @@ export function CodespacesCard() {
             <Tabs defaultValue="https">
               <TabsList
                 variant="line"
-                className="w-full justify-start border-b *:[button]:flex-0"
+                className="w-full justify-start *:[button]:flex-0"
               >
                 <TabsTrigger value="https">HTTPS</TabsTrigger>
                 <TabsTrigger value="ssh">SSH</TabsTrigger>
@@ -290,14 +290,16 @@ export function CodespacesCard() {
             <div className="flex flex-col">
               <Button
                 size="sm"
-                className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
+                variant="ghost"
+                className="justify-start gap-1.5"
               >
                 <RiComputerLine />
                 Open with GitHub Desktop
               </Button>
               <Button
                 size="sm"
-                className="justify-start gap-1.5 bg-transparent shadow-none hover:bg-accent"
+                variant="ghost"
+                className="justify-start gap-1.5"
               >
                 <RiDownloadLine />
                 Download ZIP

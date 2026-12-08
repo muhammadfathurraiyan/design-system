@@ -12,11 +12,9 @@ import { RiImageLine } from "@remixicon/react";
 export function CoverArt() {
   return (
     <Card>
-      <CardContent className="flex flex-col gap-3">
-        <SkeuoLabel className="text-center text-xs font-normal tracking-wider">
-          Cover Art
-        </SkeuoLabel>
-        <Item className="aspect-square" variant="outline">
+      <CardContent>
+        <SkeuoLabel>Cover Art</SkeuoLabel>
+        <Item variant="outline">
           <label
             htmlFor="cover-art"
             className="flex size-full cursor-pointer items-center justify-center"
@@ -31,15 +29,15 @@ export function CoverArt() {
           className="sr-only"
         />
       </CardContent>
-      <CardFooter className="flex-col gap-2">
+      <CardFooter>
         <Button
-          className="w-full bg-muted"
+          variant="secondary"
           render={<label htmlFor="cover-art" className="cursor-pointer" />}
           nativeButton={false}
         >
           Upload Artwork
         </Button>
-        <CardDescription className="text-center text-xs">
+        <CardDescription>
           Minimum 3000 × 3000px
           <br />
           JPEG or PNG only

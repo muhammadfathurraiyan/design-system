@@ -95,7 +95,7 @@ export function SleepReport() {
       </CardContent>
       <CardFooter>
         <Badge variant="outline">Good</Badge>
-        <Button size="sm" className="ml-auto border border-input">
+        <Button size="sm" variant="outline" className="ml-auto">
           Details
         </Button>
       </CardFooter>

@@ -15,15 +15,15 @@ export function ClaimableBalance() {
     <Card>
       <CardHeader>
         <CardDescription>Claimable Balance</CardDescription>
-        <CardTitle className="py-2 text-5xl tabular-nums">$0.00</CardTitle>
+        <CardTitle>$0.00</CardTitle>
         <Badge variant="outline">
           <span className="size-2 rounded-full bg-primary" />
           Pending Setup
         </Badge>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col justify-end">
-        <Item variant="muted" className="flex-col items-stretch">
-          <ItemContent className="gap-3">
+      <CardContent>
+        <Item variant="muted">
+          <ItemContent>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground text-sm">
                 Net Royalties

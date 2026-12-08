@@ -96,14 +96,14 @@ export function ShippingAddress() {
           </FieldGroup>
           <Field orientation="horizontal">
             <Checkbox id="shipping-save" defaultChecked />
-            <FieldLabel htmlFor="shipping-save" className="font-normal">
+            <FieldLabel htmlFor="shipping-save">
               Save as default address
             </FieldLabel>
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button size="sm" className="border border-input">
+        <Button size="sm" variant="outline">
           Cancel
         </Button>
         <Button size="sm" className="ml-auto">

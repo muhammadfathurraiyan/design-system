@@ -108,7 +108,7 @@ export function MessageCard() {
             </MessageContent>
           </Message>
           <Marker role="status">
-            <MarkerContent className="shimmer">
+            <MarkerContent>
               <span className="font-medium">Raiyan</span> is typing...
             </MarkerContent>
           </Marker>

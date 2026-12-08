@@ -1,10 +1,10 @@
-import * as React from "react"
-import { cn } from "cn"
-import { RiArrowDownSLine } from "@remixicon/react"
+import * as React from "react";
+import { cn } from "cn";
+import { RiArrowDownSLine } from "@remixicon/react";
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
-  size?: "sm" | "default"
-}
+  size?: "sm" | "default";
+};
 
 function NativeSelect({
   className,
@@ -15,7 +15,7 @@ function NativeSelect({
     <div
       className={cn(
         "group/native-select relative w-fit has-[select:disabled]:opacity-50",
-        className
+        className,
       )}
       data-slot="native-select-wrapper"
       data-size={size}
@@ -23,12 +23,16 @@ function NativeSelect({
       <select
         data-slot="native-select"
         data-size={size}
-        className="h-9 w-full min-w-0 appearance-none shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background rounded-md border border-skeuo-input py-1 pr-8 pl-2.5 text-sm transition-[color,box-shadow] outline-none select-none selection:bg-skeuo-primary selection:text-skeuo-primary-foreground placeholder:text-skeuo-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:outline-2 aria-invalid:outline-skeuo-destructive data-[size=sm]:h-8"
+        className="border-skeuo-input selection:bg-skeuo-primary selection:text-skeuo-primary-foreground placeholder:text-skeuo-muted-foreground focus-visible:border-skeuo-ring focus-visible:ring-skeuo-ring/50 aria-invalid:border-skeuo-destructive aria-invalid:ring-skeuo-destructive/20 dark:bg-skeuo-input/30 dark:hover:bg-skeuo-input/50 dark:aria-invalid:border-skeuo-destructive/50 dark:aria-invalid:ring-skeuo-destructive/40 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent py-1 pr-8 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-3 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:ring-3 data-[size=sm]:h-8"
         {...props}
       />
-      <RiArrowDownSLine className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-skeuo-muted-foreground select-none" aria-hidden="true" data-slot="native-select-icon" />
+      <RiArrowDownSLine
+        className="text-skeuo-muted-foreground pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 select-none"
+        aria-hidden="true"
+        data-slot="native-select-icon"
+      />
     </div>
-  )
+  );
 }
 
 function NativeSelectOption({
@@ -38,10 +42,10 @@ function NativeSelectOption({
   return (
     <option
       data-slot="native-select-option"
-      className={cn("bg-skeuo-popover text-skeuo-popover-foreground", className)}
+      className={cn("bg-[Canvas] text-[CanvasText]", className)}
       {...props}
     />
-  )
+  );
 }
 
 function NativeSelectOptGroup({
@@ -51,10 +55,10 @@ function NativeSelectOptGroup({
   return (
     <optgroup
       data-slot="native-select-optgroup"
-      className={cn("bg-skeuo-popover text-skeuo-popover-foreground", className)}
+      className={cn("bg-[Canvas] text-[CanvasText]", className)}
       {...props}
     />
-  )
+  );
 }
 
-export { NativeSelect, NativeSelectOptGroup, NativeSelectOption }
+export { NativeSelect, NativeSelectOptGroup, NativeSelectOption };

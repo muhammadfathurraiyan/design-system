@@ -56,7 +56,7 @@ export function ContributionsActivity() {
         </form>
       </CardContent>
       <CardFooter>
-        <Button form="contributions-activity" className="">
+        <Button form="contributions-activity">
           Save Changes
         </Button>
       </CardFooter>

@@ -97,7 +97,7 @@ export function MessageScrollerCard() {
     <MessageScrollerProvider autoScroll>
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
-          <CardHeader className="gap-1 border-b">
+          <CardHeader className="gap-1">
             <CardTitle>Streaming Messages</CardTitle>
             <CardDescription>
               Auto-scroll follows the live edge of the conversation.
@@ -107,7 +107,7 @@ export function MessageScrollerCard() {
                 <TooltipTrigger
                   render={
                     <Button
-                      className="border border-input"
+                      variant="outline"
                       size="icon"
                       aria-label="Reset stream"
                       onClick={() => setMessages(initialMessages)}

@@ -531,21 +531,21 @@ export function LiveWaveformCard() {
       <CardFooter className="gap-2">
         <Button
           size="sm"
-          className={active ? "" : "border border-input"}
+          variant={active ? "default" : "outline"}
           onClick={handleToggleActive}
         >
           {active ? "Stop" : "Start"} Listening
         </Button>
         <Button
           size="sm"
-          className={processing ? "" : "border border-input"}
+          variant={processing ? "default" : "outline"}
           onClick={handleToggleProcessing}
         >
           {processing ? "Stop" : "Start"} Processing
         </Button>
         <Button
           size="sm"
-          className="border border-input"
+          variant="outline"
           onClick={() => setMode(mode === "static" ? "scrolling" : "static")}
         >
           {mode === "static" ? "Static" : "Scrolling"}

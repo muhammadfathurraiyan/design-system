@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/skeuo/accordion"
 import { Button } from "@/components/ui/skeuo/button"
+import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
 import {
   Tabs,
   TabsContent,
@@ -78,37 +79,39 @@ function QuestionList({
 
 export function Faq() {
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col rounded-lg p-4">
-      <Tabs defaultValue="general">
-        <TabsList className="w-full">
-          <TabsTrigger value="general" className="flex-1">
-            General
-          </TabsTrigger>
-          <TabsTrigger value="billing" className="flex-1">
-            Billing
-          </TabsTrigger>
-          <TabsTrigger value="goals" className="flex-1">
-            Goals
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="general">
-          <QuestionList questions={GENERAL_QUESTIONS} />
-        </TabsContent>
-        <TabsContent value="billing">
-          <QuestionList questions={BILLING_QUESTIONS} />
-        </TabsContent>
-        <TabsContent value="goals">
-          <QuestionList questions={GOALS_QUESTIONS} />
-        </TabsContent>
-      </Tabs>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button className="w-full border border-input">
+    <Card>
+      <CardContent>
+        <Tabs defaultValue="general">
+          <TabsList>
+            <TabsTrigger value="general">
+              General
+            </TabsTrigger>
+            <TabsTrigger value="billing">
+              Billing
+            </TabsTrigger>
+            <TabsTrigger value="goals">
+              Goals
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="general">
+            <QuestionList questions={GENERAL_QUESTIONS} />
+          </TabsContent>
+          <TabsContent value="billing">
+            <QuestionList questions={BILLING_QUESTIONS} />
+          </TabsContent>
+          <TabsContent value="goals">
+            <QuestionList questions={GOALS_QUESTIONS} />
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+      <CardFooter className="flex-wrap gap-2">
+        <Button variant="outline">
           Contact Support
         </Button>
-        <Button className="w-full bg-transparent shadow-none underline underline-offset-4">
+        <Button variant="link">
           Learn More
         </Button>
-      </div>
-    </div>
+      </CardFooter>
+    </Card>
   )
 }

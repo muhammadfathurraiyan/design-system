@@ -19,7 +19,7 @@ export function AspectRatioCard() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-4">
-          <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-lg">
+          <AspectRatio ratio={16 / 9}>
             <Image
               src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1200&auto=format&fit=crop"
               alt="Abstract gradient cover"
@@ -32,7 +32,6 @@ export function AspectRatioCard() {
           <div className="flex items-center gap-3">
             <AspectRatio
               ratio={1}
-              className="flex w-20 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
             >
               <RiPlayCircleLine className="size-6" />
             </AspectRatio>

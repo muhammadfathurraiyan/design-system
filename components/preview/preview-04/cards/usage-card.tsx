@@ -101,7 +101,7 @@ export function UsageCard() {
   return (
     <Card className="w-full max-w-sm gap-4">
       <CardHeader>
-        <CardTitle className="px-1 text-sm">
+        <CardTitle className="px-1">
           5 days remaining in cycle
         </CardTitle>
       </CardHeader>
@@ -111,10 +111,10 @@ export function UsageCard() {
             <Item
               key={item.name}
               size="xs"
-              className="px-0 group-hover/item-group:bg-transparent"
+              className="px-0"
               render={<a href="#" />}
             >
-              <ItemMedia variant="icon" className="text-primary">
+              <ItemMedia variant="icon">
                 <CircularGauge percentage={item.percentage} />
               </ItemMedia>
               <ItemContent className="inline-block truncate">

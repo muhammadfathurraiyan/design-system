@@ -37,7 +37,7 @@ export function MarkerCard() {
           <MarkerIcon>
             <Spinner />
           </MarkerIcon>
-          <MarkerContent className="shimmer">Thinking...</MarkerContent>
+          <MarkerContent>Thinking...</MarkerContent>
         </Marker>
         <Marker variant="separator">
           <MarkerContent>Conversation compacted</MarkerContent>

@@ -493,9 +493,7 @@ export function BarVisualizerCard() {
         <Button
           size="sm"
           pressed={state === "connecting"}
-          className={
-            state === "connecting" ? "" : "border border-input bg-transparent shadow-none"
-          }
+          variant={state === "connecting" ? "default" : "outline"}
           onClick={() => setState("connecting")}
         >
           Connecting
@@ -503,9 +501,7 @@ export function BarVisualizerCard() {
         <Button
           size="sm"
           pressed={state === "listening"}
-          className={
-            state === "listening" ? "" : "border border-input bg-transparent shadow-none"
-          }
+          variant={state === "listening" ? "default" : "outline"}
           onClick={() => setState("listening")}
         >
           Listening
@@ -513,9 +509,7 @@ export function BarVisualizerCard() {
         <Button
           size="sm"
           pressed={state === "speaking"}
-          className={
-            state === "speaking" ? "" : "border border-input bg-transparent shadow-none"
-          }
+          variant={state === "speaking" ? "default" : "outline"}
           onClick={() => setState("speaking")}
         >
           Speaking

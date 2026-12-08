@@ -1,7 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/skeuo/button";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
 import {
   Sheet,
   SheetClose,
@@ -17,58 +23,61 @@ const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
 
 export function SheetCard() {
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <SkeuoLabel>Sheet</SkeuoLabel>
-      <p className="text-muted-foreground text-sm">
-        Edge-anchored panels for quick edits.
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {SHEET_SIDES.map((side) => (
-          <Sheet key={side}>
-            <SheetTrigger
-              render={
-                <Button className="border border-input capitalize" />
-              }
-            >
-              {side}
-            </SheetTrigger>
-            <SheetContent
-              side={side}
-              className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
-            >
-              <SheetHeader>
-                <SheetTitle>Edit profile</SheetTitle>
-                <SheetDescription>
-                  Make changes to your profile here. Click save when
-                  you&apos;re done.
-                </SheetDescription>
-              </SheetHeader>
-              <div className="no-scrollbar overflow-y-auto px-4">
-                {Array.from({ length: 3 }).map((_, index) => (
-                  <p key={index} className="mb-2 leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                    Duis aute irure dolor in reprehenderit in voluptate velit
-                    esse cillum dolore eu fugiat nulla pariatur. Excepteur
-                    sint occaecat cupidatat non proident, sunt in culpa qui
-                    officia deserunt mollit anim id est laborum.
-                  </p>
-                ))}
-              </div>
-              <SheetFooter>
-                <Button type="submit">Save changes</Button>
-                <SheetClose
-                  render={<Button className="border border-input" />}
-                >
-                  Cancel
-                </SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        ))}
-      </div>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Sheet</CardTitle>
+        <CardDescription>
+          Edge-anchored panels for quick edits.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap gap-2">
+          {SHEET_SIDES.map((side) => (
+            <Sheet key={side}>
+              <SheetTrigger
+                render={
+                  <Button variant="outline" />
+                }
+              >
+                {side}
+              </SheetTrigger>
+              <SheetContent
+                side={side}
+              >
+                <SheetHeader>
+                  <SheetTitle>Edit profile</SheetTitle>
+                  <SheetDescription>
+                    Make changes to your profile here. Click save when
+                    you&apos;re done.
+                  </SheetDescription>
+                </SheetHeader>
+                <div className="no-scrollbar overflow-y-auto px-4">
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <p key={index} className="mb-2 leading-relaxed">
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      Sed do eiusmod tempor incididunt ut labore et dolore magna
+                      aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                      ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                      Duis aute irure dolor in reprehenderit in voluptate velit
+                      esse cillum dolore eu fugiat nulla pariatur. Excepteur
+                      sint occaecat cupidatat non proident, sunt in culpa qui
+                      officia deserunt mollit anim id est laborum.
+                    </p>
+                  ))}
+                </div>
+                <SheetFooter>
+                  <Button type="submit">Save changes</Button>
+                  <SheetClose
+                    render={<Button variant="outline" />}
+                  >
+                    Cancel
+                  </SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
   );
 }

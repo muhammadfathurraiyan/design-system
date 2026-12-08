@@ -75,7 +75,7 @@ export function UIElements() {
           <Item variant="outline">
             <ItemContent>
               <ItemTitle>Two-factor authentication</ItemTitle>
-              <ItemDescription className="text-pretty xl:hidden 2xl:block">
+              <ItemDescription className="xl:hidden 2xl:block">
                 Verify via email or phone number.
               </ItemDescription>
             </ItemContent>
@@ -126,7 +126,7 @@ export function UIElements() {
         <div className="flex items-center gap-4">
           <AlertDialog>
             <AlertDialogTrigger
-              render={<Button className="border-input border" />}
+              render={<Button variant="outline" />}
             >
               <span className="hidden md:flex">Alert Dialog</span>
               <span className="flex md:hidden">Dialog</span>
@@ -146,13 +146,13 @@ export function UIElements() {
             </AlertDialogContent>
           </AlertDialog>
           <ButtonGroup>
-            <Button className="border-input border">
+            <Button variant="outline">
               <span className="">Button Group</span>
               <span className="hidden">Group</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button className="border-input border" size="icon" />}
+                render={<Button variant="outline" size="icon" />}
               >
                 <RiArrowUpSLine />
               </DropdownMenuTrigger>

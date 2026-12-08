@@ -29,9 +29,7 @@ export function DrawerCard() {
       </CardHeader>
       <CardContent>
         <Drawer showSwipeHandle>
-          <DrawerTrigger
-            render={<Button className="border border-input" />}
-          >
+          <DrawerTrigger render={<Button variant="outline" />}>
             <RiArrowUpLine data-icon="inline-start" />
             Open drawer
           </DrawerTrigger>
@@ -59,7 +57,7 @@ export function DrawerCard() {
             </div>
             <DrawerFooter>
               <Button>Continue</Button>
-              <DrawerClose render={<Button className="border border-input" />}>
+              <DrawerClose render={<Button variant="outline" />}>
                 Cancel
               </DrawerClose>
             </DrawerFooter>

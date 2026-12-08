@@ -30,15 +30,14 @@ export function CollapsibleCard() {
           <Collapsible
             open={isOpen}
             onOpenChange={setIsOpen}
-            className="flex w-[350px] flex-col gap-2"
           >
             <div className="flex items-center justify-between gap-4 px-4">
               <h4 className="text-sm font-semibold">Order #4189</h4>
               <CollapsibleTrigger
                 render={
                   <Button
-                    size="icon"
-                    className="size-8 bg-transparent shadow-none hover:bg-accent"
+                    variant="ghost"
+                    size="icon-sm"
                   >
                     <RiArrowUpDownLine />
                     <span className="sr-only">Toggle details</span>
@@ -50,7 +49,7 @@ export function CollapsibleCard() {
               <span className="text-muted-foreground">Status</span>
               <span className="font-medium">Shipped</span>
             </div>
-            <CollapsibleContent className="flex flex-col gap-2">
+            <CollapsibleContent>
               <div className=" bg-skeuo-muted rounded-md px-4 py-2 text-sm">
                 <p className="font-medium">Shipping address</p>
                 <p className="text-muted-foreground">

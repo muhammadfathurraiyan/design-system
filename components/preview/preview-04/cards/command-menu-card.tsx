@@ -41,7 +41,7 @@ export function CommandMenuCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Command className="max-w-sm rounded-lg border">
+        <Command className="max-w-sm">
           <CommandInput placeholder="Type a command…" />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
@@ -78,7 +78,8 @@ export function CommandMenuCard() {
         <div className="flex flex-col gap-4">
           <Button
             onClick={() => setOpen(true)}
-            className="w-fit border border-input"
+            variant="outline"
+            className="w-fit"
           >
             Open Menu
           </Button>

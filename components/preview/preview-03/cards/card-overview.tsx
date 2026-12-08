@@ -45,33 +45,28 @@ export function CardOverview() {
       <Card>
         <CardContent>
           <CardDescription>Card Balance</CardDescription>
-          <CardTitle className="text-2xl tabular-nums">US$12.94</CardTitle>
-          <CardDescription className="tabular-nums">
-            US$11,337.06 Available
-          </CardDescription>
+          <CardTitle>US$12.94</CardTitle>
+          <CardDescription>US$11,337.06 Available</CardDescription>
         </CardContent>
       </Card>
-      <Card className="flex flex-col justify-between">
-        <CardContent className="flex flex-1 flex-col justify-between">
+      <Card>
+        <CardContent>
           <div className="flex flex-col gap-1">
             <CardDescription>Payment Due</CardDescription>
-            <CardTitle className="text-2xl">1 Apr</CardTitle>
+            <CardTitle>1 Apr</CardTitle>
           </div>
-          <Button
-            size="sm"
-            className="mt-3 w-full border border-input"
-          >
+          <Button size="sm" variant="outline">
             Pay Early
           </Button>
         </CardContent>
       </Card>
-      <Card className="col-span-2">
-        <CardContent className="flex flex-col gap-2">
+      <Card>
+        <CardContent>
           <div className="flex items-center justify-between">
             <CardDescription>Yearly Activity</CardDescription>
             <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
           </div>
-          <ChartContainer config={chartConfig} className="h-20 w-full">
+          <ChartContainer config={chartConfig}>
             <BarChart
               data={activityData}
               margin={{ top: 4, right: 0, bottom: 0, left: 0 }}

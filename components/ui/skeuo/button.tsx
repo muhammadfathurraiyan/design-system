@@ -8,11 +8,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "shadow-skeuo-raised-primary bg-skeuo-primary text-skeuo-primary-foreground hover:opacity-80",
+          "shadow-skeuo-raised skeuo-fade-primary skeuo-fill-fade bg-skeuo-primary text-skeuo-primary-foreground hover:opacity-80",
         secondary:
-          "shadow-skeuo-raised-secondary skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground hover:opacity-80",
+          "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground hover:opacity-80",
         outline:
-          "border-skeuo-input bg-skeuo-input border hover:bg-skeuo-muted/50 hover:text-skeuo-foreground aria-expanded:bg-skeuo-muted aria-expanded:text-skeuo-foreground",
+          "border-skeuo-border border bg-skeuo-background hover:bg-skeuo-muted hover:text-skeuo-foreground aria-expanded:bg-skeuo-muted aria-expanded:text-skeuo-foreground dark:border-skeuo-input dark:bg-skeuo-input/30 dark:hover:bg-skeuo-input/50",
         ghost: "bg-transparent hover:bg-skeuo-muted",
         destructive:
           "shadow-skeuo-raised skeuo-fill-fade skeuo-fade-destructive bg-skeuo-destructive text-skeuo-destructive-foreground hover:opacity-80",

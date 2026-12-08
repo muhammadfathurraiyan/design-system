@@ -1,11 +1,17 @@
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
+import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/skeuo/navigation-menu";
 import {
   RiCheckboxBlankCircleLine,
@@ -54,19 +60,14 @@ const components: { title: string; href: string; description: string }[] = [
 
 export function NavigationMenuCard() {
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <div className="flex flex-col gap-1">
-        <h3
-          data-slot="skeuo-label"
-          className=" text-muted-foreground text-xs font-medium tracking-widest uppercase"
-        >
-          Navigation Menu
-        </h3>
-        <p className="text-sm text-muted-foreground">
+    <Card>
+      <CardHeader>
+        <CardTitle>Navigation Menu</CardTitle>
+        <CardDescription>
           A collection of links for navigating websites.
-        </p>
-      </div>
-      <div>
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
         <NavigationMenu>
           <NavigationMenuList>
             <NavigationMenuItem>
@@ -88,7 +89,7 @@ export function NavigationMenuCard() {
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
-            <NavigationMenuItem className="hidden md:flex">
+            <NavigationMenuItem>
               <NavigationMenuTrigger>Components</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -139,14 +140,13 @@ export function NavigationMenuCard() {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
                 render={<Link href="/docs">Docs</Link>}
               />
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 

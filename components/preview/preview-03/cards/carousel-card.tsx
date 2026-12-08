@@ -41,7 +41,7 @@ export function CarouselCard() {
         <CardDescription>Drag, swipe, or use the arrows.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Carousel className="px-8">
+        <Carousel>
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide.id}>
@@ -54,8 +54,8 @@ export function CarouselCard() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="left-0" />
-          <CarouselNext className="right-0" />
+          <CarouselPrevious />
+          <CarouselNext />
         </Carousel>
       </CardContent>
     </Card>

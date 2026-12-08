@@ -14,7 +14,7 @@ export function EmptyConnectBank() {
   return (
     <Card>
       <CardContent>
-        <Empty className="p-4">
+        <Empty>
           <EmptyMedia variant="icon">
             <RiBankCardLine />
           </EmptyMedia>

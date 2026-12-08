@@ -69,8 +69,8 @@ export function AccountAccess() {
           </Field>
         </FieldGroup>
       </CardContent>
-      <CardFooter className="flex-col gap-4">
-        <Button className="w-full">
+      <CardFooter>
+        <Button>
           <RiLockLine />
           Update Security
         </Button>
@@ -80,7 +80,7 @@ export function AccountAccess() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Danger Zone</ItemTitle>
-            <ItemDescription className="line-clamp-1">
+            <ItemDescription>
               Archive account and remove catalog
             </ItemDescription>
           </ItemContent>

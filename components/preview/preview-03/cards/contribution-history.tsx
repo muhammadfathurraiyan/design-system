@@ -47,7 +47,7 @@ export function ContributionHistory() {
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-[200px] w-full rounded-lg">
+        <ChartContainer config={chartConfig}>
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -61,7 +61,7 @@ export function ContributionHistory() {
             />
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel className="min-w-40" />}
+              content={<ChartTooltipContent hideLabel />}
             />
             <Bar
               dataKey="amount"
@@ -74,9 +74,9 @@ export function ContributionHistory() {
       </CardContent>
       <CardContent>
         <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
-          <Item variant="muted" className="flex-col items-stretch">
-            <ItemContent className="gap-1">
-              <ItemDescription className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+          <Item variant="muted">
+            <ItemContent>
+              <ItemDescription>
                 Upcoming
               </ItemDescription>
               <span className="font-heading text-lg font-semibold">
@@ -87,9 +87,9 @@ export function ContributionHistory() {
               </span>
             </ItemContent>
           </Item>
-          <Item variant="muted" className="flex-col items-stretch">
-            <ItemContent className="gap-1">
-              <ItemDescription className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+          <Item variant="muted">
+            <ItemContent>
+              <ItemDescription>
                 Auto-Save Plan
               </ItemDescription>
               <span className="font-heading text-lg font-semibold">
@@ -103,7 +103,7 @@ export function ContributionHistory() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">View Full Report</Button>
+        <Button>View Full Report</Button>
       </CardFooter>
     </Card>
   );

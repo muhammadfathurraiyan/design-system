@@ -46,7 +46,7 @@ export function TypographySpecimen() {
       <CardFooter>
         <Dialog>
           <DialogTrigger
-            render={<Button className="w-full border border-input" />}
+            render={<Button variant="outline" className="w-full" />}
           >
             Share Feedback
           </DialogTrigger>
@@ -106,7 +106,7 @@ export function TypographySpecimen() {
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <DialogClose render={<Button className="border border-input" />}>
+              <DialogClose render={<Button variant="outline" />}>
                 Cancel
               </DialogClose>
               <Button>Submit</Button>

@@ -68,7 +68,7 @@ export function InviteTeam() {
             </div>
           ))}
         </div>
-        <Button className="border border-input">
+        <Button variant="outline">
           <RiAddLine />
           Add another
         </Button>

@@ -4,6 +4,13 @@ import * as React from "react";
 import { Area, AreaChart, CartesianGrid } from "recharts";
 
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
+import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
@@ -18,7 +25,6 @@ import {
   ComboboxList,
 } from "@/components/ui/skeuo/combobox";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import { Separator } from "@/components/ui/skeuo/separator";
 
 const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
@@ -64,14 +70,12 @@ export function StockPerformance() {
   const data = CHART_DATA[ticker] ?? DEFAULT_DATA
 
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <div className="flex flex-col gap-0.5">
-        <SkeuoLabel>Stock Performance</SkeuoLabel>
-        <span className="text-muted-foreground text-sm">
-          6-month price history.
-        </span>
-      </div>
-      <div className="flex flex-col gap-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>Stock Performance</CardTitle>
+        <CardDescription>6-month price history.</CardDescription>
+      </CardHeader>
+      <CardContent className="gap-4">
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="ticker-select">Ticker</FieldLabel>
@@ -99,8 +103,8 @@ export function StockPerformance() {
             </Combobox>
           </Field>
         </FieldGroup>
-        <Separator className="" />
-        <ChartContainer config={chartConfig} className="h-[200px] w-full">
+        <Separator />
+        <ChartContainer config={chartConfig}>
           <AreaChart
             accessibilityLayer
             data={data}
@@ -134,7 +138,7 @@ export function StockPerformance() {
             />
           </AreaChart>
         </ChartContainer>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }

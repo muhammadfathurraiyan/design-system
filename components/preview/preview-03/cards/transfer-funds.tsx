@@ -1,8 +1,15 @@
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
 import { Item, ItemContent } from "@/components/ui/skeuo/item";
 import { Button } from "@/components/ui/skeuo/button";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/skeuo/select";
 import { Separator } from "@/components/ui/skeuo/separator";
 import { RiCloseLine } from "@remixicon/react"
@@ -19,93 +26,95 @@ const TO_ACCOUNTS = [
 
 export function TransferFunds() {
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <SkeuoLabel>Transfer Funds</SkeuoLabel>
-          <p className="text-muted-foreground text-sm">
-            Move money between your connected accounts.
-          </p>
-        </div>
-        <Button
-          size="icon"
-          className="size-8 bg-muted shadow-none hover:bg-accent"
-        >
-          <RiCloseLine />
-        </Button>
-      </div>
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="transfer-amount">
-            Amount to Transfer
-          </FieldLabel>
-          <InputGroup>
-            <InputGroupAddon>
-              <InputGroupText>$</InputGroupText>
-            </InputGroupAddon>
-            <InputGroupInput id="transfer-amount" defaultValue="1,200.00" />
-          </InputGroup>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="from-account">From Account</FieldLabel>
-          <Select items={FROM_ACCOUNTS} defaultValue="checking">
-            <SelectTrigger id="from-account" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {FROM_ACCOUNTS.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="to-account">To Account</FieldLabel>
-          <Select items={TO_ACCOUNTS} defaultValue="savings">
-            <SelectTrigger id="to-account" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {TO_ACCOUNTS.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-        </Field>
-        <Item variant="muted" className="flex-col items-stretch">
-          <ItemContent className="gap-3">
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
-                Estimated arrival
-              </span>
-              <span className="text-sm font-medium">Today, Apr 14</span>
-            </div>
-            <Separator />
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
-                Transaction fee
-              </span>
-              <span className="text-sm font-medium tabular-nums">$0.00</span>
-            </div>
-            <Separator />
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Total amount</span>
-              <span className="text-sm font-semibold tabular-nums">
-                $1,200.00
-              </span>
-            </div>
-          </ItemContent>
-        </Item>
-      </FieldGroup>
-      <Button className="w-full">Confirm Transfer</Button>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Transfer Funds</CardTitle>
+        <CardDescription>
+          Move money between your connected accounts.
+        </CardDescription>
+        <CardAction>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+          >
+            <RiCloseLine />
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="transfer-amount">
+              Amount to Transfer
+            </FieldLabel>
+            <InputGroup>
+              <InputGroupAddon>
+                <InputGroupText>$</InputGroupText>
+              </InputGroupAddon>
+              <InputGroupInput id="transfer-amount" defaultValue="1,200.00" />
+            </InputGroup>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="from-account">From Account</FieldLabel>
+            <Select items={FROM_ACCOUNTS} defaultValue="checking">
+              <SelectTrigger id="from-account">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {FROM_ACCOUNTS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="to-account">To Account</FieldLabel>
+            <Select items={TO_ACCOUNTS} defaultValue="savings">
+              <SelectTrigger id="to-account">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {TO_ACCOUNTS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Item variant="muted">
+            <ItemContent>
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground text-sm">
+                  Estimated arrival
+                </span>
+                <span className="text-sm font-medium">Today, Apr 14</span>
+              </div>
+              <Separator />
+              <div className="flex items-center justify-between">
+                <span className="text-muted-foreground text-sm">
+                  Transaction fee
+                </span>
+                <span className="text-sm font-medium tabular-nums">$0.00</span>
+              </div>
+              <Separator />
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">Total amount</span>
+                <span className="text-sm font-semibold tabular-nums">
+                  $1,200.00
+                </span>
+              </div>
+            </ItemContent>
+          </Item>
+        </FieldGroup>
+        <Button>Confirm Transfer</Button>
+      </CardContent>
+    </Card>
   )
 }

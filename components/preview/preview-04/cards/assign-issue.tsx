@@ -52,9 +52,9 @@ export function AssignIssue() {
   const anchor = useComboboxAnchor()
   return (
     <Card className="w-full max-w-sm" size="sm">
-      <CardHeader className="border-b">
-        <CardTitle className="text-sm">Assign Issue</CardTitle>
-        <CardDescription className="text-sm">
+      <CardHeader>
+        <CardTitle>Assign Issue</CardTitle>
+        <CardDescription>
           Select users to assign to this issue.
         </CardDescription>
         <CardAction>
@@ -62,8 +62,8 @@ export function AssignIssue() {
             <TooltipTrigger
               render={
                 <Button
-                  size="icon"
-                  className="size-8 border border-input"
+                  size="icon-sm"
+                  variant="outline"
                 />
               }
             >
@@ -86,7 +86,7 @@ export function AssignIssue() {
                 <React.Fragment>
                   {values.map((username: string) => (
                     <ComboboxChip key={username}>
-                      <Avatar className="size-4">
+                      <Avatar size="sm">
                         <AvatarImage
                           src={`https://github.com/${username}.png`}
                           alt={username}
@@ -110,7 +110,7 @@ export function AssignIssue() {
             <ComboboxList>
               {(username: string) => (
                 <ComboboxItem key={username} value={username}>
-                  <Avatar className="size-5">
+                  <Avatar size="sm">
                     <AvatarImage
                       src={`https://github.com/${username}.png`}
                       alt={username}

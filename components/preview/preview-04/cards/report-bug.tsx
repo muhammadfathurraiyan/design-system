@@ -102,10 +102,10 @@ export function ReportBug() {
           orientation="horizontal"
           className="justify-end"
         >
-          <Button className="border border-input">
+          <Button variant="outline">
             Attach File
           </Button>
-          <Button className="">Submit Bug</Button>
+          <Button>Submit Bug</Button>
         </Field>
       </CardFooter>
     </Card>

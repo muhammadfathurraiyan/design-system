@@ -2,7 +2,13 @@
 
 import * as React from "react";
 
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
 import { Separator } from "@/components/ui/skeuo/separator";
 import { Toggle } from "@/components/ui/skeuo/toggle";
 import {
@@ -23,14 +29,12 @@ export function ToggleCard() {
   const [pressed, setPressed] = React.useState<string[]>(["bold"])
 
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <div className="flex flex-col gap-0.5">
-        <SkeuoLabel>Toggle</SkeuoLabel>
-        <span className="text-muted-foreground text-sm">
-          Independent pressed states.
-        </span>
-      </div>
-      <div className="flex flex-col gap-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>Toggle</CardTitle>
+        <CardDescription>Independent pressed states.</CardDescription>
+      </CardHeader>
+      <CardContent className="gap-4">
         <div className="flex items-center gap-2">
           {tools.map(({ value, label, icon: Icon }) => (
             <Toggle
@@ -63,7 +67,7 @@ export function ToggleCard() {
             Disabled
           </Toggle>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }

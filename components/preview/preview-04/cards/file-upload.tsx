@@ -28,7 +28,7 @@ export function FileUpload() {
         <CardDescription>Drag and drop or browse</CardDescription>
       </CardHeader>
       <CardContent>
-        <Empty className=" bg-skeuo-muted">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <RiUploadCloudLine />

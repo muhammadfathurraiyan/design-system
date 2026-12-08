@@ -49,8 +49,8 @@ export function PayoutThreshold() {
         </CardDescription>
         <CardAction>
           <Button
-            size="icon"
-            className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
+            size="icon-sm"
+            variant="ghost"
           >
             <RiCloseLine />
           </Button>
@@ -63,7 +63,7 @@ export function PayoutThreshold() {
               Preferred Currency
             </FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
-              <SelectTrigger id="preferred-currency" className="w-full">
+              <SelectTrigger id="preferred-currency">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -106,13 +106,12 @@ export function PayoutThreshold() {
             <Textarea
               id="payout-notes"
               placeholder="Add any notes for this payout configuration..."
-              className="min-h-[100px]"
             />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full">Save Threshold</Button>
+        <Button>Save Threshold</Button>
       </CardFooter>
     </Card>
   )

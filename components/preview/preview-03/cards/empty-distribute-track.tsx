@@ -14,7 +14,7 @@ export function EmptyDistributeTrack() {
   return (
     <Card>
       <CardContent>
-        <Empty className="p-4">
+        <Empty>
           <EmptyMedia variant="icon">
             <RiAddLine />
           </EmptyMedia>

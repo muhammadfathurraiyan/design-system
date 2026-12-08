@@ -22,7 +22,7 @@ export function ToastCard() {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           <Button
-            className="border border-input"
+            variant="outline"
             onClick={() =>
               toast.add({ description: "Event has been created." })
             }
@@ -30,7 +30,7 @@ export function ToastCard() {
             Default
           </Button>
           <Button
-            className="border border-input"
+            variant="outline"
             onClick={() =>
               toast.add({
                 type: "success",
@@ -41,7 +41,7 @@ export function ToastCard() {
             Success
           </Button>
           <Button
-            className="border border-input"
+            variant="outline"
             onClick={() =>
               toast.add({
                 type: "info",
@@ -52,7 +52,7 @@ export function ToastCard() {
             Info
           </Button>
           <Button
-            className="border border-input"
+            variant="outline"
             onClick={() =>
               toast.add({
                 type: "warning",
@@ -63,7 +63,7 @@ export function ToastCard() {
             Warning
           </Button>
           <Button
-            className="border border-input"
+            variant="outline"
             onClick={() =>
               toast.add({
                 type: "error",

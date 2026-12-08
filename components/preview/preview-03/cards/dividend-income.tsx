@@ -89,7 +89,7 @@ export function DividendIncome() {
           Quarterly dividend payouts across your portfolio holdings.
         </CardDescription>
         <CardAction>
-          <Button size="icon" className="size-8 bg-muted">
+          <Button size="icon-sm" variant="secondary">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -102,7 +102,7 @@ export function DividendIncome() {
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription>{holding.shares}</ItemDescription>
               </ItemContent>
-              <ChartContainer config={miniChartConfig} className="h-8 w-24">
+              <ChartContainer config={miniChartConfig}>
                 <BarChart
                   data={holding.data}
                   margin={{ top: 0, right: 0, bottom: 0, left: 0 }}

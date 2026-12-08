@@ -26,7 +26,7 @@ export function DirectionCard() {
   return (
     <Card>
       <CardHeader className="flex items-center justify-between">
-        <CardTitle className="text-sm font-medium">Direction</CardTitle>
+        <CardTitle>Direction</CardTitle>
         <Badge variant="secondary">RTL</Badge>
       </CardHeader>
       <CardContent>
@@ -51,7 +51,7 @@ export function DirectionCard() {
               ))}
             </div>
             <div className="flex gap-2">
-              <Button size="sm" className="border border-input">
+              <Button size="sm" variant="outline">
                 <RiArrowRightSLine data-icon="inline-start" />
                 السابق
               </Button>

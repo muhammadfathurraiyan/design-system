@@ -137,10 +137,7 @@ export function PieChartCard() {
             {topBrowserShare}%
           </span>
         </div>
-        <Progress
-          value={topBrowserShare}
-          className="**:data-[slot=progress-indicator]:bg-chart-3"
-        />
+        <Progress value={topBrowserShare} />
       </CardFooter>
     </Card>
   )

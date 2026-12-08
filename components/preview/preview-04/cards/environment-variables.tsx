@@ -35,7 +35,7 @@ export function EnvironmentVariables() {
         ))}
       </CardContent>
       <CardFooter>
-        <Button className="border border-input">Edit</Button>
+        <Button variant="outline">Edit</Button>
         <Button className="ml-auto">Deploy</Button>
       </CardFooter>
     </Card>

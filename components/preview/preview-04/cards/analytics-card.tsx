@@ -45,7 +45,7 @@ export function AnalyticsCard() {
           418.2K Visitors <Badge>+10%</Badge>
         </CardDescription>
         <CardAction>
-          <Button size="sm" className="border border-input">
+          <Button size="sm" variant="outline">
             View Analytics
           </Button>
         </CardAction>

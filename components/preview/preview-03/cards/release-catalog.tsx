@@ -1,9 +1,9 @@
 "use client";
 
 import { Badge } from "@/components/ui/skeuo/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/skeuo/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/skeuo/input-group";
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/skeuo/item";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/skeuo/toggle-group";
 import { RiSearchLine } from "@remixicon/react";
 
@@ -44,49 +44,53 @@ const HOLDINGS = [
 
 export function ReleaseCatalog() {
   return (
-    <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background flex flex-col gap-3 rounded-lg p-4">
-      <SkeuoLabel>Release Catalog</SkeuoLabel>
-      <div className="flex items-center justify-between gap-3">
-        <InputGroup className="max-w-sm">
-          <InputGroupAddon>
-            <RiSearchLine />
-          </InputGroupAddon>
-          <InputGroupInput placeholder="Search holdings or tickers..." />
-        </InputGroup>
-        <ToggleGroup defaultValue={["etfs"]} variant="outline" spacing={1}>
-          <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
-          <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>
-          <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
-        </ToggleGroup>
-      </div>
-      <ItemGroup>
-        {HOLDINGS.map((holding) => (
-          <Item key={holding.ticker} variant="muted">
-            <ItemMedia>
-              <div className="border-input flex size-12 items-center justify-center rounded-lg border text-sm font-semibold">
-                {holding.ticker}
+    <Card>
+      <CardHeader>
+        <CardTitle>Release Catalog</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-between gap-3">
+          <InputGroup>
+            <InputGroupAddon>
+              <RiSearchLine />
+            </InputGroupAddon>
+            <InputGroupInput placeholder="Search holdings or tickers..." />
+          </InputGroup>
+          <ToggleGroup defaultValue={["etfs"]} variant="outline" spacing={1}>
+            <ToggleGroupItem value="stocks">Stocks</ToggleGroupItem>
+            <ToggleGroupItem value="etfs">ETFs</ToggleGroupItem>
+            <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+        <ItemGroup>
+          {HOLDINGS.map((holding) => (
+            <Item key={holding.ticker} variant="muted">
+              <ItemMedia>
+                <div className="border-input flex size-12 items-center justify-center rounded-lg border text-sm font-semibold">
+                  {holding.ticker}
+                </div>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{holding.name}</ItemTitle>
+                <ItemDescription>
+                  {holding.shares} Shares · {holding.added}
+                </ItemDescription>
+              </ItemContent>
+              <div className="flex shrink-0 items-center gap-6">
+                <Badge variant="outline">{holding.type}</Badge>
+                <div className="flex flex-col items-end gap-0.5">
+                  <span className="text-muted-foreground text-xs tracking-wider uppercase">
+                    Value
+                  </span>
+                  <span className="font-medium tabular-nums">
+                    {holding.value}
+                  </span>
+                </div>
               </div>
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{holding.name}</ItemTitle>
-              <ItemDescription className="text-xs tracking-wider uppercase">
-                {holding.shares} Shares · {holding.added}
-              </ItemDescription>
-            </ItemContent>
-            <div className="flex shrink-0 items-center gap-6">
-              <Badge variant="outline">{holding.type}</Badge>
-              <div className="flex flex-col items-end gap-0.5">
-                <span className="text-muted-foreground text-xs tracking-wider uppercase">
-                  Value
-                </span>
-                <span className="font-medium tabular-nums">
-                  {holding.value}
-                </span>
-              </div>
-            </div>
-          </Item>
-        ))}
-      </ItemGroup>
-    </div>
+            </Item>
+          ))}
+        </ItemGroup>
+      </CardContent>
+    </Card>
   )
 }

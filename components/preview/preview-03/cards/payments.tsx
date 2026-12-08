@@ -34,7 +34,7 @@ import { RiArrowRightSLine, RiCalendarLine, RiDashboardLine, RiMoreLine, RiRefre
 export function Payments() {
   return (
     <Card>
-      <CardHeader className="flex flex-col gap-3">
+      <CardHeader>
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -46,8 +46,8 @@ export function Payments() {
                 <DropdownMenuTrigger
                   render={
                     <Button
-                      size="icon"
-                      className="size-8 bg-transparent shadow-none hover:bg-accent"
+                      size="icon-sm"
+                      variant="ghost"
                     />
                   }
                 >

@@ -64,7 +64,6 @@ export function FeedbackForm() {
         <Button
           type="submit"
           form="feedback-form"
-          className=""
         >
           Submit
         </Button>

@@ -1,16 +1,17 @@
 "use client";
 
+import { Card } from "@/components/ui/skeuo/card";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator } from "@/components/ui/skeuo/sidebar";
 import { RiArrowLeftRightLine, RiBankCardLine, RiBankLine, RiBarChartLine, RiBellLine, RiBookOpenLine, RiChat1Line, RiDashboardLine, RiFileTextLine, RiFocus3Line, RiLineChartLine, RiPaletteLine, RiPieChartLine, RiPulseLine, RiQuestionLine, RiShieldLine, RiUserLine, RiWalletLine } from "@remixicon/react"
 
 export function SidebarNav() {
   return (
     <div className="grid grid-cols-2 items-start gap-6">
-      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background overflow-hidden rounded-lg">
-        <SidebarProvider className="min-h-0">
-          <Sidebar collapsible="none" className="w-full bg-transparent">
-            <SidebarContent className="gap-0">
-              <SidebarGroup className="pb-1">
+      <Card className="gap-0 py-0">
+        <SidebarProvider>
+          <Sidebar collapsible="none">
+            <SidebarContent>
+              <SidebarGroup>
                 <SidebarGroupLabel>Overview</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -47,8 +48,8 @@ export function SidebarNav() {
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-              <SidebarSeparator className="w-auto!" />
-              <SidebarGroup className="pt-1">
+              <SidebarSeparator />
+              <SidebarGroup>
                 <SidebarGroupLabel>Planning</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -82,12 +83,12 @@ export function SidebarNav() {
             </SidebarContent>
           </Sidebar>
         </SidebarProvider>
-      </div>
-      <div className="shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background overflow-hidden rounded-lg">
-        <SidebarProvider className="min-h-0">
-          <Sidebar collapsible="none" className="w-full bg-transparent">
-            <SidebarContent className="gap-0">
-              <SidebarGroup className="pb-1">
+      </Card>
+      <Card className="gap-0 py-0">
+        <SidebarProvider>
+          <Sidebar collapsible="none">
+            <SidebarContent>
+              <SidebarGroup>
                 <SidebarGroupLabel>Account</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -124,8 +125,8 @@ export function SidebarNav() {
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-              <SidebarSeparator className="w-auto!" />
-              <SidebarGroup className="pt-1">
+              <SidebarSeparator />
+              <SidebarGroup>
                 <SidebarGroupLabel>Support</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -159,7 +160,7 @@ export function SidebarNav() {
             </SidebarContent>
           </Sidebar>
         </SidebarProvider>
-      </div>
+      </Card>
     </div>
   )
 }

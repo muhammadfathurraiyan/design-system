@@ -35,8 +35,8 @@ export function ReceivingMethod() {
         <CardTitle>Receiving Method</CardTitle>
         <CardAction>
           <Button
-            size="icon"
-            className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
+            size="icon-sm"
+            variant="ghost"
           >
             <RiCloseLine />
           </Button>
@@ -57,10 +57,9 @@ export function ReceivingMethod() {
             <FieldLegend variant="label">Receiving Method</FieldLegend>
             <RadioGroup
               defaultValue="bank"
-              className="grid grid-cols-1 items-start gap-3 md:grid-cols-2"
             >
               <FieldLabel htmlFor="method-bank">
-                <Field orientation="horizontal" className="pb-2.5">
+                <Field orientation="horizontal">
                   <RadioGroupItem value="bank" id="method-bank" />
                   <FieldContent>
                     <FieldTitle>Bank Transfer</FieldTitle>
@@ -69,11 +68,11 @@ export function ReceivingMethod() {
                 </Field>
               </FieldLabel>
               <FieldLabel htmlFor="method-paypal">
-                <Field orientation="horizontal" className="pb-2.5">
+                <Field orientation="horizontal">
                   <RadioGroupItem value="paypal" id="method-paypal" />
                   <FieldContent>
                     <FieldTitle>PayPal</FieldTitle>
-                    <FieldDescription className="line-clamp-1">
+                    <FieldDescription>
                       Instant Payout
                     </FieldDescription>
                   </FieldContent>
@@ -88,7 +87,7 @@ export function ReceivingMethod() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" disabled>
+        <Button disabled>
           Save Payout Settings
         </Button>
       </CardFooter>

@@ -28,19 +28,19 @@ export function PopoverCard() {
         <CardDescription>Anchored panels with a title and body.</CardDescription>
       </CardHeader>
       <CardContent>
-        <FieldGroup className="gap-4">
+        <FieldGroup>
           <Field>
             <FieldLabel>Destination</FieldLabel>
             <Popover>
               <PopoverTrigger
                 render={
-                  <Button className="border border-input shadow-none" />
+                  <Button variant="outline" />
                 }
               >
                 <RiSettings3Line data-icon="inline-start" />
                 Filters
               </PopoverTrigger>
-              <PopoverContent className="w-64">
+              <PopoverContent>
                 <PopoverHeader>
                   <PopoverTitle>Filter transactions</PopoverTitle>
                   <PopoverDescription>
@@ -77,14 +77,14 @@ export function PopoverCard() {
                 <RiCalendarLine data-icon="inline-start" />
                 Aug 24, 2026
               </PopoverTrigger>
-              <PopoverContent align="center" className="w-60">
+              <PopoverContent align="center">
                 <PopoverHeader>
                   <PopoverTitle>Next payout</PopoverTitle>
                   <PopoverDescription>
                     Funds settle two business days after the batch closes.
                   </PopoverDescription>
                 </PopoverHeader>
-                <Button size="sm" className="w-full">
+                <Button size="sm">
                   Reschedule
                 </Button>
               </PopoverContent>

@@ -33,7 +33,7 @@ export function RecentTransactions() {
         <CardTitle>Recent Transactions</CardTitle>
         <CardDescription>Your latest account activity.</CardDescription>
         <CardAction>
-          <Button size="sm" className="border border-input shadow-none">
+          <Button size="sm" variant="outline">
             View All
           </Button>
         </CardAction>
@@ -56,7 +56,7 @@ export function RecentTransactions() {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell>
                   Today, 10:24 AM
                 </TableCell>
                 <TableCell className="text-right">
@@ -69,8 +69,8 @@ export function RecentTransactions() {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          size="icon"
-                          className="size-8 bg-transparent shadow-none hover:bg-accent"
+                          size="icon-sm"
+                          variant="ghost"
                         />
                       }
                     >
@@ -100,7 +100,7 @@ export function RecentTransactions() {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell>
                   Yesterday
                 </TableCell>
                 <TableCell className="text-right">
@@ -113,8 +113,8 @@ export function RecentTransactions() {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          size="icon"
-                          className="size-8 bg-transparent shadow-none hover:bg-accent"
+                          size="icon-sm"
+                          variant="ghost"
                         />
                       }
                     >
@@ -142,7 +142,7 @@ export function RecentTransactions() {
                     <span className="text-sm text-muted-foreground">Income</span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell>
                   Oct 12
                 </TableCell>
                 <TableCell className="text-right">
@@ -155,8 +155,8 @@ export function RecentTransactions() {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          size="icon"
-                          className="size-8 bg-transparent shadow-none hover:bg-accent"
+                          size="icon-sm"
+                          variant="ghost"
                         />
                       }
                     >
@@ -186,7 +186,7 @@ export function RecentTransactions() {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell>
                   Oct 11
                 </TableCell>
                 <TableCell className="text-right">
@@ -199,8 +199,8 @@ export function RecentTransactions() {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          size="icon"
-                          className="size-8 bg-transparent shadow-none hover:bg-accent"
+                          size="icon-sm"
+                          variant="ghost"
                         />
                       }
                     >
@@ -230,7 +230,7 @@ export function RecentTransactions() {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm text-muted-foreground">
+                <TableCell>
                   Oct 10
                 </TableCell>
                 <TableCell className="text-right">
@@ -243,8 +243,8 @@ export function RecentTransactions() {
                     <DropdownMenuTrigger
                       render={
                         <Button
-                          size="icon"
-                          className="size-8 bg-transparent shadow-none hover:bg-accent"
+                          size="icon-sm"
+                          variant="ghost"
                         />
                       }
                     >

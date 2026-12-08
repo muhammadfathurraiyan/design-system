@@ -44,8 +44,8 @@ export function Preferences() {
         </CardDescription>
         <CardAction>
           <Button
-            size="icon"
-            className="size-8 bg-transparent shadow-none hover:bg-accent bg-muted"
+            size="icon-sm"
+            variant="ghost"
           >
             <RiCloseLine />
           </Button>
@@ -56,7 +56,7 @@ export function Preferences() {
           <Field>
             <FieldLabel htmlFor="default-currency">Default Currency</FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
-              <SelectTrigger id="default-currency" className="w-full">
+              <SelectTrigger id="default-currency">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -70,7 +70,7 @@ export function Preferences() {
               </SelectContent>
             </Select>
           </Field>
-          <FieldSeparator className="-my-4" />
+          <FieldSeparator />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="public-statistics">
@@ -83,7 +83,7 @@ export function Preferences() {
             </FieldContent>
             <SkeuoSwitch id="public-statistics" defaultChecked />
           </Field>
-          <FieldSeparator className="-my-4" />
+          <FieldSeparator />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="email-notifications">
@@ -98,10 +98,10 @@ export function Preferences() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button className="border border-input shadow-none">
+        <Button variant="outline">
           Reset
         </Button>
-        <Button className="ml-auto">Save Preferences</Button>
+        <Button>Save Preferences</Button>
       </CardFooter>
     </Card>
   )

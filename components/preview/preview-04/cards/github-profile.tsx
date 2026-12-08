@@ -70,7 +70,7 @@ export function GithubProfile() {
         </form>
       </CardContent>
       <CardFooter>
-        <Button form="profile" className="">
+        <Button form="profile">
           Save Profile
         </Button>
       </CardFooter>
