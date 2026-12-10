@@ -48,7 +48,7 @@ function ButtonGroupText({
     props: mergeProps<"div">(
       {
         className: cn(
-          "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background flex items-center gap-2 rounded-md border border-skeuo-input bg-skeuo-background px-2.5 text-sm font-medium text-skeuo-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "shadow-skeuo skeuo-fill-fade skeuo-fade-background flex items-center gap-2 rounded-md border border-skeuo-input bg-skeuo-background px-2.5 text-sm font-medium text-skeuo-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className
         ),
       },

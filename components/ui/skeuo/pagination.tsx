@@ -1,8 +1,12 @@
-import * as React from "react"
-import { cn } from "cn"
+import * as React from "react";
+import { cn } from "cn";
 
-import { Button } from "@/components/ui/skeuo/button"
-import { RiArrowLeftSLine, RiArrowRightSLine, RiMoreLine } from "@remixicon/react"
+import { Button } from "@/components/ui/skeuo/button";
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiMoreLine,
+} from "@remixicon/react";
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -13,7 +17,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PaginationContent({
@@ -23,20 +27,23 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1 rounded-lg bg-skeuo-muted ", className)}
+      className={cn(
+        "bg-skeuo-muted flex items-center gap-1 rounded-lg",
+        className,
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="pagination-item" {...props} />
+  return <li data-slot="pagination-item" {...props} />;
 }
 
 type PaginationLinkProps = {
-  isActive?: boolean
+  isActive?: boolean;
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
-  React.ComponentProps<"a">
+  React.ComponentProps<"a">;
 
 function PaginationLink({
   className,
@@ -47,7 +54,10 @@ function PaginationLink({
   return (
     <Button
       size={size}
-      className={cn("bg-skeuo-background shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-background text-skeuo-foreground data-[active=true]:bg-skeuo-muted data-[active=true] data-[active=true]:translate-y-px", className)}
+      className={cn(
+        "bg-skeuo-background shadow-skeuo skeuo-fill-fade skeuo-fade-background text-skeuo-foreground data-[active=true]:bg-skeuo-muted data-[active=true] data-[active=true]:translate-y-px",
+        className,
+      )}
       nativeButton={false}
       render={
         <a
@@ -58,7 +68,7 @@ function PaginationLink({
         />
       }
     />
-  )
+  );
 }
 
 function PaginationPrevious({
@@ -76,7 +86,7 @@ function PaginationPrevious({
       <RiArrowLeftSLine data-icon="inline-start" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
-  )
+  );
 }
 
 function PaginationNext({
@@ -94,7 +104,7 @@ function PaginationNext({
       <span className="hidden sm:block">{text}</span>
       <RiArrowRightSLine data-icon="inline-end" />
     </PaginationLink>
-  )
+  );
 }
 
 function PaginationEllipsis({
@@ -107,15 +117,14 @@ function PaginationEllipsis({
       data-slot="pagination-ellipsis"
       className={cn(
         "flex size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
-        className
+        className,
       )}
       {...props}
     >
-      <RiMoreLine
-      />
+      <RiMoreLine />
       <span className="sr-only">More pages</span>
     </span>
-  )
+  );
 }
 
 export {
@@ -126,4 +135,4 @@ export {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-}
+};

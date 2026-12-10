@@ -1,20 +1,27 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Toast as ToastPrimitive } from "@base-ui/react/toast"
-import { cn } from "cn"
+import * as React from "react";
+import { Toast as ToastPrimitive } from "@base-ui/react/toast";
+import { cn } from "cn";
 
-import { Button } from "@/components/ui/skeuo/button"
-import { RiCloseLine, RiCheckboxCircleLine, RiInformationLine, RiErrorWarningLine, RiCloseCircleLine, RiLoaderLine } from "@remixicon/react"
+import { Button } from "@/components/ui/skeuo/button";
+import {
+  RiCloseLine,
+  RiCheckboxCircleLine,
+  RiInformationLine,
+  RiErrorWarningLine,
+  RiCloseCircleLine,
+  RiLoaderLine,
+} from "@remixicon/react";
 
-const toast = ToastPrimitive.createToastManager()
+const toast = ToastPrimitive.createToastManager();
 
 function ToastProvider({ ...props }: ToastPrimitive.Provider.Props) {
-  return <ToastPrimitive.Provider {...props} />
+  return <ToastPrimitive.Provider {...props} />;
 }
 
 function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
-  return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />
+  return <ToastPrimitive.Portal data-slot="toast-portal" {...props} />;
 }
 
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
@@ -23,11 +30,11 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
       data-slot="toast-viewport"
       className={cn(
         "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
@@ -35,7 +42,7 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
     <ToastPrimitive.Root
       data-slot="toast"
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background text-skeuo-popover-foreground will-change-transform outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-skeuo-ring",
+        "shadow-skeuo skeuo-fill-fade skeuo-fade-popover bg-skeuo-popover text-skeuo-popover-foreground group/toast focus-visible:outline-skeuo-ring pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl will-change-transform outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2",
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
@@ -50,11 +57,11 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
         "data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
         "data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
@@ -63,11 +70,11 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
       data-slot="toast-content"
       className={cn(
         "flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-behind:opacity-0 data-expanded:opacity-100",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
@@ -77,7 +84,7 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
       className={cn("text-sm font-medium", className)}
       {...props}
     />
-  )
+  );
 }
 
 function ToastDescription({
@@ -87,15 +94,15 @@ function ToastDescription({
   return (
     <ToastPrimitive.Description
       data-slot="toast-description"
-      className={cn("text-sm text-skeuo-muted-foreground", className)}
+      className={cn("text-skeuo-muted-foreground text-sm", className)}
       {...props}
     />
-  )
+  );
 }
 
 function ToastAction({
   className,
-  render = <Button size="sm" className="border border-skeuo-input" />,
+  render = <Button size="sm" className="border-skeuo-input border" />,
   ...props
 }: ToastPrimitive.Action.Props) {
   return (
@@ -105,13 +112,18 @@ function ToastAction({
       className={cn("shrink-0", className)}
       {...props}
     />
-  )
+  );
 }
 
 function ToastClose({
   className,
   children,
-  render = <Button size="icon" className="size-8 bg-transparent shadow-none hover:bg-skeuo-accent" />,
+  render = (
+    <Button
+      size="icon"
+      className="hover:bg-skeuo-accent size-8 bg-transparent shadow-none"
+    />
+  ),
   ...props
 }: ToastPrimitive.Close.Props) {
   return (
@@ -120,53 +132,46 @@ function ToastClose({
       aria-label="Close toast"
       render={render}
       className={cn(
-        "relative shrink-0 text-skeuo-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-skeuo-foreground",
-        className
+        "text-skeuo-muted-foreground hover:text-skeuo-foreground relative shrink-0 after:absolute after:-inset-2 after:content-['']",
+        className,
       )}
       {...props}
     >
-      {children ?? (
-        <RiCloseLine aria-hidden="true" />
-      )}
+      {children ?? <RiCloseLine aria-hidden="true" />}
     </ToastPrimitive.Close>
-  )
+  );
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
-  let icon: React.ReactNode = null
+  let icon: React.ReactNode = null;
 
   if (type === "success") {
-    icon = (
-      <RiCheckboxCircleLine aria-hidden="true" />
-    )
+    icon = <RiCheckboxCircleLine aria-hidden="true" />;
   }
 
   if (type === "info") {
-    icon = (
-      <RiInformationLine aria-hidden="true" />
-    )
+    icon = <RiInformationLine aria-hidden="true" />;
   }
 
   if (type === "warning") {
-    icon = (
-      <RiErrorWarningLine aria-hidden="true" />
-    )
+    icon = <RiErrorWarningLine aria-hidden="true" />;
   }
 
   if (type === "error") {
     icon = (
-      <RiCloseCircleLine className="text-skeuo-destructive" aria-hidden="true" />
-    )
+      <RiCloseCircleLine
+        className="text-skeuo-destructive"
+        aria-hidden="true"
+      />
+    );
   }
 
   if (type === "loading") {
-    icon = (
-      <RiLoaderLine className="animate-spin" aria-hidden="true" />
-    )
+    icon = <RiLoaderLine className="animate-spin" aria-hidden="true" />;
   }
 
   if (!icon) {
-    return null
+    return null;
   }
 
   return (
@@ -176,11 +181,11 @@ function ToastIcon({ type }: { type: string | undefined }) {
     >
       {icon}
     </span>
-  )
+  );
 }
 
 function ToastList() {
-  const { toasts } = ToastPrimitive.useToastManager()
+  const { toasts } = ToastPrimitive.useToastManager();
 
   return toasts.map((toastItem) => (
     <Toast key={toastItem.id} toast={toastItem}>
@@ -194,7 +199,7 @@ function ToastList() {
         <ToastClose />
       </ToastContent>
     </Toast>
-  ))
+  ));
 }
 
 function Toaster({
@@ -211,11 +216,11 @@ function Toaster({
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>
-  )
+  );
 }
 
-const createToastManager = ToastPrimitive.createToastManager
-const useToastManager = ToastPrimitive.useToastManager
+const createToastManager = ToastPrimitive.createToastManager;
+const useToastManager = ToastPrimitive.useToastManager;
 
 export {
   Toaster,
@@ -231,4 +236,4 @@ export {
   createToastManager,
   toast,
   useToastManager,
-}
+};

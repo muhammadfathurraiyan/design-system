@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
-import { cn } from "cn"
+import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
+import { cn } from "cn";
 
 function Progress({
   className,
@@ -21,20 +21,20 @@ function Progress({
         <ProgressIndicator />
       </ProgressTrack>
     </ProgressPrimitive.Root>
-  )
+  );
 }
 
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full  bg-skeuo-muted",
-        className
+        "bg-skeuo-muted relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full",
+        className,
       )}
       data-slot="progress-track"
       {...props}
     />
-  )
+  );
 }
 
 function ProgressIndicator({
@@ -44,36 +44,39 @@ function ProgressIndicator({
   return (
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
-      className={cn("h-full bg-skeuo-primary shadow-skeuo-raised-primary-sm transition-all", className)}
+      className={cn(
+        "bg-skeuo-primary shadow-skeuo h-full transition-all",
+        className,
+      )}
       {...props}
     />
-  )
+  );
 }
 
 function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.Props) {
   return (
     <ProgressPrimitive.Label
       className={cn(
-        " text-xs font-medium tracking-widest uppercase text-skeuo-muted-foreground",
-        className
+        "text-skeuo-muted-foreground text-xs font-medium tracking-widest uppercase",
+        className,
       )}
       data-slot="progress-label"
       {...props}
     />
-  )
+  );
 }
 
 function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
   return (
     <ProgressPrimitive.Value
       className={cn(
-        "ml-auto text-sm text-skeuo-muted-foreground tabular-nums",
-        className
+        "text-skeuo-muted-foreground ml-auto text-sm tabular-nums",
+        className,
       )}
       data-slot="progress-value"
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -82,4 +85,4 @@ export {
   ProgressIndicator,
   ProgressLabel,
   ProgressValue,
-}
+};

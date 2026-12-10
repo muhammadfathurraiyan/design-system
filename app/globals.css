@@ -38,7 +38,7 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
 
-  --highlight: oklch(100% 0.00011 271.152 / 0.85);
+  --highlight: oklch(1 0 0 / 0.85);
   --highlight-inverted: oklch(1 0 0 / 0.2);
   --edge-light: oklch(1 0 0 / 0.6);
   --shadow-soft: oklch(0.665 0.033 264.3 / 0.35);
@@ -46,6 +46,9 @@
 
   /* raised-element shadows — darker in light, lighter in dark */
   /* per-fill fade shades — a darker tone of each fill (fade end color) */
+  --skeuo-fade-popover: oklch(0.87 0 0);
+  --skeuo-popover-shadow-near: oklch(0 0 0 / 0.23);
+  --skeuo-popover-shadow-far: oklch(0 0 0 / 0.19);
   --skeuo-fade-primary: oklch(0.9 0 0);
   --skeuo-fade-background: oklch(0.94 0 0);
   --skeuo-fade-surface: oklch(0.87 0 0);
@@ -127,6 +130,9 @@
   --shadow-soft: oklch(0.111 0.007 260.6 / 0.5);
   --shadow-strong: oklch(0.111 0.007 260.6 / 0.6);
   /* dark mode: shadow falls as a soft LIGHT halo, lighter than the base bg */
+  --skeuo-fade-popover: oklch(0.21 0 0);
+  --skeuo-popover-shadow-near: oklch(0 0 0 / 0.23);
+  --skeuo-popover-shadow-far: oklch(0 0 0 / 0.19);
   --skeuo-fade-primary: oklch(0.28 0 0);
   --skeuo-fade-background: oklch(0.05 0 0);
   --skeuo-fade-surface: oklch(0.21 0 0);
@@ -235,15 +241,10 @@
     --skeuo-sidebar-accent-foreground
   );
   --color-skeuo-sidebar-border: var(--skeuo-sidebar-border);
-  --shadow-skeuo-raised: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-raised-sm: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-raised-primary: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-raised-secondary: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-raised-primary-sm: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-raised-inverted: inset 0 1px 0 0 var(--highlight-inverted);
-  --shadow-skeuo-card: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-popover: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-sidebar: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo:
+    inset 0 1px 0 0 var(--highlight),
+    inset 0 0 0 1px color-mix(in oklab, var(--highlight) 70%, transparent),
+    0 2px 3px 0 var(--color-skeuo-background);
 }
 
 @layer base {
@@ -292,6 +293,10 @@
   --skeuo-fade-shade: var(--skeuo-fade-primary);
 }
 
+@utility skeuo-fade-popover {
+  --skeuo-fade-shade: var(--skeuo-fade-popover);
+}
+
 @utility skeuo-fade-background {
   --skeuo-fade-shade: var(--skeuo-fade-background);
 }
@@ -311,3 +316,5 @@
 @utility skeuo-fade-foreground {
   --skeuo-fade-shade: var(--skeuo-fade-foreground);
 }
+
+/* 0px -.5px 0px 0px var(--v2-alpha-light-10), 0px 0px 0px .5px var(--v2-alpha-light-20), 0px 1px 2px 0px var(--v2-alpha-dark-40); */

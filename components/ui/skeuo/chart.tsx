@@ -190,7 +190,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg shadow-skeuo-raised skeuo-fill-fade skeuo-fade-background bg-skeuo-background px-2.5 py-1.5 text-xs",
+        "grid min-w-32 items-start gap-1.5 rounded-lg shadow-skeuo skeuo-fill-fade skeuo-fade-background bg-skeuo-background px-2.5 py-1.5 text-xs",
         className
       )}
     >

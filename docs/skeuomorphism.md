@@ -70,7 +70,10 @@ are enforced in one place, yielding plain `shadow-skeuo-*` classes:
   --shadow-skeuo-raised-primary-sm: inset 0 1px 0 0 var(--highlight);
   --shadow-skeuo-raised-inverted: inset 0 1px 0 0 var(--highlight-inverted);
   --shadow-skeuo-card: inset 0 1px 0 0 var(--highlight);
-  --shadow-skeuo-popover: inset 0 1px 0 0 var(--highlight);
+  --shadow-skeuo-popover:
+    inset 0 1px 0 0 var(--highlight),        /* top rim */
+    0 6px 6px 0 var(--skeuo-popover-shadow-near),   /* tight drop */
+    0 10px 20px 0 var(--skeuo-popover-shadow-far);  /* wide drop */
   --shadow-skeuo-sidebar: inset 0 1px 0 0 var(--highlight);
 ```
 

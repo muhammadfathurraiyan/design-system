@@ -9,14 +9,14 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "shadow-skeuo-raised-primary-sm skeuo-fill-fade skeuo-fade-primary bg-skeuo-primary text-skeuo-primary-foreground [a]:hover:opacity-80",
+          "shadow-skeuo skeuo-fill-fade skeuo-fade-primary bg-skeuo-primary text-skeuo-primary-foreground [a]:hover:opacity-80",
         secondary:
-          "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground [a]:hover:opacity-80",
+          "shadow-skeuo skeuo-fill-fade skeuo-fade-secondary bg-skeuo-secondary text-skeuo-secondary-foreground [a]:hover:opacity-80",
         outline:
           "border border-skeuo-border bg-skeuo-background text-skeuo-foreground [a]:hover:bg-skeuo-muted [a]:hover:text-skeuo-foreground",
         ghost: "bg-transparent hover:bg-skeuo-muted hover:text-skeuo-foreground",
         destructive:
-          "shadow-skeuo-raised-sm skeuo-fill-fade skeuo-fade-destructive bg-skeuo-destructive text-skeuo-destructive-foreground [a]:hover:opacity-80",
+          "shadow-skeuo skeuo-fill-fade skeuo-fade-destructive bg-skeuo-destructive text-skeuo-destructive-foreground [a]:hover:opacity-80",
         link: "bg-transparent underline-offset-4 hover:underline",
       },
     },

@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { Button, variantSkin, type ButtonVariant } from "@/components/ui/skeuo/button"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl bg-skeuo-card text-skeuo-card-foreground shadow-skeuo-card skeuo-fill-fade skeuo-fade-surface transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-skeuo-primary has-[>a,>button]:hover:bg-skeuo-muted/50 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl bg-skeuo-card text-skeuo-card-foreground shadow-skeuo skeuo-fill-fade skeuo-fade-surface transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-skeuo-primary has-[>a,>button]:hover:bg-skeuo-muted/50 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
