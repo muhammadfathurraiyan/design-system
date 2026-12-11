@@ -45,7 +45,7 @@ function ProgressIndicator({
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "bg-skeuo-primary shadow-skeuo h-full transition-all",
+        "bg-skeuo-primary h-full transition-all",
         className,
       )}
       {...props}

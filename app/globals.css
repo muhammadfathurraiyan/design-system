@@ -244,7 +244,7 @@
   --shadow-skeuo:
     inset 0 1px 0 0 var(--highlight),
     inset 0 0 0 1px color-mix(in oklab, var(--highlight) 70%, transparent),
-    0 2px 3px 0 var(--color-skeuo-background);
+    0 2px 4px 0 var(--color-skeuo-background);
 }
 
 @layer base {
