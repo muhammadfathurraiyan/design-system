@@ -4,6 +4,7 @@ import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/providers/theme-providers";
 import { Toaster } from "@/components/ui/toast";
+import { Toaster as Toast } from "@/components/ui/skeuo/toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
 
             <Toaster />
+            <Toast />
           </TooltipProvider>
         </ThemeProvider>
       </body>
