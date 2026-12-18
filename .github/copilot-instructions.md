@@ -52,4 +52,4 @@ The showcase page is structured per `.agents/skills/shadcn/design-system-page.md
 
 ## Industrial soft skeuomorphism
 
-The visual contract is `docs/skeuomorphism.md`; the binding token contract and quality gates are in `.specify/memory/constitution.md`, and feature work is planned in `specs/` (spec → plan → tasks). Skeuomorphic components live in `components/ui/skeuo/`, leave the flat primitives in `components/ui/` untouched, and use the shared `skeuo-raised` / `skeuo-raised-sm` / `skeuo-recessed` / `skeuo-engraved` / `skeuo-led-glow` utilities from `app/globals.css` — never inline shadow stacks or raw colors. LED colors are dedicated tokens, not shadcn semantic aliases.
+The visual contract, binding token contract, and quality gates are in `docs/skeuomorphism.md`. Skeuomorphic components live in `components/ui/skeuo/`, leave the flat primitives in `components/ui/` untouched, and use the shared `skeuo-raised` / `skeuo-raised-sm` / `skeuo-recessed` / `skeuo-engraved` / `skeuo-led-glow` utilities from `app/globals.css` — never inline shadow stacks or raw colors. LED colors are dedicated tokens, not shadcn semantic aliases.

@@ -7,9 +7,8 @@ A Next.js 16 App Router gallery for a vendored shadcn/ui component library
 
 The system is being extended with an **industrial soft skeuomorphic** component
 set: solid fills, an above-left light source, dual shadows, engraved labels, and
-dedicated LED indicators. The visual contract is
-[`docs/skeuomorphism.md`](./docs/skeuomorphism.md); the binding rules are in
-[`.specify/memory/constitution.md`](./.specify/memory/constitution.md).
+dedicated LED indicators. The visual contract, binding rules, and quality gates
+are in [`docs/skeuomorphism.md`](./docs/skeuomorphism.md).
 
 ## Getting started
 
@@ -39,9 +38,7 @@ app/                     # one route; globals.css holds all theme tokens
 components/ui/           # vendored shadcn primitives (flat, base-vega)
 components/ui/skeuo/     # industrial soft-skeuomorphic component set
 components/preview/      # showcase previews rendered by the design-system page
-docs/skeuomorphism.md    # style guide and depth recipes
-.specify/                # SDD constitution, templates, workflow
-specs/                   # one directory per feature (spec → plan → tasks)
+docs/skeuomorphism.md    # style guide, depth recipes, binding rules
 ```
 
 ## Theming and components
@@ -59,9 +56,3 @@ specs/                   # one directory per feature (spec → plan → tasks)
 See [`AGENTS.md`](./AGENTS.md) for the full repo conventions, and
 [`.agents/skills/shadcn/`](./.agents/skills/shadcn/) for the component skills and
 the design-system page guidance.
-
-## Spec-driven development
-
-Workflow: **spec → plan → tasks → build** (`.specify/README.md`). The current
-feature is `specs/001-industrial-ui-kit/`; its `spec.md`, `plan.md`, and
-`tasks.md` are the source of truth for the skeuo work.
