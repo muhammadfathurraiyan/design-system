@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
@@ -8,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/skeuo/card";
+import { Button } from "@/components/ui/skeuo/button";
 import {
   Sheet,
   SheetClose,
@@ -26,9 +26,7 @@ export function SheetCard() {
     <Card>
       <CardHeader>
         <CardTitle>Sheet</CardTitle>
-        <CardDescription>
-          Edge-anchored panels for quick edits.
-        </CardDescription>
+        <CardDescription>Edge-anchored panels for quick edits.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-2">
@@ -36,13 +34,14 @@ export function SheetCard() {
             <Sheet key={side}>
               <SheetTrigger
                 render={
-                  <Button variant="outline" />
+                  <Button variant="outline" className="capitalize">
+                    {side}
+                  </Button>
                 }
-              >
-                {side}
-              </SheetTrigger>
+              />
               <SheetContent
                 side={side}
+                className="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
               >
                 <SheetHeader>
                   <SheetTitle>Edit profile</SheetTitle>
@@ -68,10 +67,8 @@ export function SheetCard() {
                 <SheetFooter>
                   <Button type="submit">Save changes</Button>
                   <SheetClose
-                    render={<Button variant="outline" />}
-                  >
-                    Cancel
-                  </SheetClose>
+                    render={<Button variant="outline">Cancel</Button>}
+                  />
                 </SheetFooter>
               </SheetContent>
             </Sheet>

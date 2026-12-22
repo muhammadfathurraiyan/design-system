@@ -100,7 +100,7 @@ export function NotificationSettings() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button>Save Preferences</Button>
+        <Button className="w-full">Save Preferences</Button>
       </CardFooter>
     </Card>
   )

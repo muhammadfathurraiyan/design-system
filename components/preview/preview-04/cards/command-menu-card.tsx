@@ -41,7 +41,7 @@ export function CommandMenuCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Command className="max-w-sm">
+        <Command className="max-w-sm rounded-lg border">
           <CommandInput placeholder="Type a command…" />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>

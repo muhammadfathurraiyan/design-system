@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Card, CardContent } from "@/components/ui/skeuo/card";
+import { Card, CardContent } from "@/components/ui/skeuo/card"
 
 export function StyleOverview() {
+
   return (
     <Card>
       <CardContent className="flex flex-col gap-6">
@@ -37,7 +38,7 @@ export function StyleOverview() {
               className="flex flex-col flex-wrap items-center gap-2"
             >
               <div
-                className="relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:border-border"
+                className="relative aspect-square w-full rounded-lg bg-(--color) after:absolute after:inset-0 after:rounded-lg after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten"
                 style={
                   {
                     "--color": `var(${variant})`,
@@ -52,5 +53,5 @@ export function StyleOverview() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -43,7 +43,7 @@ export function CodeBlockCard() {
   const lines = useHighlightedCode(code, "ts");
 
   return (
-    <div>
+    <div className="">
       <CodeBlock>
         <CodeBlockHeader>
           <CodeBlockTitle>
@@ -52,18 +52,19 @@ export function CodeBlockCard() {
           </CodeBlockTitle>
           <CodeBlockActions>
             <Button
-              size="icon-sm"
+              variant="ghost"
+              size="icon-xs"
               aria-label="Wrap lines"
               aria-pressed={wrap}
-              variant="ghost"
+              className="aria-pressed:text-foreground"
               onClick={() => setWrap(!wrap)}
             >
               <RiTextWrap />
             </Button>
             <Button
-              size="icon-sm"
-              aria-label="Download"
               variant="ghost"
+              size="icon-xs"
+              aria-label="Download"
               onClick={() => download(code, "route.ts")}
             >
               <RiDownloadLine />

@@ -24,7 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/skeuo/select"
-import { SkeuoSwitch } from "@/components/ui/skeuo/switch"
+import { SkeuoSwitch as Switch } from "@/components/ui/skeuo/switch"
 import { RiCloseLine } from "@remixicon/react"
 
 const CURRENCIES = [
@@ -43,10 +43,7 @@ export function Preferences() {
           Manage your account settings and notifications.
         </CardDescription>
         <CardAction>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-          >
+          <Button variant="ghost" size="icon-sm" className="bg-muted">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -56,7 +53,7 @@ export function Preferences() {
           <Field>
             <FieldLabel htmlFor="default-currency">Default Currency</FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
-              <SelectTrigger id="default-currency">
+              <SelectTrigger id="default-currency" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -70,7 +67,7 @@ export function Preferences() {
               </SelectContent>
             </Select>
           </Field>
-          <FieldSeparator />
+          <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="public-statistics">
@@ -81,9 +78,9 @@ export function Preferences() {
                 activity
               </FieldDescription>
             </FieldContent>
-            <SkeuoSwitch id="public-statistics" defaultChecked />
+            <Switch id="public-statistics" defaultChecked />
           </Field>
-          <FieldSeparator />
+          <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="email-notifications">
@@ -93,15 +90,13 @@ export function Preferences() {
                 Monthly royalty reports and distribution updates
               </FieldDescription>
             </FieldContent>
-            <SkeuoSwitch id="email-notifications" defaultChecked />
+            <Switch id="email-notifications" defaultChecked />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button variant="outline">
-          Reset
-        </Button>
-        <Button>Save Preferences</Button>
+        <Button variant="outline">Reset</Button>
+        <Button className="ml-auto">Save Preferences</Button>
       </CardFooter>
     </Card>
   )

@@ -41,9 +41,7 @@ export function NotFound() {
                 <Kbd>/</Kbd>
               </InputGroupAddon>
             </InputGroup>
-            <Button variant="ghost">
-              Go to homepage
-            </Button>
+            <Button variant="link">Go to homepage</Button>
           </EmptyContent>
         </Empty>
       </CardContent>

@@ -236,7 +236,7 @@ export function TraceCard() {
         </CardDescription>
       </CardHeader>
       <Separator />
-      <CardContent className="flex min-h-72 w-full flex-col gap-4">
+      <CardContent className="flex min-h-72 w-full flex-col gap-4 text-sm">
         {messages.map((message) => {
           if (message.role === "user") {
             return (
@@ -296,8 +296,8 @@ export function TraceCard() {
         })}
         {!busy && (
           <Button
-            size="sm"
             variant="outline"
+            size="sm"
             className="mt-auto self-start"
             onClick={() => {
               setMessages([]);

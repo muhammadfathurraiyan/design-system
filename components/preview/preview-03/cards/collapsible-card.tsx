@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
@@ -16,6 +14,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/skeuo/collapsible";
 import { RiArrowUpDownLine } from "@remixicon/react";
+import React from "react";
 
 export function CollapsibleCard() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -30,33 +29,31 @@ export function CollapsibleCard() {
           <Collapsible
             open={isOpen}
             onOpenChange={setIsOpen}
+            className="flex w-[350px] flex-col gap-2"
           >
             <div className="flex items-center justify-between gap-4 px-4">
               <h4 className="text-sm font-semibold">Order #4189</h4>
               <CollapsibleTrigger
                 render={
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                  >
+                  <Button variant="ghost" size="icon" className="size-8">
                     <RiArrowUpDownLine />
                     <span className="sr-only">Toggle details</span>
                   </Button>
                 }
               />
             </div>
-            <div className=" bg-skeuo-muted flex items-center justify-between rounded-md px-4 py-2 text-sm">
+            <div className="flex items-center justify-between rounded-md border px-4 py-2 text-sm">
               <span className="text-muted-foreground">Status</span>
               <span className="font-medium">Shipped</span>
             </div>
-            <CollapsibleContent>
-              <div className=" bg-skeuo-muted rounded-md px-4 py-2 text-sm">
+            <CollapsibleContent className="flex flex-col gap-2">
+              <div className="rounded-md border px-4 py-2 text-sm">
                 <p className="font-medium">Shipping address</p>
                 <p className="text-muted-foreground">
                   100 Market St, San Francisco
                 </p>
               </div>
-              <div className=" bg-skeuo-muted rounded-md px-4 py-2 text-sm">
+              <div className="rounded-md border px-4 py-2 text-sm">
                 <p className="font-medium">Items</p>
                 <p className="text-muted-foreground">2x Studio Headphones</p>
               </div>

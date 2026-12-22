@@ -9,11 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/skeuo/breadcrumb"
 import { Button } from "@/components/ui/skeuo/button"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/skeuo/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/skeuo/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,7 +30,7 @@ import { RiArrowRightSLine, RiCalendarLine, RiDashboardLine, RiMoreLine, RiRefre
 export function Payments() {
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="flex flex-col gap-3">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -44,12 +40,7 @@ export function Payments() {
             <BreadcrumbItem>
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  render={
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                    />
-                  }
+                  render={<Button size="icon-sm" variant="ghost" />}
                 >
                   <RiMoreLine />
                   <span className="sr-only">Account options</span>

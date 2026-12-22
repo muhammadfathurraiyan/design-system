@@ -2,11 +2,7 @@
 
 import { Button } from "@/components/ui/skeuo/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/skeuo/field"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
 import {
   NativeSelect,
   NativeSelectOption,
@@ -64,6 +60,7 @@ export function FeedbackForm() {
         <Button
           type="submit"
           form="feedback-form"
+          className=""
         >
           Submit
         </Button>

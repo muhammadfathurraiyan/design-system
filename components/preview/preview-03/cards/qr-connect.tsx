@@ -11,7 +11,7 @@ import {
 export function QrConnect() {
   return (
     <Card>
-      <CardContent>
+      <CardContent className="flex justify-center pt-6">
         <div className="rounded-xl border bg-white p-4 w-fit mx-auto">
           <svg
             height="160"
@@ -30,14 +30,16 @@ export function QrConnect() {
           </svg>
         </div>
       </CardContent>
-      <CardHeader>
+      <CardHeader className="text-center">
         <CardTitle>Scan to connect your mobile device</CardTitle>
         <CardDescription>
           Open the Ledger mobile app and scan this code to link your device.
         </CardDescription>
       </CardHeader>
       <CardFooter>
-        <Button>Got it</Button>
+        <Button variant="secondary" className="w-full">
+          Got it
+        </Button>
       </CardFooter>
     </Card>
   );

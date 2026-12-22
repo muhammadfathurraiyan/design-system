@@ -418,7 +418,7 @@ const BarVisualizerComponent = React.forwardRef<
         className={cn(
           "relative flex justify-center gap-1.5",
           centerAlign ? "items-center" : "items-end",
-          " h-32 w-full overflow-hidden rounded-lg bg-skeuo-muted p-4",
+          "h-32 w-full overflow-hidden rounded-lg bg-muted p-4",
           className
         )}
         style={{
@@ -492,7 +492,6 @@ export function BarVisualizerCard() {
       <CardFooter className="gap-2">
         <Button
           size="sm"
-          pressed={state === "connecting"}
           variant={state === "connecting" ? "default" : "outline"}
           onClick={() => setState("connecting")}
         >
@@ -500,7 +499,6 @@ export function BarVisualizerCard() {
         </Button>
         <Button
           size="sm"
-          pressed={state === "listening"}
           variant={state === "listening" ? "default" : "outline"}
           onClick={() => setState("listening")}
         >
@@ -508,7 +506,6 @@ export function BarVisualizerCard() {
         </Button>
         <Button
           size="sm"
-          pressed={state === "speaking"}
           variant={state === "speaking" ? "default" : "outline"}
           onClick={() => setState("speaking")}
         >

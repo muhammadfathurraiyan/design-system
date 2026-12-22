@@ -26,12 +26,12 @@ export function DirectionCard() {
   return (
     <Card>
       <CardHeader className="flex items-center justify-between">
-        <CardTitle>Direction</CardTitle>
+        <CardTitle className="text-sm font-medium">Direction</CardTitle>
         <Badge variant="secondary">RTL</Badge>
       </CardHeader>
       <CardContent>
         <DirectionProvider direction="rtl">
-          <div dir="rtl" className=" flex flex-col gap-3 rounded-lg bg-skeuo-muted p-3">
+          <div dir="rtl" className="flex flex-col gap-3 rounded-lg border p-3">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-1.5 text-sm font-medium">
                 <RiTranslate2 className="size-4" />

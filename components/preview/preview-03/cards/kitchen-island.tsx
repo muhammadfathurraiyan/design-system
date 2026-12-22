@@ -10,10 +10,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/skeuo/card"
-import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/skeuo/item"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/skeuo/item"
 import { Slider } from "@/components/ui/skeuo/slider"
-import { SkeuoSwitch } from "@/components/ui/skeuo/switch"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/skeuo/toggle-group"
+import { SkeuoSwitch as Switch } from "@/components/ui/skeuo/switch"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/skeuo/toggle-group"
 import { RiSunLine, RiThermometerLine, RiTimerLine, RiVolumeUpLine } from "@remixicon/react"
 
 const SCENES = {
@@ -47,10 +57,10 @@ export function KitchenIsland() {
         <CardTitle>Kitchen Island</CardTitle>
         <CardDescription>Hue Color Ambient</CardDescription>
         <CardAction>
-          <SkeuoSwitch checked={enabled} onCheckedChange={setEnabled} />
+          <Switch checked={enabled} onCheckedChange={setEnabled} />
         </CardAction>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <span className="sr-only">Scenes</span>
           <ToggleGroup
@@ -58,6 +68,7 @@ export function KitchenIsland() {
             onValueChange={(value) => handleSceneChange(value[0] ?? "cooking")}
             variant="outline"
             spacing={1}
+            className="flex-wrap"
           >
             <ToggleGroupItem value="cooking" disabled={!enabled}>
               Cooking
@@ -78,10 +89,10 @@ export function KitchenIsland() {
             <ItemMedia variant="icon">
               <RiSunLine />
             </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Brightness</ItemTitle>
+            <ItemContent className="flex-row items-center gap-3">
+              <ItemTitle className="shrink-0">Brightness</ItemTitle>
             </ItemContent>
-            <ItemActions>
+            <ItemActions className="flex-1">
               <Slider
                 value={brightness}
                 onValueChange={(value) =>
@@ -89,6 +100,7 @@ export function KitchenIsland() {
                 }
                 max={100}
                 disabled={!enabled}
+                className="w-full"
               />
             </ItemActions>
           </Item>
@@ -96,10 +108,10 @@ export function KitchenIsland() {
             <ItemMedia variant="icon">
               <RiThermometerLine />
             </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Color Temp</ItemTitle>
+            <ItemContent className="flex-row items-center gap-3">
+              <ItemTitle className="shrink-0">Color Temp</ItemTitle>
             </ItemContent>
-            <ItemActions>
+            <ItemActions className="flex-1">
               <Slider
                 value={colorTemp}
                 onValueChange={(value) =>
@@ -114,10 +126,10 @@ export function KitchenIsland() {
             <ItemMedia variant="icon">
               <RiVolumeUpLine />
             </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Volume</ItemTitle>
+            <ItemContent className="flex-row items-center gap-3">
+              <ItemTitle className="shrink-0">Volume</ItemTitle>
             </ItemContent>
-            <ItemActions>
+            <ItemActions className="flex-1">
               <Slider
                 value={volume}
                 onValueChange={(value) =>
@@ -132,10 +144,10 @@ export function KitchenIsland() {
             <ItemMedia variant="icon">
               <RiTimerLine />
             </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Fade</ItemTitle>
+            <ItemContent className="flex-row items-center gap-3">
+              <ItemTitle className="shrink-0">Fade</ItemTitle>
             </ItemContent>
-            <ItemActions>
+            <ItemActions className="flex-1">
               <Slider
                 value={fade}
                 onValueChange={(value) =>

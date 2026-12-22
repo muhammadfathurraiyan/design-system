@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/skeuo/badge";
+import { Badge } from "@/components/ui/skeuo/badge"
 import {
   Card,
   CardContent,
@@ -6,39 +6,39 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Item, ItemContent } from "@/components/ui/skeuo/item";
-import { Separator } from "@/components/ui/skeuo/separator";
+} from "@/components/ui/skeuo/card"
+import { Item, ItemContent } from "@/components/ui/skeuo/item"
+import { Separator } from "@/components/ui/skeuo/separator"
 
 export function ClaimableBalance() {
   return (
     <Card>
       <CardHeader>
         <CardDescription>Claimable Balance</CardDescription>
-        <CardTitle>$0.00</CardTitle>
+        <CardTitle className="text-5xl tabular-nums py-2">$0.00</CardTitle>
         <Badge variant="outline">
-          <span className="size-2 rounded-full bg-primary" />
+          <span className="size-2 rounded-full bg-yellow-500" />
           Pending Setup
         </Badge>
       </CardHeader>
-      <CardContent>
-        <Item variant="muted">
-          <ItemContent>
+      <CardContent className="flex flex-1 flex-col justify-end">
+        <Item variant="muted" className="flex-col items-stretch">
+          <ItemContent className="gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Net Royalties
               </span>
               <span className="text-sm font-medium tabular-nums">$0.00</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Processing Fee
               </span>
               <span className="text-sm font-medium tabular-nums">-$0.00</span>
             </div>
             <Separator />
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Total Ready to Claim
               </span>
               <span className="text-sm font-semibold tabular-nums">
@@ -55,5 +55,5 @@ export function ClaimableBalance() {
         </CardDescription>
       </CardFooter>
     </Card>
-  );
+  )
 }

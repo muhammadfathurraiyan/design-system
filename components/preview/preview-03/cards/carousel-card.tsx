@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   Card,
@@ -6,14 +6,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/skeuo/carousel";
+} from "@/components/ui/skeuo/carousel"
 
 const slides = [
   {
@@ -31,7 +31,7 @@ const slides = [
     title: "Limit raised",
     body: "Your daily payout cap is now $25,000.",
   },
-];
+]
 
 export function CarouselCard() {
   return (
@@ -41,23 +41,23 @@ export function CarouselCard() {
         <CardDescription>Drag, swipe, or use the arrows.</CardDescription>
       </CardHeader>
       <CardContent>
-        <Carousel>
+        <Carousel className="px-8">
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide.id}>
-                <div className=" bg-skeuo-muted mx-4 flex h-50 flex-col justify-end gap-1 rounded-lg p-4">
+                <div className="flex h-50 flex-col justify-end gap-1 rounded-lg bg-muted mx-4 p-4">
                   <span className="text-sm font-medium">{slide.title}</span>
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-sm text-muted-foreground">
                     {slide.body}
                   </span>
                 </div>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="left-0" />
+          <CarouselNext className="right-0" />
         </Carousel>
       </CardContent>
     </Card>
-  );
+  )
 }

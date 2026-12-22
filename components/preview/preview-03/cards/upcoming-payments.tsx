@@ -1,17 +1,23 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Badge } from "@/components/ui/skeuo/badge";
-import { Calendar } from "@/components/ui/skeuo/calendar";
+import { Badge } from "@/components/ui/skeuo/badge"
+import { Calendar } from "@/components/ui/skeuo/calendar"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/skeuo/item";
+} from "@/components/ui/skeuo/card"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from "@/components/ui/skeuo/item"
 
 export function UpcomingPayments() {
   // Fixed so the preview prerenders deterministically.
@@ -27,15 +33,16 @@ export function UpcomingPayments() {
           Select a date to view scheduled payments.
         </CardDescription>
       </CardHeader>
-      <CardContent className="gap-4">
-        <Item variant="outline">
+      <CardContent className="flex flex-col gap-4">
+        <Item variant="outline" className="justify-center">
           <Calendar
             mode="single"
             selected={date}
             onSelect={setDate}
+            className="w-full [--cell-size:--spacing(8)] md:[--cell-size:--spacing(10)]"
           />
         </Item>
-        <ItemGroup>
+        <ItemGroup className="w-full">
           <Item variant="muted">
             <ItemContent>
               <ItemTitle>Netflix Subscription</ItemTitle>

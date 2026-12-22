@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/skeuo/card"
 import { Field, FieldLabel } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   InputGroup,
   InputGroupAddon,
@@ -45,7 +45,7 @@ export function InviteTeam() {
             { email: "sam@example.com", role: "Viewer" },
           ].map((invite) => (
             <div key={invite.email} className="flex items-center gap-2">
-              <SkeuoInput defaultValue={invite.email} className="flex-1" />
+              <Input defaultValue={invite.email} className="flex-1" />
               <Select
                 items={[
                   { label: "Admin", value: "admin" },

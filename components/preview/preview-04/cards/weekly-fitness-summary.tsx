@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
-import { Button } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -10,7 +10,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 
 const FITNESS_WEEKLY_LOAD = [
   { day: "M", load: 84 },
@@ -20,7 +20,7 @@ const FITNESS_WEEKLY_LOAD = [
   { day: "F", load: 91 },
   { day: "S", load: 48 },
   { day: "S", load: 61 },
-];
+]
 
 export function WeeklyFitnessSummary() {
   return (
@@ -34,10 +34,10 @@ export function WeeklyFitnessSummary() {
           {FITNESS_WEEKLY_LOAD.map((day, index) => (
             <div
               key={`${day.day}-${index}`}
-              className=" bg-skeuo-muted rounded-md p-1.5 text-center"
+              className="rounded-md p-1.5 text-center ring ring-border"
             >
               <div className="text-sm text-muted-foreground">{day.day}</div>
-              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-skeuo-muted">
+              <div className="relative mt-1 h-16 overflow-hidden rounded-sm bg-muted">
                 <div
                   className="absolute inset-x-0 bottom-0 rounded-sm bg-chart-3"
                   style={
@@ -55,5 +55,5 @@ export function WeeklyFitnessSummary() {
         <Button className="w-full">View details</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

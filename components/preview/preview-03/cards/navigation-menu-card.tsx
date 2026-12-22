@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/skeuo/card";
+import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/skeuo/card";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,6 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
 } from "@/components/ui/skeuo/navigation-menu";
 import {
   RiCheckboxBlankCircleLine,
@@ -61,12 +56,8 @@ const components: { title: string; href: string; description: string }[] = [
 export function NavigationMenuCard() {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Navigation Menu</CardTitle>
-        <CardDescription>
-          A collection of links for navigating websites.
-        </CardDescription>
-      </CardHeader>
+      <CardTitle>Navigation Menu</CardTitle>
+      <CardDescription>A collection of links for navigating websites.</CardDescription>
       <CardContent>
         <NavigationMenu>
           <NavigationMenuList>
@@ -89,7 +80,7 @@ export function NavigationMenuCard() {
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
-            <NavigationMenuItem>
+            <NavigationMenuItem className="hidden md:flex">
               <NavigationMenuTrigger>Components</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -140,6 +131,7 @@ export function NavigationMenuCard() {
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink
+                className={navigationMenuTriggerStyle()}
                 render={<Link href="/docs">Docs</Link>}
               />
             </NavigationMenuItem>

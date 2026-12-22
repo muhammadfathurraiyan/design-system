@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Card,
@@ -8,9 +8,9 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Separator } from "@/components/ui/skeuo/separator";
-import { Toggle } from "@/components/ui/skeuo/toggle";
+} from "@/components/ui/skeuo/card"
+import { Toggle } from "@/components/ui/skeuo/toggle"
+import { Separator } from "@/components/ui/skeuo/separator"
 import {
   RiBold,
   RiItalic,
@@ -34,38 +34,40 @@ export function ToggleCard() {
         <CardTitle>Toggle</CardTitle>
         <CardDescription>Independent pressed states.</CardDescription>
       </CardHeader>
-      <CardContent className="gap-4">
-        <div className="flex items-center gap-2">
-          {tools.map(({ value, label, icon: Icon }) => (
-            <Toggle
-              key={value}
-              variant="outline"
-              aria-label={label}
-              pressed={pressed.includes(value)}
-              onPressedChange={(next) =>
-                setPressed((prev) =>
-                  next ? [...prev, value] : prev.filter((v) => v !== value)
-                )
-              }
-            >
-              <Icon />
+      <CardContent>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-2">
+            {tools.map(({ value, label, icon: Icon }) => (
+              <Toggle
+                key={value}
+                variant="outline"
+                aria-label={label}
+                pressed={pressed.includes(value)}
+                onPressedChange={(next) =>
+                  setPressed((prev) =>
+                    next ? [...prev, value] : prev.filter((v) => v !== value)
+                  )
+                }
+              >
+                <Icon />
+              </Toggle>
+            ))}
+          </div>
+          <Separator />
+          <div className="flex items-center gap-2">
+            <Toggle size="sm" variant="outline">
+              <RiBold data-icon="inline-start" />
+              Small
             </Toggle>
-          ))}
-        </div>
-        <Separator />
-        <div className="flex items-center gap-2">
-          <Toggle size="sm" variant="outline">
-            <RiBold data-icon="inline-start" />
-            Small
-          </Toggle>
-          <Toggle variant="outline" defaultPressed>
-            <RiItalic data-icon="inline-start" />
-            Default
-          </Toggle>
-          <Toggle size="lg" variant="outline" disabled>
-            <RiUnderline data-icon="inline-start" />
-            Disabled
-          </Toggle>
+            <Toggle variant="outline" defaultPressed>
+              <RiItalic data-icon="inline-start" />
+              Default
+            </Toggle>
+            <Toggle size="lg" variant="outline" disabled>
+              <RiUnderline data-icon="inline-start" />
+              Disabled
+            </Toggle>
+          </div>
         </div>
       </CardContent>
     </Card>

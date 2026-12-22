@@ -7,7 +7,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/skeuo/accordion"
 import { Button } from "@/components/ui/skeuo/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
+import {
+  Card,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/skeuo/card"
 import {
   Tabs,
   TabsContent,
@@ -82,14 +86,14 @@ export function Faq() {
     <Card>
       <CardContent>
         <Tabs defaultValue="general">
-          <TabsList>
-            <TabsTrigger value="general">
+          <TabsList className="w-full">
+            <TabsTrigger value="general" className="flex-1">
               General
             </TabsTrigger>
-            <TabsTrigger value="billing">
+            <TabsTrigger value="billing" className="flex-1">
               Billing
             </TabsTrigger>
-            <TabsTrigger value="goals">
+            <TabsTrigger value="goals" className="flex-1">
               Goals
             </TabsTrigger>
           </TabsList>
@@ -105,10 +109,10 @@ export function Faq() {
         </Tabs>
       </CardContent>
       <CardFooter className="flex-wrap gap-2">
-        <Button variant="outline">
+        <Button variant="outline" className="w-full">
           Contact Support
         </Button>
-        <Button variant="link">
+        <Button variant="link" className="w-full">
           Learn More
         </Button>
       </CardFooter>

@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
 import { Label, Pie, PieChart } from "recharts"
 
-import { Card, CardContent } from "@/components/ui/skeuo/card"
+import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   ChartTooltip,
@@ -33,6 +33,7 @@ export function SavingsProgress() {
       <CardContent>
         <ChartContainer
           config={chartConfig}
+          className="mx-auto aspect-square w-full max-w-[220px]"
         >
           <PieChart>
             <ChartTooltip
@@ -81,25 +82,25 @@ export function SavingsProgress() {
             </Pie>
           </PieChart>
         </ChartContainer>
-        <div className="flex flex-col gap-0">
-          <div className="flex w-full items-center justify-between py-3">
-            <span className="text-muted-foreground text-sm">
-              Projected Finish
-            </span>
-            <span className="text-sm font-semibold">October 2024</span>
-          </div>
-          <Separator />
-          <div className="flex w-full items-center justify-between py-3">
-            <span className="text-muted-foreground text-sm">Monthly Average</span>
-            <span className="text-sm font-semibold tabular-nums">$1,250</span>
-          </div>
-          <Separator />
-          <div className="flex w-full items-center justify-between py-3">
-            <span className="text-muted-foreground text-sm">Top Contributor</span>
-            <span className="text-sm font-semibold">Auto-Transfer</span>
-          </div>
-        </div>
       </CardContent>
+      <CardFooter className="flex-col gap-0">
+        <div className="flex w-full items-center justify-between py-3">
+          <span className="text-sm text-muted-foreground">
+            Projected Finish
+          </span>
+          <span className="text-sm font-semibold">October 2024</span>
+        </div>
+        <Separator />
+        <div className="flex w-full items-center justify-between py-3">
+          <span className="text-sm text-muted-foreground">Monthly Average</span>
+          <span className="text-sm font-semibold tabular-nums">$1,250</span>
+        </div>
+        <Separator />
+        <div className="flex w-full items-center justify-between py-3">
+          <span className="text-sm text-muted-foreground">Top Contributor</span>
+          <span className="text-sm font-semibold">Auto-Transfer</span>
+        </div>
+      </CardFooter>
     </Card>
   )
 }

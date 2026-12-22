@@ -28,7 +28,7 @@ export function FileUpload() {
         <CardDescription>Drag and drop or browse</CardDescription>
       </CardHeader>
       <CardContent>
-        <Empty>
+        <Empty className="border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <RiUploadCloudLine />

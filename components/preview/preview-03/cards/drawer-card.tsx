@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/skeuo/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Drawer,
   DrawerClose,
@@ -17,8 +17,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/ui/skeuo/drawer";
-import { RiArrowUpLine } from "@remixicon/react";
+} from "@/components/ui/skeuo/drawer"
+import { RiArrowUpLine } from "@remixicon/react"
 
 export function DrawerCard() {
   return (
@@ -48,7 +48,7 @@ export function DrawerCard() {
               ].map((account) => (
                 <div
                   key={account.name}
-                  className=" bg-skeuo-muted flex items-center justify-between gap-3 rounded-lg p-3"
+                  className="flex items-center justify-between gap-3 rounded-lg border p-3"
                 >
                   <span className="font-medium">{account.name}</span>
                   <span className="text-muted-foreground">{account.meta}</span>
@@ -65,5 +65,5 @@ export function DrawerCard() {
         </Drawer>
       </CardContent>
     </Card>
-  );
+  )
 }

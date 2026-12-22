@@ -1,8 +1,6 @@
-"use client";
+"use client"
 
-import {
-  Button,
-} from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -10,25 +8,17 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/skeuo/field";
-import { SkeuoInput } from "@/components/ui/skeuo/input";
+} from "@/components/ui/skeuo/card"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/skeuo/item";
-import {
-  RiArrowRightLine,
-  RiErrorWarningLine,
-  RiLockLine,
-} from "@remixicon/react";
+} from "@/components/ui/skeuo/item"
+import { RiArrowRightLine, RiErrorWarningLine, RiLockLine } from "@remixicon/react"
 
 export function AccountAccess() {
   return (
@@ -43,7 +33,7 @@ export function AccountAccess() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="email-address">Email Address</FieldLabel>
-            <SkeuoInput
+            <Input
               id="email-address"
               type="email"
               defaultValue="artist@studio.inc"
@@ -56,12 +46,12 @@ export function AccountAccess() {
               </FieldLabel>
               <a
                 href="#"
-                className="text-muted-foreground text-xs font-medium tracking-wider uppercase hover:text-foreground"
+                className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
               >
                 Forgot?
               </a>
             </div>
-            <SkeuoInput
+            <Input
               id="current-password"
               type="password"
               defaultValue="password123"
@@ -69,8 +59,8 @@ export function AccountAccess() {
           </Field>
         </FieldGroup>
       </CardContent>
-      <CardFooter>
-        <Button>
+      <CardFooter className="flex-col gap-4">
+        <Button className="w-full">
           <RiLockLine />
           Update Security
         </Button>
@@ -80,7 +70,7 @@ export function AccountAccess() {
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Danger Zone</ItemTitle>
-            <ItemDescription>
+            <ItemDescription className="line-clamp-1">
               Archive account and remove catalog
             </ItemDescription>
           </ItemContent>
@@ -88,5 +78,5 @@ export function AccountAccess() {
         </Item>
       </CardFooter>
     </Card>
-  );
+  )
 }

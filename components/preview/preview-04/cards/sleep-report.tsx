@@ -1,9 +1,9 @@
-"use client";
+"use client"
 
-import { Bar, BarChart } from "recharts";
+import { Bar, BarChart } from "recharts"
 
-import { Badge } from "@/components/ui/skeuo/badge";
-import { Button } from "@/components/ui/skeuo/button";
+import { Badge } from "@/components/ui/skeuo/badge"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -11,11 +11,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   type ChartConfig,
-} from "@/components/ui/skeuo/chart";
+} from "@/components/ui/skeuo/chart"
 
 const sleepChartData = [
   { hour: "10pm", deep: 0, light: 30, rem: 0 },
@@ -27,7 +27,7 @@ const sleepChartData = [
   { hour: "4am", deep: 15, light: 25, rem: 10 },
   { hour: "5am", deep: 5, light: 35, rem: 15 },
   { hour: "6am", deep: 0, light: 20, rem: 25 },
-];
+]
 
 const sleepChartConfig = {
   deep: {
@@ -42,7 +42,7 @@ const sleepChartConfig = {
     label: "REM",
     color: "var(--chart-3)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function SleepReport() {
   return (
@@ -95,10 +95,10 @@ export function SleepReport() {
       </CardContent>
       <CardFooter>
         <Badge variant="outline">Good</Badge>
-        <Button size="sm" variant="outline" className="ml-auto">
+        <Button variant="outline" size="sm" className="ml-auto">
           Details
         </Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

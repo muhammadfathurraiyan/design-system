@@ -33,7 +33,7 @@ export function ContextMenuCard() {
       </CardHeader>
       <CardContent>
         <ContextMenu>
-          <ContextMenuTrigger>
+          <ContextMenuTrigger className="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm">
             <span className="hidden pointer-fine:inline-block">
               Right click here
             </span>
@@ -41,7 +41,7 @@ export function ContextMenuCard() {
               Long press here
             </span>
           </ContextMenuTrigger>
-          <ContextMenuContent>
+          <ContextMenuContent className="w-48">
             <ContextMenuGroup>
               <ContextMenuItem>
                 Back
@@ -57,7 +57,7 @@ export function ContextMenuCard() {
               </ContextMenuItem>
               <ContextMenuSub>
                 <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
-                <ContextMenuSubContent>
+                <ContextMenuSubContent className="w-44">
                   <ContextMenuGroup>
                     <ContextMenuItem>Save Page...</ContextMenuItem>
                     <ContextMenuItem>Create Shortcut...</ContextMenuItem>

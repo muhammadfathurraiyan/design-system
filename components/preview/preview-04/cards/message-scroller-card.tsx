@@ -97,7 +97,7 @@ export function MessageScrollerCard() {
     <MessageScrollerProvider autoScroll>
       <div className="relative flex flex-col gap-4">
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
-          <CardHeader className="gap-1">
+          <CardHeader className="gap-1 border-b">
             <CardTitle>Streaming Messages</CardTitle>
             <CardDescription>
               Auto-scroll follows the live edge of the conversation.
@@ -222,6 +222,7 @@ export function MessageScrollerCard() {
                   </DropdownMenu>
                   <InputGroupButton
                     type="submit"
+                    variant="default"
                     size="icon-sm"
                     disabled={!nextMessage || isBusy}
                     className="ml-auto"

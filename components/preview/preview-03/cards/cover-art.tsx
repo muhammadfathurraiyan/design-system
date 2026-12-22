@@ -1,25 +1,30 @@
-import { Button } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
-} from "@/components/ui/skeuo/card";
-import { Item } from "@/components/ui/skeuo/item";
-import { SkeuoLabel } from "@/components/ui/skeuo/label";
-import { RiImageLine } from "@remixicon/react";
+} from "@/components/ui/skeuo/card"
+import { Item } from "@/components/ui/skeuo/item"
+import { SkeuoLabel as Label } from "@/components/ui/skeuo/label"
+import { RiImageLine } from "@remixicon/react"
 
 export function CoverArt() {
   return (
     <Card>
-      <CardContent>
-        <SkeuoLabel>Cover Art</SkeuoLabel>
-        <Item variant="outline">
+      <CardContent className="flex flex-col gap-3">
+        <Label
+          htmlFor="cover-art"
+          className="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
+        >
+          Cover Art
+        </Label>
+        <Item className="aspect-square" variant="outline">
           <label
             htmlFor="cover-art"
             className="flex size-full cursor-pointer items-center justify-center"
           >
-            <RiImageLine className="text-muted-foreground/50 size-10" />
+            <RiImageLine className="size-10 text-muted-foreground/50" />
           </label>
         </Item>
         <input
@@ -29,20 +34,21 @@ export function CoverArt() {
           className="sr-only"
         />
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex-col gap-2">
         <Button
           variant="secondary"
+          className="w-full"
           render={<label htmlFor="cover-art" className="cursor-pointer" />}
           nativeButton={false}
         >
           Upload Artwork
         </Button>
-        <CardDescription>
+        <CardDescription className="text-center text-xs">
           Minimum 3000 × 3000px
           <br />
           JPEG or PNG only
         </CardDescription>
       </CardFooter>
     </Card>
-  );
+  )
 }

@@ -1,17 +1,30 @@
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
-import { Item, ItemContent } from "@/components/ui/skeuo/item";
-import { Button } from "@/components/ui/skeuo/button";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/skeuo/select";
-import { Separator } from "@/components/ui/skeuo/separator";
+} from "@/components/ui/skeuo/card"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/skeuo/input-group"
+import { Item, ItemContent } from "@/components/ui/skeuo/item"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/skeuo/select"
+import { Separator } from "@/components/ui/skeuo/separator"
 import { RiCloseLine } from "@remixicon/react"
 
 const FROM_ACCOUNTS = [
@@ -33,10 +46,7 @@ export function TransferFunds() {
           Move money between your connected accounts.
         </CardDescription>
         <CardAction>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-          >
+          <Button variant="ghost" size="icon-sm" className="bg-muted">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -57,7 +67,7 @@ export function TransferFunds() {
           <Field>
             <FieldLabel htmlFor="from-account">From Account</FieldLabel>
             <Select items={FROM_ACCOUNTS} defaultValue="checking">
-              <SelectTrigger id="from-account">
+              <SelectTrigger id="from-account" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -74,7 +84,7 @@ export function TransferFunds() {
           <Field>
             <FieldLabel htmlFor="to-account">To Account</FieldLabel>
             <Select items={TO_ACCOUNTS} defaultValue="savings">
-              <SelectTrigger id="to-account">
+              <SelectTrigger id="to-account" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -88,17 +98,17 @@ export function TransferFunds() {
               </SelectContent>
             </Select>
           </Field>
-          <Item variant="muted">
-            <ItemContent>
+          <Item variant="muted" className="flex-col items-stretch">
+            <ItemContent className="gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Estimated arrival
                 </span>
                 <span className="text-sm font-medium">Today, Apr 14</span>
               </div>
               <Separator />
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Transaction fee
                 </span>
                 <span className="text-sm font-medium tabular-nums">$0.00</span>
@@ -113,8 +123,10 @@ export function TransferFunds() {
             </ItemContent>
           </Item>
         </FieldGroup>
-        <Button>Confirm Transfer</Button>
       </CardContent>
+      <CardFooter>
+        <Button className="w-full">Confirm Transfer</Button>
+      </CardFooter>
     </Card>
   )
 }

@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/skeuo/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/skeuo/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/skeuo/scroll-area";
 import Image from "next/image";
 
@@ -33,12 +27,10 @@ export function ScrollAreaCard() {
     <Card>
       <CardHeader>
         <CardTitle>Scroll Area</CardTitle>
-        <CardDescription>
-          Scroll left and right to see the images.
-        </CardDescription>
+        <CardDescription>Scroll left and right to see the images.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ScrollArea>
+        <ScrollArea className="w-full rounded-md border whitespace-nowrap">
           <div className="flex w-max space-x-4 p-4">
             {works.map((artwork) => (
               <figure key={artwork.artist} className="shrink-0">

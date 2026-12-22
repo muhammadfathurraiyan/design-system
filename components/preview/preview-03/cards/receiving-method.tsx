@@ -20,7 +20,7 @@ import {
   FieldSet,
   FieldTitle,
 } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   RadioGroup,
   RadioGroupItem,
@@ -34,10 +34,7 @@ export function ReceivingMethod() {
         <CardDescription>Payout Preferences</CardDescription>
         <CardTitle>Receiving Method</CardTitle>
         <CardAction>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-          >
+          <Button variant="ghost" size="icon-sm" className="bg-muted">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -48,7 +45,7 @@ export function ReceivingMethod() {
             <FieldLabel htmlFor="account-holder">
               Account Holder Name
             </FieldLabel>
-            <SkeuoInput
+            <Input
               id="account-holder"
               defaultValue="Synthetic Horizons Music LLC"
             />
@@ -57,9 +54,10 @@ export function ReceivingMethod() {
             <FieldLegend variant="label">Receiving Method</FieldLegend>
             <RadioGroup
               defaultValue="bank"
+              className="grid grid-cols-1 items-start gap-3 md:grid-cols-2"
             >
               <FieldLabel htmlFor="method-bank">
-                <Field orientation="horizontal">
+                <Field orientation="horizontal" className="pb-2.5">
                   <RadioGroupItem value="bank" id="method-bank" />
                   <FieldContent>
                     <FieldTitle>Bank Transfer</FieldTitle>
@@ -68,11 +66,11 @@ export function ReceivingMethod() {
                 </Field>
               </FieldLabel>
               <FieldLabel htmlFor="method-paypal">
-                <Field orientation="horizontal">
+                <Field orientation="horizontal" className="pb-2.5">
                   <RadioGroupItem value="paypal" id="method-paypal" />
                   <FieldContent>
                     <FieldTitle>PayPal</FieldTitle>
-                    <FieldDescription>
+                    <FieldDescription className="line-clamp-1">
                       Instant Payout
                     </FieldDescription>
                   </FieldContent>
@@ -82,12 +80,12 @@ export function ReceivingMethod() {
           </FieldSet>
           <Field>
             <FieldLabel htmlFor="iban">IBAN / Account Number</FieldLabel>
-            <SkeuoInput id="iban" placeholder="DE89 3704 0044 ...." />
+            <Input id="iban" placeholder="DE89 3704 0044 ...." />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button disabled>
+        <Button className="w-full" disabled>
           Save Payout Settings
         </Button>
       </CardFooter>

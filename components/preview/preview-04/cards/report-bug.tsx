@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/skeuo/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   Select,
   SelectContent,
@@ -32,7 +32,7 @@ export function ReportBug() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="bug-title">Title</FieldLabel>
-            <SkeuoInput
+            <Input
               id="bug-title"
               placeholder="Brief description of the issue"
             />
@@ -102,10 +102,10 @@ export function ReportBug() {
           orientation="horizontal"
           className="justify-end"
         >
-          <Button variant="outline">
+          <Button variant="outline" className="">
             Attach File
           </Button>
-          <Button>Submit Bug</Button>
+          <Button className="">Submit Bug</Button>
         </Field>
       </CardFooter>
     </Card>

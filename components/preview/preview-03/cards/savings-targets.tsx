@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -7,12 +7,31 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/skeuo/input-group";
-import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup } from "@/components/ui/skeuo/item";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/skeuo/native-select";
-import { Progress } from "@/components/ui/skeuo/progress";
+} from "@/components/ui/skeuo/card"
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/skeuo/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/skeuo/input-group"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+} from "@/components/ui/skeuo/item"
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/skeuo/native-select"
+import { Progress } from "@/components/ui/skeuo/progress"
 
 export function SavingsTargets() {
   return (
@@ -22,16 +41,16 @@ export function SavingsTargets() {
           <CardTitle>Savings Targets</CardTitle>
           <CardDescription>Active milestones for 2024</CardDescription>
           <CardAction>
-            <Button size="sm" variant="outline">
+            <Button variant="outline" size="sm">
               New Goal
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent>
-          <ItemGroup>
-            <Item variant="muted">
-              <ItemContent>
-                <ItemDescription>
+          <ItemGroup className="gap-3">
+            <Item variant="muted" className="">
+              <ItemContent className="gap-3">
+                <ItemDescription className="font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                   Retirement
                 </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">
@@ -40,7 +59,7 @@ export function SavingsTargets() {
                 <Progress value={65} />
               </ItemContent>
               <ItemFooter>
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   65% achieved
                 </span>
                 <span className="text-sm font-medium tabular-nums">
@@ -48,9 +67,9 @@ export function SavingsTargets() {
                 </span>
               </ItemFooter>
             </Item>
-            <Item variant="muted">
-              <ItemContent>
-                <ItemDescription>
+            <Item variant="muted" className="">
+              <ItemContent className="gap-3">
+                <ItemDescription className="font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                   Real Estate
                 </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">
@@ -59,7 +78,7 @@ export function SavingsTargets() {
                 <Progress value={32} />
               </ItemContent>
               <ItemFooter>
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   32% achieved
                 </span>
                 <span className="text-sm font-medium tabular-nums">
@@ -68,17 +87,19 @@ export function SavingsTargets() {
               </ItemFooter>
             </Item>
           </ItemGroup>
-          <p className="text-muted-foreground text-center text-sm">
-            You have not met your targets for this year.
-          </p>
         </CardContent>
+        <CardFooter>
+          <CardDescription className="text-center">
+            You have not met your targets for this year.
+          </CardDescription>
+        </CardFooter>
       </Card>
       <Card>
         <CardHeader>
           <CardTitle>Buy Investment</CardTitle>
         </CardHeader>
-        <CardContent>
-          <FieldGroup>
+        <CardContent className="flex flex-1 flex-col gap-3">
+          <FieldGroup className="flex-1">
             <Field>
               <FieldLabel htmlFor="invest-amount">Amount to Invest</FieldLabel>
               <InputGroup>
@@ -105,13 +126,13 @@ export function SavingsTargets() {
             </Field>
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Estimated Shares
                 </span>
                 <span className="text-sm font-semibold tabular-nums">1.95</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   Buying Power
                 </span>
                 <span className="text-sm font-semibold tabular-nums">
@@ -121,11 +142,11 @@ export function SavingsTargets() {
             </div>
           </FieldGroup>
         </CardContent>
-        <CardFooter className="flex-col items-stretch gap-3">
-          <Button>Review Order</Button>
-          <p className="text-muted-foreground text-center text-sm">
+        <CardFooter className="flex-col gap-3">
+          <Button className="w-full">Review Order</Button>
+          <CardDescription className="text-center">
             Trades are typically executed within minutes.
-          </p>
+          </CardDescription>
         </CardFooter>
       </Card>
     </div>

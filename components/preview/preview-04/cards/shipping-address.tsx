@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/skeuo/card"
 import { Checkbox } from "@/components/ui/skeuo/checkbox"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   Select,
   SelectContent,
@@ -32,16 +32,16 @@ export function ShippingAddress() {
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="shipping-street">Street address</FieldLabel>
-            <SkeuoInput id="shipping-street" placeholder="123 Main Street" />
+            <Input id="shipping-street" placeholder="123 Main Street" />
           </Field>
           <Field>
             <FieldLabel htmlFor="shipping-apt">Apt / Suite</FieldLabel>
-            <SkeuoInput id="shipping-apt" placeholder="Apt 4B" />
+            <Input id="shipping-apt" placeholder="Apt 4B" />
           </Field>
           <FieldGroup className="grid grid-cols-2">
             <Field>
               <FieldLabel htmlFor="shipping-city">City</FieldLabel>
-              <SkeuoInput id="shipping-city" placeholder="San Francisco" />
+              <Input id="shipping-city" placeholder="San Francisco" />
             </Field>
             <Field>
               <FieldLabel htmlFor="shipping-state">State</FieldLabel>
@@ -69,7 +69,7 @@ export function ShippingAddress() {
           <FieldGroup className="grid grid-cols-2">
             <Field>
               <FieldLabel htmlFor="shipping-zip">ZIP Code</FieldLabel>
-              <SkeuoInput id="shipping-zip" placeholder="94102" />
+              <Input id="shipping-zip" placeholder="94102" />
             </Field>
             <Field>
               <FieldLabel htmlFor="shipping-country">Country</FieldLabel>
@@ -96,14 +96,14 @@ export function ShippingAddress() {
           </FieldGroup>
           <Field orientation="horizontal">
             <Checkbox id="shipping-save" defaultChecked />
-            <FieldLabel htmlFor="shipping-save">
+            <FieldLabel htmlFor="shipping-save" className="font-normal">
               Save as default address
             </FieldLabel>
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button size="sm" variant="outline">
+        <Button variant="outline" size="sm">
           Cancel
         </Button>
         <Button size="sm" className="ml-auto">

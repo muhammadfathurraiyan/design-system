@@ -1,17 +1,28 @@
-"use client";
+"use client"
 
-import { Card } from "@/components/ui/skeuo/card";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator } from "@/components/ui/skeuo/sidebar";
+import { Card } from "@/components/ui/skeuo/card"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarSeparator,
+} from "@/components/ui/skeuo/sidebar"
 import { RiArrowLeftRightLine, RiBankCardLine, RiBankLine, RiBarChartLine, RiBellLine, RiBookOpenLine, RiChat1Line, RiDashboardLine, RiFileTextLine, RiFocus3Line, RiLineChartLine, RiPaletteLine, RiPieChartLine, RiPulseLine, RiQuestionLine, RiShieldLine, RiUserLine, RiWalletLine } from "@remixicon/react"
 
 export function SidebarNav() {
   return (
     <div className="grid grid-cols-2 items-start gap-6">
-      <Card className="gap-0 py-0">
-        <SidebarProvider>
-          <Sidebar collapsible="none">
-            <SidebarContent>
-              <SidebarGroup>
+      <Card className="overflow-hidden py-0">
+        <SidebarProvider className="min-h-0">
+          <Sidebar collapsible="none" className="w-full bg-transparent">
+            <SidebarContent className="gap-0">
+              <SidebarGroup className="pb-1">
                 <SidebarGroupLabel>Overview</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -48,8 +59,8 @@ export function SidebarNav() {
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-              <SidebarSeparator />
-              <SidebarGroup>
+              <SidebarSeparator className="w-auto!" />
+              <SidebarGroup className="pt-1">
                 <SidebarGroupLabel>Planning</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -84,11 +95,11 @@ export function SidebarNav() {
           </Sidebar>
         </SidebarProvider>
       </Card>
-      <Card className="gap-0 py-0">
-        <SidebarProvider>
-          <Sidebar collapsible="none">
-            <SidebarContent>
-              <SidebarGroup>
+      <Card className="overflow-hidden py-0">
+        <SidebarProvider className="min-h-0">
+          <Sidebar collapsible="none" className="w-full bg-transparent">
+            <SidebarContent className="gap-0">
+              <SidebarGroup className="pb-1">
                 <SidebarGroupLabel>Account</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -125,8 +136,8 @@ export function SidebarNav() {
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-              <SidebarSeparator />
-              <SidebarGroup>
+              <SidebarSeparator className="w-auto!" />
+              <SidebarGroup className="pt-1">
                 <SidebarGroupLabel>Support</SidebarGroupLabel>
                 <SidebarGroupContent>
                   <SidebarMenu>

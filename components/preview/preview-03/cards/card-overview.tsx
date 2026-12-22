@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { Badge } from "@/components/ui/skeuo/badge";
-import { Button } from "@/components/ui/skeuo/button";
+import { Badge } from "@/components/ui/skeuo/badge"
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/skeuo/chart";
+} from "@/components/ui/skeuo/chart"
 
 const activityData = [
   { month: "Jan", amount: 40 },
@@ -30,14 +30,14 @@ const activityData = [
   { month: "Oct", amount: 70 },
   { month: "Nov", amount: 45 },
   { month: "Dec", amount: 80 },
-];
+]
 
 const chartConfig = {
   amount: {
     label: "Activity",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function CardOverview() {
   return (
@@ -45,28 +45,30 @@ export function CardOverview() {
       <Card>
         <CardContent>
           <CardDescription>Card Balance</CardDescription>
-          <CardTitle>US$12.94</CardTitle>
-          <CardDescription>US$11,337.06 Available</CardDescription>
+          <CardTitle className="text-2xl tabular-nums">US$12.94</CardTitle>
+          <CardDescription className="tabular-nums">
+            US$11,337.06 Available
+          </CardDescription>
         </CardContent>
       </Card>
-      <Card>
-        <CardContent>
+      <Card className="flex flex-col justify-between">
+        <CardContent className="flex flex-1 flex-col justify-between">
           <div className="flex flex-col gap-1">
             <CardDescription>Payment Due</CardDescription>
-            <CardTitle>1 Apr</CardTitle>
+            <CardTitle className="text-2xl">1 Apr</CardTitle>
           </div>
-          <Button size="sm" variant="outline">
+          <Button variant="outline" size="sm" className="mt-3 w-full">
             Pay Early
           </Button>
         </CardContent>
       </Card>
-      <Card>
-        <CardContent>
+      <Card className="col-span-2">
+        <CardContent className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <CardDescription>Yearly Activity</CardDescription>
             <Badge variant="secondary">+US$0.25 Daily Cash</Badge>
           </div>
-          <ChartContainer config={chartConfig}>
+          <ChartContainer config={chartConfig} className="h-20 w-full">
             <BarChart
               data={activityData}
               margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
@@ -93,5 +95,5 @@ export function CardOverview() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }

@@ -1,13 +1,17 @@
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/skeuo/input-group";
-import { Button } from "@/components/ui/skeuo/button";
+} from "@/components/ui/skeuo/card"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/skeuo/input-group"
 import { RiAddCircleLine, RiCameraLine, RiCloudLine, RiGlobalLine } from "@remixicon/react"
 
 export function SocialLinks() {
@@ -69,10 +73,10 @@ export function SocialLinks() {
         </FieldGroup>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline">
+        <Button variant="secondary" className="">
           Discard
         </Button>
-        <Button>Save Changes</Button>
+        <Button className="">Save Changes</Button>
       </CardFooter>
     </Card>
   )

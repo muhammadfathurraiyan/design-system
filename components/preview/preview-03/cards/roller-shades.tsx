@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   Card,
@@ -9,9 +9,12 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
-import { Slider } from "@/components/ui/skeuo/slider";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/skeuo/toggle-group";
+} from "@/components/ui/skeuo/card"
+import { Slider } from "@/components/ui/skeuo/slider"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/skeuo/toggle-group"
 
 export function RollerShades() {
   const [position, setPosition] = React.useState([50])
@@ -25,29 +28,28 @@ export function RollerShades() {
         <CardTitle>Living Room</CardTitle>
         <CardDescription>Roller Shades</CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="flex flex-col gap-4">
-          <div className=" bg-skeuo-muted flex h-32 flex-col overflow-hidden rounded-lg">
-            <div
-              className="bg-muted-foreground transition-all duration-300"
-              style={{ height: `${position[0]}%` }}
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-              Open
-            </span>
-            <Slider
-              value={position}
-              onValueChange={(value) =>
-                setPosition(Array.isArray(value) ? [...value] : [value])
-              }
-              max={100}
-            />
-            <span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
-              Close
-            </span>
-          </div>
+      <CardContent className="flex flex-col gap-4">
+        <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-muted">
+          <div
+            className="bg-muted-foreground transition-all duration-300"
+            style={{ height: `${position[0]}%` }}
+          />
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+            Open
+          </span>
+          <Slider
+            value={position}
+            onValueChange={(value) =>
+              setPosition(Array.isArray(value) ? [...value] : [value])
+            }
+            max={100}
+            className="flex-1"
+          />
+          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+            Close
+          </span>
         </div>
       </CardContent>
       <CardFooter>
@@ -61,14 +63,15 @@ export function RollerShades() {
           }}
           variant="outline"
           spacing={1}
+          className="w-full"
         >
-          <ToggleGroupItem value="open">
+          <ToggleGroupItem value="open" className="flex-1">
             Open
           </ToggleGroupItem>
-          <ToggleGroupItem value="half">
+          <ToggleGroupItem value="half" className="flex-1">
             Half
           </ToggleGroupItem>
-          <ToggleGroupItem value="closed">
+          <ToggleGroupItem value="closed" className="flex-1">
             Closed
           </ToggleGroupItem>
         </ToggleGroup>

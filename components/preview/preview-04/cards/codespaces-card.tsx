@@ -84,12 +84,7 @@ export function CodespacesCard() {
               <ItemActions>
                 <Tooltip>
                   <TooltipTrigger
-                    render={
-                      <Button
-                        size="icon-sm"
-                        variant="ghost"
-                      />
-                    }
+                    render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <RiAddLine />
                   </TooltipTrigger>
@@ -99,12 +94,7 @@ export function CodespacesCard() {
                 </Tooltip>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    render={
-                      <Button
-                        size="icon-sm"
-                        variant="ghost"
-                      />
-                    }
+                    render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <RiMoreLine />
                   </DropdownMenuTrigger>
@@ -197,7 +187,7 @@ export function CodespacesCard() {
               <ItemActions>
                 <Tooltip>
                   <TooltipTrigger
-                    render={<Button size="icon" variant="ghost" />}
+                    render={<Button variant="ghost" size="icon" />}
                   >
                     <RiInformationLine />
                   </TooltipTrigger>
@@ -210,13 +200,13 @@ export function CodespacesCard() {
             <Tabs defaultValue="https">
               <TabsList
                 variant="line"
-                className="w-full justify-start *:[button]:flex-0"
+                className="w-full justify-start border-b *:[button]:flex-0"
               >
                 <TabsTrigger value="https">HTTPS</TabsTrigger>
                 <TabsTrigger value="ssh">SSH</TabsTrigger>
                 <TabsTrigger value="cli">GitHub CLI</TabsTrigger>
               </TabsList>
-              <div className=" rounded-md bg-skeuo-muted p-2">
+              <div className="rounded-md border bg-muted/30 p-2">
                 <TabsContent value="https">
                   <Field className="gap-2">
                     <FieldLabel htmlFor="https-url" className="sr-only">
@@ -289,16 +279,16 @@ export function CodespacesCard() {
             <Separator className="-mx-2 my-2 w-auto!" />
             <div className="flex flex-col">
               <Button
-                size="sm"
                 variant="ghost"
+                size="sm"
                 className="justify-start gap-1.5"
               >
                 <RiComputerLine />
                 Open with GitHub Desktop
               </Button>
               <Button
-                size="sm"
                 variant="ghost"
+                size="sm"
                 className="justify-start gap-1.5"
               >
                 <RiDownloadLine />

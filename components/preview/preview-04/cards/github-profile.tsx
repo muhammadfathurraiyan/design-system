@@ -15,7 +15,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   NativeSelect,
   NativeSelectOption,
@@ -34,7 +34,7 @@ export function GithubProfile() {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="name">Name</FieldLabel>
-              <SkeuoInput id="name" placeholder="shadcn" />
+              <Input id="name" placeholder="shadcn" />
               <FieldDescription>
                 Your name may appear around GitHub where you contribute or are
                 mentioned. You can remove it at any time.
@@ -70,7 +70,7 @@ export function GithubProfile() {
         </form>
       </CardContent>
       <CardFooter>
-        <Button form="profile">
+        <Button form="profile" className="">
           Save Profile
         </Button>
       </CardFooter>

@@ -9,8 +9,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/skeuo/card"
-import { Field, FieldGroup } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 
 export function NewMilestone() {
   return (
@@ -25,27 +25,27 @@ export function NewMilestone() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <label htmlFor="goal-name" className="text-sm font-medium">Goal Name</label>
-            <SkeuoInput
+            <FieldLabel htmlFor="goal-name">Goal Name</FieldLabel>
+            <Input
               id="goal-name"
               placeholder="e.g. New Car, Home Downpayment"
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field>
-              <label htmlFor="target-amount" className="text-sm font-medium">Target Amount</label>
-              <SkeuoInput id="target-amount" defaultValue="$15,000" />
+              <FieldLabel htmlFor="target-amount">Target Amount</FieldLabel>
+              <Input id="target-amount" defaultValue="$15,000" />
             </Field>
             <Field>
-              <label htmlFor="target-date" className="text-sm font-medium">Target Date</label>
-              <SkeuoInput id="target-date" defaultValue="Dec 2025" />
+              <FieldLabel htmlFor="target-date">Target Date</FieldLabel>
+              <Input id="target-date" defaultValue="Dec 2025" />
             </Field>
           </div>
         </FieldGroup>
       </CardContent>
-      <CardFooter className="flex-col items-stretch gap-2">
-        <Button>Create Goal</Button>
-        <Button variant="outline">
+      <CardFooter className="flex-col gap-2">
+        <Button className="w-full">Create Goal</Button>
+        <Button variant="outline" className="w-full">
           Cancel
         </Button>
       </CardFooter>

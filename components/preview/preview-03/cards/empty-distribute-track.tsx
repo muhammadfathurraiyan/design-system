@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/skeuo/button";
-import { Card, CardContent } from "@/components/ui/skeuo/card";
+import { Button } from "@/components/ui/skeuo/button"
+import { Card, CardContent } from "@/components/ui/skeuo/card"
 import {
   Empty,
   EmptyContent,
@@ -7,14 +7,14 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/skeuo/empty";
-import { RiAddLine } from "@remixicon/react";
+} from "@/components/ui/skeuo/empty"
+import { RiAddLine } from "@remixicon/react"
 
 export function EmptyDistributeTrack() {
   return (
     <Card>
       <CardContent>
-        <Empty>
+        <Empty className="p-4">
           <EmptyMedia variant="icon">
             <RiAddLine />
           </EmptyMedia>
@@ -31,5 +31,5 @@ export function EmptyDistributeTrack() {
         </Empty>
       </CardContent>
     </Card>
-  );
+  )
 }

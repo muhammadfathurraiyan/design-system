@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   Item,
   ItemActions,
@@ -13,7 +13,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/skeuo/item";
+} from "@/components/ui/skeuo/item"
 
 // Usage items with percentage and value.
 const items = [
@@ -47,13 +47,13 @@ const items = [
     percentage: 5.11,
     value: "5.11 GB Hrs / 1K GB Hrs",
   },
-];
+]
 
 // Circular gauge SVG component for displaying a percentage.
 function CircularGauge({ percentage }: { percentage: number }) {
-  const normalizedPercentage = Math.min(Math.max(percentage, 0), 100);
-  const circumference = 2 * Math.PI * 42.5;
-  const strokePercent = (normalizedPercentage / 100) * circumference;
+  const normalizedPercentage = Math.min(Math.max(percentage, 0), 100)
+  const circumference = 2 * Math.PI * 42.5
+  const strokePercent = (normalizedPercentage / 100) * circumference
 
   return (
     <svg
@@ -94,14 +94,14 @@ function CircularGauge({ percentage }: { percentage: number }) {
         }}
       />
     </svg>
-  );
+  )
 }
 
 export function UsageCard() {
   return (
     <Card className="w-full max-w-sm gap-4">
       <CardHeader>
-        <CardTitle className="px-1">
+        <CardTitle className="px-1 text-sm">
           5 days remaining in cycle
         </CardTitle>
       </CardHeader>
@@ -111,10 +111,10 @@ export function UsageCard() {
             <Item
               key={item.name}
               size="xs"
-              className="px-0"
+              className="px-0 group-hover/item-group:bg-transparent"
               render={<a href="#" />}
             >
-              <ItemMedia variant="icon">
+              <ItemMedia variant="icon" className="text-primary">
                 <CircularGauge percentage={item.percentage} />
               </ItemMedia>
               <ItemContent className="inline-block truncate">
@@ -130,5 +130,5 @@ export function UsageCard() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

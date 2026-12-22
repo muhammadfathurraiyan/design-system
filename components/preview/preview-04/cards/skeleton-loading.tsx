@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { Card, CardContent } from "@/components/ui/skeuo/card";
-import { Skeleton } from "@/components/ui/skeuo/skeleton";
+import { Card, CardContent } from "@/components/ui/skeuo/card"
+import { Skeleton } from "@/components/ui/skeuo/skeleton"
 
 export function SkeletonLoading() {
   return (
@@ -25,5 +25,5 @@ export function SkeletonLoading() {
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }

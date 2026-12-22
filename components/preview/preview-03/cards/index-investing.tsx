@@ -16,7 +16,7 @@ export function IndexInvesting() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <CardDescription className="mt-3 text-sm leading-relaxed">
           <a
             href="#"
             className="underline underline-offset-4 hover:text-primary"
@@ -27,7 +27,7 @@ export function IndexInvesting() {
           drop, your fixed amount buys more shares. When prices rise, you buy
           fewer. The result is a lower average cost per share compared to
           lump-sum investing during volatile periods.
-        </p>
+        </CardDescription>
       </CardContent>
     </Card>
   )

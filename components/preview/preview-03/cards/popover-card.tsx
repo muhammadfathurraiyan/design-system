@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/skeuo/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
-import { SkeuoInput } from "@/components/ui/skeuo/input"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   Popover,
   PopoverContent,
@@ -28,19 +28,15 @@ export function PopoverCard() {
         <CardDescription>Anchored panels with a title and body.</CardDescription>
       </CardHeader>
       <CardContent>
-        <FieldGroup>
+        <FieldGroup className="gap-4">
           <Field>
             <FieldLabel>Destination</FieldLabel>
             <Popover>
-              <PopoverTrigger
-                render={
-                  <Button variant="outline" />
-                }
-              >
+              <PopoverTrigger render={<Button variant="outline" />}>
                 <RiSettings3Line data-icon="inline-start" />
                 Filters
               </PopoverTrigger>
-              <PopoverContent>
+              <PopoverContent className="w-64">
                 <PopoverHeader>
                   <PopoverTitle>Filter transactions</PopoverTitle>
                   <PopoverDescription>
@@ -52,7 +48,7 @@ export function PopoverCard() {
                     <FieldLabel htmlFor="popover-category">
                       Category
                     </FieldLabel>
-                    <SkeuoInput
+                    <Input
                       id="popover-category"
                       placeholder="Dividends"
                       defaultValue="Dividends"
@@ -60,7 +56,7 @@ export function PopoverCard() {
                   </Field>
                   <Field>
                     <FieldLabel htmlFor="popover-period">Period</FieldLabel>
-                    <SkeuoInput
+                    <Input
                       id="popover-period"
                       placeholder="Last 30 days"
                       defaultValue="Last 30 days"
@@ -73,18 +69,18 @@ export function PopoverCard() {
           <Field>
             <FieldLabel>Scheduled</FieldLabel>
             <Popover>
-              <PopoverTrigger render={<Button />}>
+              <PopoverTrigger render={<Button variant="secondary" />}>
                 <RiCalendarLine data-icon="inline-start" />
                 Aug 24, 2026
               </PopoverTrigger>
-              <PopoverContent align="center">
+              <PopoverContent align="center" className="w-60">
                 <PopoverHeader>
                   <PopoverTitle>Next payout</PopoverTitle>
                   <PopoverDescription>
                     Funds settle two business days after the batch closes.
                   </PopoverDescription>
                 </PopoverHeader>
-                <Button size="sm">
+                <Button size="sm" className="w-full">
                   Reschedule
                 </Button>
               </PopoverContent>

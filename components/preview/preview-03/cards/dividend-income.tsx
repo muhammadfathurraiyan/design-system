@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Bar, BarChart } from "recharts";
+import { Bar, BarChart } from "recharts"
 
-import { Button } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardAction,
@@ -10,21 +10,21 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/skeuo/chart";
+} from "@/components/ui/skeuo/chart"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@/components/ui/skeuo/item";
-import { RiCloseLine } from "@remixicon/react";
+} from "@/components/ui/skeuo/item"
+import { RiCloseLine } from "@remixicon/react"
 
 const HOLDINGS = [
   {
@@ -71,16 +71,17 @@ const HOLDINGS = [
       { q: "Q4", value: 360 },
     ],
   },
-];
+]
 
 const miniChartConfig = {
   value: {
     label: "Dividend",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function DividendIncome() {
+
   return (
     <Card>
       <CardHeader>
@@ -89,7 +90,7 @@ export function DividendIncome() {
           Quarterly dividend payouts across your portfolio holdings.
         </CardDescription>
         <CardAction>
-          <Button size="icon-sm" variant="secondary">
+          <Button variant="ghost" size="icon-sm" className="bg-muted">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -102,7 +103,10 @@ export function DividendIncome() {
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription>{holding.shares}</ItemDescription>
               </ItemContent>
-              <ChartContainer config={miniChartConfig}>
+              <ChartContainer
+                config={miniChartConfig}
+                className="h-8 w-24"
+              >
                 <BarChart
                   data={holding.data}
                   margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
@@ -126,5 +130,5 @@ export function DividendIncome() {
         </ItemGroup>
       </CardContent>
     </Card>
-  );
+  )
 }

@@ -102,7 +102,7 @@ export function Invoice() {
         </Table>
       </CardContent>
       <CardFooter>
-        <Button size="sm" variant="outline">
+        <Button variant="outline" size="sm">
           Download PDF
         </Button>
         <Button size="sm" className="ml-auto">

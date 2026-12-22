@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { Bar, BarChart, XAxis } from "recharts";
+import { Bar, BarChart, XAxis } from "recharts"
 
-import { Button } from "@/components/ui/skeuo/button";
+import { Button } from "@/components/ui/skeuo/button"
 import {
   Card,
   CardContent,
@@ -10,18 +10,18 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/skeuo/chart";
+} from "@/components/ui/skeuo/chart"
 import {
   Item,
   ItemContent,
   ItemDescription,
-} from "@/components/ui/skeuo/item";
+} from "@/components/ui/skeuo/item"
 
 const chartData = [
   { month: "Dec", amount: 800 },
@@ -30,14 +30,14 @@ const chartData = [
   { month: "Mar", amount: 1300 },
   { month: "Apr", amount: 750 },
   { month: "May", amount: 1400 },
-];
+]
 
 const chartConfig = {
   amount: {
     label: "Contribution",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig;
+} satisfies ChartConfig
 
 export function ContributionHistory() {
   return (
@@ -47,7 +47,7 @@ export function ContributionHistory() {
         <CardDescription>Last 6 months of activity</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartConfig} className="h-[200px] w-full">
           <BarChart
             accessibilityLayer
             data={chartData}
@@ -61,7 +61,7 @@ export function ContributionHistory() {
             />
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent hideLabel />}
+              content={<ChartTooltipContent hideLabel className="min-w-40" />}
             />
             <Bar
               dataKey="amount"
@@ -74,28 +74,28 @@ export function ContributionHistory() {
       </CardContent>
       <CardContent>
         <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
-          <Item variant="muted">
-            <ItemContent>
-              <ItemDescription>
+          <Item variant="muted" className="flex-col items-stretch">
+            <ItemContent className="gap-1">
+              <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Upcoming
               </ItemDescription>
               <span className="font-heading text-lg font-semibold">
                 May 25, 2024
               </span>
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 $1,000 scheduled
               </span>
             </ItemContent>
           </Item>
-          <Item variant="muted">
-            <ItemContent>
-              <ItemDescription>
+          <Item variant="muted" className="flex-col items-stretch">
+            <ItemContent className="gap-1">
+              <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Auto-Save Plan
               </ItemDescription>
               <span className="font-heading text-lg font-semibold">
                 Accelerated
               </span>
-              <span className="text-muted-foreground text-sm">
+              <span className="text-sm text-muted-foreground">
                 Recurring weekly
               </span>
             </ItemContent>
@@ -103,8 +103,8 @@ export function ContributionHistory() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button>View Full Report</Button>
+        <Button className="w-full">View Full Report</Button>
       </CardFooter>
     </Card>
-  );
+  )
 }

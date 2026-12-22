@@ -5,11 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/skeuo/card";
-import {
-  Marker,
-  MarkerContent,
-  MarkerIcon,
-} from "@/components/ui/skeuo/marker";
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/skeuo/marker";
 import { Spinner } from "@/components/ui/skeuo/spinner";
 import {
   RiGitBranchLine,
@@ -37,7 +33,7 @@ export function MarkerCard() {
           <MarkerIcon>
             <Spinner />
           </MarkerIcon>
-          <MarkerContent>Thinking...</MarkerContent>
+          <MarkerContent className="shimmer">Thinking...</MarkerContent>
         </Marker>
         <Marker variant="separator">
           <MarkerContent>Conversation compacted</MarkerContent>

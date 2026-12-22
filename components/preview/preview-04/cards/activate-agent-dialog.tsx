@@ -48,7 +48,7 @@ const agentFeatures = [
       <>
         <strong>Root-cause analysis</strong> for production issues with
         deployment context.{" "}
-        <Badge variant="secondary">
+        <Badge variant="secondary" className="bg-chart-1 text-chart-5">
           Requires Observability Plus
         </Badge>
       </>
@@ -75,7 +75,7 @@ export function ActivateAgentDialog() {
                 <RiCheckboxCircleLine className="size-5 fill-primary text-primary-foreground" />
               </ItemMedia>
               <ItemContent>
-                <ItemTitle>
+                <ItemTitle className="inline leading-relaxed font-normal text-muted-foreground *:[strong]:font-medium *:[strong]:text-foreground">
                   {feature.content}
                 </ItemTitle>
               </ItemContent>
@@ -90,8 +90,10 @@ export function ActivateAgentDialog() {
         </Alert>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline">Cancel</Button>
-        <Button>Enable with $100 credits</Button>
+        <Button variant="outline" className="">
+          Cancel
+        </Button>
+        <Button className="">Enable with $100 credits</Button>
       </CardFooter>
     </Card>
   )

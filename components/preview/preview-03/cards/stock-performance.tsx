@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import * as React from "react";
-import { Area, AreaChart, CartesianGrid } from "recharts";
+import * as React from "react"
+import { Area, AreaChart, CartesianGrid } from "recharts"
 
 import {
   Card,
@@ -9,13 +9,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/skeuo/card";
+} from "@/components/ui/skeuo/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/skeuo/chart";
+} from "@/components/ui/skeuo/chart"
 import {
   Combobox,
   ComboboxContent,
@@ -23,9 +23,9 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/skeuo/combobox";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { Separator } from "@/components/ui/skeuo/separator";
+} from "@/components/ui/skeuo/combobox"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import { Separator } from "@/components/ui/skeuo/separator"
 
 const TICKERS = ["VOO", "VIG", "AAPL", "MSFT", "GOOGL", "AMZN", "TSLA"]
 
@@ -75,7 +75,7 @@ export function StockPerformance() {
         <CardTitle>Stock Performance</CardTitle>
         <CardDescription>6-month price history.</CardDescription>
       </CardHeader>
-      <CardContent className="gap-4">
+      <CardContent className="flex flex-col gap-4">
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="ticker-select">Ticker</FieldLabel>
@@ -103,8 +103,8 @@ export function StockPerformance() {
             </Combobox>
           </Field>
         </FieldGroup>
-        <Separator />
-        <ChartContainer config={chartConfig}>
+        <Separator className="" />
+        <ChartContainer config={chartConfig} className="h-[200px] w-full">
           <AreaChart
             accessibilityLayer
             data={data}

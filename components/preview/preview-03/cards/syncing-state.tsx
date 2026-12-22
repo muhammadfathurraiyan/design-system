@@ -1,13 +1,20 @@
-import { Card, CardContent } from "@/components/ui/skeuo/card";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/skeuo/empty";
-import { Button } from "@/components/ui/skeuo/button";
-import { Spinner } from "@/components/ui/skeuo/spinner";
+import { Button } from "@/components/ui/skeuo/button"
+import { Card, CardContent } from "@/components/ui/skeuo/card"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/skeuo/empty"
+import { Spinner } from "@/components/ui/skeuo/spinner"
 
 export function SyncingState() {
   return (
     <Card>
-      <CardContent>
-        <Empty>
+      <CardContent className="p-0">
+        <Empty className="p-4">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <Spinner />

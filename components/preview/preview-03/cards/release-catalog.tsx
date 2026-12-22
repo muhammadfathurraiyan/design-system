@@ -1,11 +1,25 @@
-"use client";
+"use client"
 
-import { Badge } from "@/components/ui/skeuo/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/skeuo/card";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/skeuo/input-group";
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/skeuo/item";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/skeuo/toggle-group";
-import { RiSearchLine } from "@remixicon/react";
+import { Badge } from "@/components/ui/skeuo/badge"
+import { Card, CardContent, CardHeader } from "@/components/ui/skeuo/card"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/skeuo/input-group"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/skeuo/item"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/skeuo/toggle-group"
+import { RiSearchLine } from "@remixicon/react"
 
 const HOLDINGS = [
   {
@@ -46,11 +60,8 @@ export function ReleaseCatalog() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Release Catalog</CardTitle>
-      </CardHeader>
-      <CardContent>
         <div className="flex items-center justify-between gap-3">
-          <InputGroup>
+          <InputGroup className="max-w-sm">
             <InputGroupAddon>
               <RiSearchLine />
             </InputGroupAddon>
@@ -62,24 +73,26 @@ export function ReleaseCatalog() {
             <ToggleGroupItem value="reits">REITs</ToggleGroupItem>
           </ToggleGroup>
         </div>
+      </CardHeader>
+      <CardContent>
         <ItemGroup>
           {HOLDINGS.map((holding) => (
             <Item key={holding.ticker} variant="muted">
               <ItemMedia>
-                <div className="border-input flex size-12 items-center justify-center rounded-lg border text-sm font-semibold">
+                <div className="flex size-12 items-center justify-center rounded-lg border text-sm font-semibold">
                   {holding.ticker}
                 </div>
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{holding.name}</ItemTitle>
-                <ItemDescription>
+                <ItemDescription className="text-xs tracking-wider uppercase">
                   {holding.shares} Shares · {holding.added}
                 </ItemDescription>
               </ItemContent>
               <div className="flex shrink-0 items-center gap-6">
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
-                  <span className="text-muted-foreground text-xs tracking-wider uppercase">
+                  <span className="text-xs tracking-wider text-muted-foreground uppercase">
                     Value
                   </span>
                   <span className="font-medium tabular-nums">

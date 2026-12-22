@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/skeuo/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card";
+import { Button } from "@/components/ui/skeuo/button"
+import { Card, CardContent, CardFooter } from "@/components/ui/skeuo/card"
 import {
   Dialog,
   DialogClose,
@@ -11,9 +11,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/skeuo/dialog";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field";
-import { SkeuoInput } from "@/components/ui/skeuo/input";
+} from "@/components/ui/skeuo/dialog"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/skeuo/field"
+import { SkeuoInput as Input } from "@/components/ui/skeuo/input"
 import {
   Select,
   SelectContent,
@@ -21,8 +21,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/skeuo/select";
-import { Textarea } from "@/components/ui/skeuo/textarea";
+} from "@/components/ui/skeuo/select"
+import { Textarea } from "@/components/ui/skeuo/textarea"
 
 export function TypographySpecimen() {
   return (
@@ -60,12 +60,12 @@ export function TypographySpecimen() {
             <FieldGroup>
               <div className="grid grid-cols-2 gap-3">
                 <Field>
-                  <FieldLabel htmlFor="feedback-name" >Name</FieldLabel>
-                  <SkeuoInput id="feedback-name" placeholder="Your name" />
+                  <FieldLabel htmlFor="feedback-name">Name</FieldLabel>
+                  <Input id="feedback-name" placeholder="Your name" />
                 </Field>
                 <Field>
-                  <FieldLabel htmlFor="feedback-email" >Email</FieldLabel>
-                  <SkeuoInput
+                  <FieldLabel htmlFor="feedback-email">Email</FieldLabel>
+                  <Input
                     id="feedback-email"
                     type="email"
                     placeholder="you@example.com"
@@ -73,7 +73,7 @@ export function TypographySpecimen() {
                 </Field>
               </div>
               <Field>
-                <FieldLabel htmlFor="feedback-category" >Category</FieldLabel>
+                <FieldLabel htmlFor="feedback-category">Category</FieldLabel>
                 <Select
                   items={[
                     { label: "General", value: "general" },
@@ -97,7 +97,7 @@ export function TypographySpecimen() {
                 </Select>
               </Field>
               <Field>
-                <FieldLabel htmlFor="feedback-message" >Message</FieldLabel>
+                <FieldLabel htmlFor="feedback-message">Message</FieldLabel>
                 <Textarea
                   id="feedback-message"
                   placeholder="Tell us what's on your mind..."
@@ -115,5 +115,5 @@ export function TypographySpecimen() {
         </Dialog>
       </CardFooter>
     </Card>
-  );
+  )
 }

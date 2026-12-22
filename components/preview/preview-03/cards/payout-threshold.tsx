@@ -48,10 +48,7 @@ export function PayoutThreshold() {
           Set the minimum balance required before a payout is triggered.
         </CardDescription>
         <CardAction>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-          >
+          <Button variant="ghost" size="icon-sm" className="bg-muted">
             <RiCloseLine />
           </Button>
         </CardAction>
@@ -63,7 +60,7 @@ export function PayoutThreshold() {
               Preferred Currency
             </FieldLabel>
             <Select items={CURRENCIES} defaultValue="usd">
-              <SelectTrigger id="preferred-currency">
+              <SelectTrigger id="preferred-currency" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -106,12 +103,13 @@ export function PayoutThreshold() {
             <Textarea
               id="payout-notes"
               placeholder="Add any notes for this payout configuration..."
+              className="min-h-[100px]"
             />
           </Field>
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Button>Save Threshold</Button>
+        <Button className="w-full">Save Threshold</Button>
       </CardFooter>
     </Card>
   )

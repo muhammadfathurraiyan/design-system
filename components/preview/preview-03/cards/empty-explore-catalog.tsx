@@ -14,7 +14,7 @@ export function EmptyExploreCatalog() {
   return (
     <Card>
       <CardContent>
-        <Empty>
+        <Empty className="p-4">
           <EmptyMedia variant="icon">
             <RiRecordCircleLine />
           </EmptyMedia>

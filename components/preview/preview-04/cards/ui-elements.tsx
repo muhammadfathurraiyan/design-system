@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import * as React from "react";
+import * as React from "react"
 
 import {
   AlertDialog,
@@ -12,11 +12,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/skeuo/alert-dialog";
-import { Badge } from "@/components/ui/skeuo/badge";
-import { ButtonGroup } from "@/components/ui/skeuo/button-group";
-import { Card, CardContent } from "@/components/ui/skeuo/card";
-import { Checkbox } from "@/components/ui/skeuo/checkbox";
+} from "@/components/ui/skeuo/alert-dialog"
+import { Badge } from "@/components/ui/skeuo/badge"
+import { Button } from "@/components/ui/skeuo/button"
+import { ButtonGroup } from "@/components/ui/skeuo/button-group"
+import { Card, CardContent } from "@/components/ui/skeuo/card"
+import { Checkbox } from "@/components/ui/skeuo/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,40 +26,45 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/skeuo/dropdown-menu";
-import { Field, FieldGroup } from "@/components/ui/skeuo/field";
+} from "@/components/ui/skeuo/dropdown-menu"
+import { Field, FieldGroup } from "@/components/ui/skeuo/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@/components/ui/skeuo/input-group";
+} from "@/components/ui/skeuo/input-group"
 import {
   Item,
   ItemActions,
   ItemContent,
   ItemDescription,
   ItemTitle,
-} from "@/components/ui/skeuo/item";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/skeuo/radio-group";
-import { Slider } from "@/components/ui/skeuo/slider";
-import { SkeuoSwitch } from "@/components/ui/skeuo/switch";
-import { Textarea } from "@/components/ui/skeuo/textarea";
-import { Button } from "@/components/ui/skeuo/button";
-import { RiArrowUpSLine, RiSearchLine } from "@remixicon/react";
+} from "@/components/ui/skeuo/item"
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@/components/ui/skeuo/radio-group"
+import { Slider } from "@/components/ui/skeuo/slider"
+import { SkeuoSwitch as Switch } from "@/components/ui/skeuo/switch"
+import { Textarea } from "@/components/ui/skeuo/textarea"
+import {
+  RiArrowUpSLine,
+  RiSearchLine,
+} from "@remixicon/react"
 
 export function UIElements() {
-  const [sliderValue, setSliderValue] = React.useState<number[]>([500]);
+  const [sliderValue, setSliderValue] = React.useState<number[]>([500])
   const handleSliderValueChange = React.useCallback(
     (value: number | readonly number[]) => {
       if (typeof value === "number") {
-        setSliderValue([value]);
+        setSliderValue([value])
       } else {
-        setSliderValue([...value]);
+        setSliderValue([...value])
       }
     },
-    [],
-  );
+    []
+  )
 
   return (
     <Card className="w-full">
@@ -67,20 +73,20 @@ export function UIElements() {
           <div className="flex flex-wrap gap-2">
             <Button>Button</Button>
             <Button variant="secondary">Secondary</Button>
-            <Button variant="destructive">Destructive</Button>
             <Button variant="outline">Outline</Button>
-            <Button variant="link">Link</Button>
             <Button variant="ghost">Ghost</Button>
           </div>
           <Item variant="outline">
             <ItemContent>
               <ItemTitle>Two-factor authentication</ItemTitle>
-              <ItemDescription className="xl:hidden 2xl:block">
+              <ItemDescription className="text-pretty xl:hidden 2xl:block">
                 Verify via email or phone number.
               </ItemDescription>
             </ItemContent>
             <ItemActions className="hidden md:flex">
-              <Button size="sm">Enable</Button>
+              <Button size="sm" variant="secondary">
+                Enable
+              </Button>
             </ItemActions>
           </Item>
         </div>
@@ -125,10 +131,10 @@ export function UIElements() {
         </div>
         <div className="flex items-center gap-4">
           <AlertDialog>
-            <AlertDialogTrigger
-              render={<Button variant="outline" />}
-            >
-              <span className="hidden md:flex">Alert Dialog</span>
+            <AlertDialogTrigger render={<Button variant="outline" />}>
+              <span className="hidden md:flex">
+                Alert Dialog
+              </span>
               <span className="flex md:hidden">Dialog</span>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
@@ -179,9 +185,9 @@ export function UIElements() {
               </DropdownMenuContent>
             </DropdownMenu>
           </ButtonGroup>
-          <SkeuoSwitch defaultChecked className="ml-auto" />
+          <Switch defaultChecked className="ml-auto" />
         </div>
       </CardContent>
     </Card>
-  );
+  )
 }
