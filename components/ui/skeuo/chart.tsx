@@ -190,7 +190,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg shadow-skeuo skeuo-fill-fade skeuo-fade-background bg-skeuo-background px-2.5 py-1.5 text-xs",
+        "grid min-w-32 items-start gap-1.5 rounded-lg shadow-skeuo skeuo-fill-fade skeuo-fade-primary bg-skeuo-primary px-2.5 py-1.5 text-xs text-skeuo-primary-foreground",
         className
       )}
     >
@@ -207,7 +207,7 @@ function ChartTooltipContent({
               <div
                 key={index}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-skeuo-muted-foreground",
+                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-skeuo-primary-foreground",
                   indicator === "dot" && "items-center"
                 )}
               >
@@ -247,12 +247,12 @@ function ChartTooltipContent({
                     >
                       <div className="grid gap-1.5">
                         {nestLabel ? tooltipLabel : null}
-                        <span className="text-skeuo-muted-foreground">
+                        <span className="text-skeuo-primary-foreground/70">
                           {itemConfig?.label ?? item.name}
                         </span>
                       </div>
                       {item.value != null && (
-                        <span className="font-mono font-medium text-skeuo-foreground tabular-nums">
+                        <span className="font-mono font-medium text-skeuo-primary-foreground tabular-nums">
                           {typeof item.value === "number"
                             ? item.value.toLocaleString()
                             : String(item.value)}
