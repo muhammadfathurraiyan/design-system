@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/skeuo/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/skeuo/card";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -11,7 +17,7 @@ import {
 import {
   RiCheckboxBlankCircleLine,
   RiCheckboxCircleLine,
-  RiCheckboxIndeterminateLine
+  RiCheckboxIndeterminateLine,
 } from "@remixicon/react";
 import Link from "next/link";
 
@@ -56,8 +62,12 @@ const components: { title: string; href: string; description: string }[] = [
 export function NavigationMenuCard() {
   return (
     <Card>
-      <CardTitle>Navigation Menu</CardTitle>
-      <CardDescription>A collection of links for navigating websites.</CardDescription>
+      <CardHeader>
+        <CardTitle>Navigation Menu</CardTitle>
+        <CardDescription>
+          A collection of links for navigating websites.
+        </CardDescription>
+      </CardHeader>
       <CardContent>
         <NavigationMenu>
           <NavigationMenuList>
