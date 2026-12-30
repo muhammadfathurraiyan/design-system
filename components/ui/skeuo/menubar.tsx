@@ -27,7 +27,7 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "bg-skeuo-background shadow-skeuo skeuo-fill-fade skeuo-fade-background flex h-9 items-center gap-1 rounded-md border p-1",
+        "bg-skeuo-muted text-skeuo-muted-foreground flex h-9 items-center gap-1 rounded-lg p-[3px]",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "hover:bg-skeuo-accent aria-expanded:bg-skeuo-muted flex items-center rounded-md px-2 py-1 text-sm font-medium outline-hidden select-none aria-expanded:translate-y-px",
+        "text-skeuo-foreground/60 hover:bg-skeuo-primary hover:text-skeuo-primary-foreground hover:shadow-skeuo hover:skeuo-fill-fade hover:skeuo-fade-primary aria-expanded:bg-skeuo-primary aria-expanded:text-skeuo-primary-foreground aria-expanded:shadow-skeuo aria-expanded:skeuo-fill-fade aria-expanded:skeuo-fade-primary flex h-[calc(100%-1px)] items-center rounded-md px-2 py-1 text-sm font-medium transition-all outline-hidden select-none",
         className,
       )}
       {...props}
